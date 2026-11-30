@@ -54,10 +54,10 @@ export const industries: IndustryData[] = [
           "Reduced washing efficiency",
         ],
         operatingConditions: {
-          temperature: "60–95°C",
-          ph: "9–12",
+          temperature: "60-95°C",
+          ph: "9-12",
           foamType: "Surfactant-stabilized foam",
-          shearLevel: "Medium–High",
+          shearLevel: "Medium-High",
         },
         engineeringApproach: {
           description: "Fast-acting foam rupture to prevent overflow. Moderate persistence to avoid buildup. Cost-optimized chemistry.",
@@ -82,8 +82,8 @@ export const industries: IndustryData[] = [
           "Silicone dropout complaints",
         ],
         operatingConditions: {
-          temperature: "80–130°C",
-          ph: "10–13",
+          temperature: "80-130°C",
+          ph: "10-13",
           foamType: "Surfactant + mechanical foam",
           shearLevel: "Very high",
         },
@@ -111,9 +111,9 @@ export const industries: IndustryData[] = [
         ],
         operatingConditions: {
           temperature: "< 80°C",
-          ph: "5–8",
+          ph: "5-8",
           foamType: "Light but defect-sensitive",
-          shearLevel: "Low–Medium",
+          shearLevel: "Low-Medium",
         },
         engineeringApproach: {
           description: "Ultra-controlled incompatibility. Minimal surface interaction. Low residue systems.",
@@ -148,8 +148,8 @@ export const industries: IndustryData[] = [
           "Foam overflow",
         ],
         operatingConditions: {
-          temperature: "10–40°C",
-          ph: "6–8.5",
+          temperature: "10-40°C",
+          ph: "6-8.5",
           foamType: "Biological / protein foam",
           shearLevel: "Continuous aeration",
         },
@@ -177,7 +177,7 @@ export const industries: IndustryData[] = [
         ],
         operatingConditions: {
           temperature: "Ambient",
-          ph: "6–8",
+          ph: "6-8",
           foamType: "Entrained + biological",
           shearLevel: "Low",
         },
@@ -185,7 +185,7 @@ export const industries: IndustryData[] = [
           description: "Gentle foam collapse. Minimal sludge disturbance.",
           chemistryPlatforms: "Fatty ester | Polyether",
           physicalForms: "Emulsion",
-          incompatibilityLevel: "Low–Moderate",
+          incompatibilityLevel: "Low-Moderate",
           ecoGrade: "ECO-2",
         },
         solutionConfigurations: [
@@ -203,7 +203,7 @@ export const industries: IndustryData[] = [
         ],
         operatingConditions: {
           temperature: "Ambient",
-          ph: "6–9",
+          ph: "6-9",
           foamType: "Entrained air",
           shearLevel: "Medium",
         },
@@ -240,8 +240,8 @@ export const industries: IndustryData[] = [
           "Downstream surface defects",
         ],
         operatingConditions: {
-          temperature: "Ambient – 60°C",
-          ph: "7–9",
+          temperature: "Ambient to 60°C",
+          ph: "7-9",
           foamType: "Mechanical entrained air (micro-foam)",
           shearLevel: "Very high (bead mill, high-speed disperser)",
         },
@@ -269,7 +269,7 @@ export const industries: IndustryData[] = [
         ],
         operatingConditions: {
           temperature: "Ambient",
-          ph: "7–9",
+          ph: "7-9",
           foamType: "Light entrained foam",
           shearLevel: "Medium",
         },
@@ -296,7 +296,7 @@ export const industries: IndustryData[] = [
         ],
         operatingConditions: {
           temperature: "Ambient",
-          ph: "7–9",
+          ph: "7-9",
           foamType: "Mechanical surface foam",
           shearLevel: "Low",
         },
@@ -332,8 +332,8 @@ export const industries: IndustryData[] = [
           "Fiber carry-over",
         ],
         operatingConditions: {
-          temperature: "40–90°C",
-          ph: "6–8",
+          temperature: "40-90°C",
+          ph: "6-8",
           foamType: "Resin + surfactant foam",
           shearLevel: "High",
         },
@@ -359,8 +359,8 @@ export const industries: IndustryData[] = [
           "Speed limitation",
         ],
         operatingConditions: {
-          temperature: "50–80°C",
-          ph: "6–8",
+          temperature: "50-80°C",
+          ph: "6-8",
           foamType: "Entrained air",
           shearLevel: "Very high",
         },
@@ -460,10 +460,10 @@ export const industries: IndustryData[] = [
           "Product loss",
         ],
         operatingConditions: {
-          temperature: "30–38°C",
-          ph: "4–6",
+          temperature: "30-38°C",
+          ph: "4-6",
           foamType: "Protein-based",
-          shearLevel: "Low–Medium",
+          shearLevel: "Low-Medium",
         },
         engineeringApproach: {
           description: "Controlled persistence. Low toxicity. Silicone-free preference.",
@@ -487,8 +487,8 @@ export const industries: IndustryData[] = [
           "Yield loss",
         ],
         operatingConditions: {
-          temperature: "High (80–120°C)",
-          ph: "4–7",
+          temperature: "High (80-120°C)",
+          ph: "4-7",
           foamType: "Organic foam",
           shearLevel: "Medium",
         },
@@ -525,17 +525,17 @@ export const industries: IndustryData[] = [
           "Carry-over during processing",
         ],
         operatingConditions: {
-          temperature: "20–120°C",
-          ph: "3–10",
+          temperature: "20-120°C",
+          ph: "3-10",
           foamType: "Protein-based / biological foam",
-          shearLevel: "Low–Medium",
+          shearLevel: "Low-Medium",
         },
         engineeringApproach: {
-          description: "Silicone-free or ultra-low silicone preference. Focus on biodegradability and low bio-accumulation. Controlled persistence - foam control without residual activity. Compliance-driven material selection.",
+          description: "Silicone-free or ultra-low silicone preference. Focus on biodegradability and low bio-accumulation. Controlled persistence: foam control without residual activity. Compliance-driven material selection.",
           chemistryPlatforms: "Polyether | Fatty ester | Food-safe hybrids",
           physicalForms: "Water-based emulsions",
           incompatibilityLevel: "Moderate and temporary",
-          ecoGrade: "ECO-3 (Food-process compatible – qualification based)",
+          ecoGrade: "ECO-3 (Food-process compatible, qualification based)",
         },
         solutionConfigurations: [
           "Fermentation foam control systems",
@@ -553,8 +553,8 @@ export const industries: IndustryData[] = [
           "Chemical waste from excessive foam",
         ],
         operatingConditions: {
-          temperature: "60–85°C",
-          ph: "2–12 (acid and caustic cycles)",
+          temperature: "60-85°C",
+          ph: "2-12 (acid and caustic cycles)",
           foamType: "Surfactant-driven (from cleaning agents)",
           shearLevel: "Medium",
         },
@@ -580,10 +580,10 @@ export const industries: IndustryData[] = [
           "Product contamination risk",
         ],
         operatingConditions: {
-          temperature: "80–120°C",
-          ph: "3–8",
+          temperature: "80-120°C",
+          ph: "3-8",
           foamType: "Organic / protein foam",
-          shearLevel: "Low–Medium",
+          shearLevel: "Low-Medium",
         },
         engineeringApproach: {
           description: "Thermal stability without decomposition. Zero contamination risk. Food-grade material selection only.",
@@ -619,8 +619,8 @@ export const industries: IndustryData[] = [
           "Extreme sensitivity to contamination",
         ],
         operatingConditions: {
-          temperature: "20–40°C",
-          ph: "6–8",
+          temperature: "20-40°C",
+          ph: "6-8",
           foamType: "Protein / biological foam",
           shearLevel: "Controlled",
         },
@@ -647,10 +647,10 @@ export const industries: IndustryData[] = [
           "Downstream purification interference",
         ],
         operatingConditions: {
-          temperature: "20–60°C",
+          temperature: "20-60°C",
           ph: "Variable (process-dependent)",
           foamType: "Solvent / surfactant foam",
-          shearLevel: "Low–Medium",
+          shearLevel: "Low-Medium",
         },
         engineeringApproach: {
           description: "Zero residue requirement. Process-specific chemistry selection. Validation and documentation support.",
@@ -685,7 +685,7 @@ export const industries: IndustryData[] = [
           "Carry-over and throughput loss",
         ],
         operatingConditions: {
-          temperature: "Ambient – 200°C",
+          temperature: "Ambient to 200°C",
           ph: "Variable",
           foamType: "Hydrocarbon-stabilized",
           shearLevel: "High",
@@ -712,7 +712,7 @@ export const industries: IndustryData[] = [
           "Throughput limitation",
         ],
         operatingConditions: {
-          temperature: "100–300°C+",
+          temperature: "100-300°C+",
           ph: "Variable",
           foamType: "Hydrocarbon + chemical foam",
           shearLevel: "High",
@@ -739,8 +739,8 @@ export const industries: IndustryData[] = [
           "Equipment cavitation",
         ],
         operatingConditions: {
-          temperature: "Ambient – 150°C",
-          ph: "8–12",
+          temperature: "Ambient to 150°C",
+          ph: "8-12",
           foamType: "Mechanical + chemical foam",
           shearLevel: "Very high",
         },
@@ -777,8 +777,8 @@ export const industries: IndustryData[] = [
           "Regulatory pressure on chemical discharge",
         ],
         operatingConditions: {
-          temperature: "10–40°C",
-          ph: "6–8",
+          temperature: "10-40°C",
+          ph: "6-8",
           foamType: "Biological / surfactant foam",
           shearLevel: "Continuous aeration",
         },
@@ -805,7 +805,7 @@ export const industries: IndustryData[] = [
         ],
         operatingConditions: {
           temperature: "Ambient",
-          ph: "6–8",
+          ph: "6-8",
           foamType: "Biological + entrained",
           shearLevel: "Low",
         },

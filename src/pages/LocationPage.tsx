@@ -59,7 +59,7 @@ export default function LocationPage() {
                 <div className="w-12 h-12 rounded-md bg-primary-50 text-primary-600 flex items-center justify-center mb-4">
                   <IndustryIcon slug={ind.slug} className="w-6 h-6" />
                 </div>
-                <h3 className="text-lg font-bold text-ink-900 mb-2 group-hover:text-primary-600 transition-colors">
+                <h3 className="text-lg font-semibold text-ink-900 mb-2 group-hover:text-primary-600 transition-colors">
                   {ind.name}
                 </h3>
                 <p className="text-ink-500 text-sm leading-relaxed line-clamp-2">
@@ -75,7 +75,7 @@ export default function LocationPage() {
       {!citySlug && state.cities.length > 0 && (
         <section className="section-padding bg-surface-muted">
           <div className="container-max">
-            <SectionHeading eyebrow="Industrial Cities" title={`Industrial Cities in ${state.name}`} />
+            <SectionHeading eyebrow="Industrial cities" title={`Industrial Cities in ${state.name}`} />
             <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
               {state.cities.map((c) => (
                 <li key={c.slug}>
@@ -120,7 +120,7 @@ export default function LocationPage() {
         </section>
       )}
 
-      <FAQSection faqs={seo.faqs} heading={`Foam Control in ${locationName} - FAQ`} />
+      <FAQSection faqs={seo.faqs} heading={`Foam Control in ${locationName}: FAQ`} />
       <RelatedPages links={seo.relatedPages} heading="Related Solutions" hubLink={seo.hubPage} />
 
       {/* CTA */}
@@ -128,8 +128,8 @@ export default function LocationPage() {
         <div className="container-max">
           <div className="bg-primary-700 rounded-lg shadow-card-hover p-10 sm:p-14">
             <div className="max-w-2xl">
-              <p className="eyebrow-light mb-4">Technical Enquiry</p>
-              <h2 className="text-2xl sm:text-3xl font-bold text-white mb-4">
+              <p className="eyebrow-light mb-4">Technical enquiry</p>
+              <h2 className="text-2xl sm:text-3xl font-medium text-white mb-4">
                 Need foam control solutions in {locationName}?
               </h2>
               <p className="text-white/80 text-lg mb-8">

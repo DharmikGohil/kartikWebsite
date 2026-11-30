@@ -32,7 +32,7 @@ const Footer = () => {
     { name: "Contact", href: "/contact" },
   ];
 
-  const heading = "text-xs font-bold uppercase tracking-[0.18em] text-white mb-5 pb-3 border-b border-white/10";
+  const heading = "text-xs font-semibold text-white mb-5 pb-3 border-b border-white/10";
   const link = "text-white/60 hover:text-brand-300 transition-colors text-sm";
 
   return (
@@ -41,8 +41,8 @@ const Footer = () => {
       <div className="bg-primary-700">
         <div className="container-max px-4 sm:px-6 lg:px-8 py-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-5">
           <div>
-            <p className="text-xl font-bold text-white">Need a defoamer for your process?</p>
-            <p className="text-white/75 text-sm">Share your operating conditions — our technical team will recommend a grade and send a sample.</p>
+            <p className="text-xl font-semibold text-white">Need a defoamer for your process?</p>
+            <p className="text-white/75 text-sm">Share your operating conditions and our technical team will recommend a grade and send a sample.</p>
           </div>
           <Link to="/contact" className="inline-flex items-center bg-white text-primary-700 hover:bg-brand-50 font-semibold py-3 px-6 rounded-md transition-colors whitespace-nowrap">
             Send an Enquiry <ArrowRight className="w-4 h-4 ml-2" />

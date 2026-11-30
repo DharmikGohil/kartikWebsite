@@ -20,13 +20,13 @@ export default function LocationsHub() {
         imageAlt="Chemical process plant at night"
         eyebrow="Locations · India"
         title="Foam Control Solutions Across India"
-        subtitle={`We serve industrial clients across ${states.length} states with application-specific defoamer and antifoam solutions engineered for local process conditions.`}
+        subtitle={`We serve industrial clients across ${states.length} states with application-specific defoamer and antifoam solutions engineered for local process conditions`}
         breadcrumbs={<Breadcrumbs items={seo.breadcrumbs} />}
       />
 
       <section className="section-padding">
         <div className="container-max">
-          <SectionHeading eyebrow="States We Serve" title="Browse by state" />
+          <SectionHeading eyebrow="States we serve" title="Browse by state" />
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
             {states.map((state) => (
               <Link
@@ -36,7 +36,7 @@ export default function LocationsHub() {
               >
                 <div className="flex items-center gap-2 mb-3">
                   <MapPin className="w-5 h-5 text-brand-600 flex-shrink-0" />
-                  <h2 className="text-lg font-bold text-ink-900 group-hover:text-primary-600 transition-colors">
+                  <h2 className="text-lg font-medium text-ink-900 group-hover:text-primary-600 transition-colors">
                     {state.name}
                   </h2>
                 </div>

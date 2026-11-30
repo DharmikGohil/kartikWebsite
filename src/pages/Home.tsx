@@ -16,7 +16,7 @@ const Home = () => {
     { num: '5', label: 'Chemistry platforms', sub: 'Silicone to fatty-ester' },
     { num: '22+', label: 'Product grades', sub: 'Emulsions, compounds, powders' },
     { num: '10+', label: 'Industries served', sub: 'Across India & abroad' },
-    { num: '30–50%', label: 'Typical dosage savings', sub: 'Through grade optimisation' },
+    { num: '30-50%', label: 'Typical dosage savings', sub: 'Through grade optimisation' },
   ]
 
   const steps = [
@@ -44,13 +44,13 @@ const Home = () => {
 
         <div className="relative z-10 container-max w-full px-4 sm:px-6 lg:px-8 pt-40 pb-40">
           <div className="max-w-3xl">
-            <p className="eyebrow-light mb-6">Specialty Chemicals · Foam Control</p>
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-white mb-6 leading-[1.08]">
+            <p className="eyebrow-light mb-6">Specialty chemicals · Foam control</p>
+            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-medium text-white mb-6 leading-[1.08]">
               Defoamers &amp; Antifoams Engineered for Your Process
             </h1>
             <p className="text-lg sm:text-xl text-white/85 mb-10 max-w-2xl leading-relaxed">
               Application-specific foam control chemistry for textiles, wastewater, paints, paper, construction,
-              fermentation and sensitive water systems — formulated, tested and supplied from Surat, India.
+              fermentation and sensitive water systems. Formulated, tested and supplied from Surat, India.
             </p>
             <div className="flex flex-col sm:flex-row gap-3">
               <Link to="/chemistry" className="btn-accent text-base px-8 py-4 group">
@@ -74,7 +74,7 @@ const Home = () => {
                 key={f.label}
                 className={`p-5 sm:p-6 lg:p-8 ${i > 0 ? 'lg:border-l' : ''} ${i % 2 === 1 ? 'border-l' : ''} ${i > 1 ? 'border-t lg:border-t-0' : ''} border-surface-line`}
               >
-                <div className="text-2xl sm:text-3xl lg:text-4xl font-bold text-primary-600 mb-1 whitespace-nowrap">{f.num}</div>
+                <div className="text-2xl sm:text-3xl lg:text-4xl font-semibold text-primary-600 mb-1 whitespace-nowrap">{f.num}</div>
                 <div className="text-sm font-semibold text-ink-900">{f.label}</div>
                 <div className="text-xs text-ink-400 mt-0.5">{f.sub}</div>
               </div>
@@ -108,9 +108,9 @@ const Home = () => {
             </p>
             <ul className="space-y-3 mb-8">
               {[
-                'Process-first engineering — conditions analysed before chemistry is recommended',
-                'Direct access to our founder and technical team — no call centres',
-                'Honest sustainability — biodegradable and silicone-free options where they make sense',
+                'Process-first engineering: conditions analysed before chemistry is recommended',
+                'Direct access to our founder and technical team, with no call centres',
+                'Honest sustainability: biodegradable and silicone-free options where they make sense',
               ].map((t) => (
                 <li key={t} className="flex items-start gap-3 text-ink-700">
                   <CheckCircle2 className="w-5 h-5 text-brand-600 flex-shrink-0 mt-0.5" />
@@ -132,9 +132,9 @@ const Home = () => {
           <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 mb-12">
             <SectionHeading
               className="!mb-0"
-              eyebrow="Product Portfolio"
-              title="Five chemistry platforms. One right answer for your process."
-              lead="Our defoamers and antifoams are built on five chemistry platforms, each with a defined operating window. Choose by temperature, pH and sensitivity — or let us choose with you."
+              eyebrow="Product portfolio"
+              title="Five chemistry platforms, one right answer for your process"
+              lead="Our defoamers and antifoams are built on five chemistry platforms, each with a defined operating window. Choose by temperature, pH and sensitivity, or let us choose with you."
             />
             <Link to="/chemistry" className="btn-primary self-start lg:self-auto group whitespace-nowrap">
               View All Products
@@ -150,13 +150,13 @@ const Home = () => {
                 className={`card card-hover group overflow-hidden flex flex-col ${i === 0 ? 'lg:row-span-1' : ''}`}
               >
                 <div className="relative h-44 overflow-hidden">
-                  <img src={chemistryImages[c.slug] ?? media.glassware} alt={c.name} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" />
-                  <span className="absolute top-4 left-4 bg-white/95 text-primary-700 text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded">
+                  <img src={chemistryImages[c.slug] ?? media.glassware} alt={c.name} className="w-full h-full object-cover" loading="lazy" />
+                  <span className="absolute top-4 left-4 bg-white/95 text-primary-700 text-[11px] font-semibold px-2.5 py-1 rounded">
                     {c.shortName}
                   </span>
                 </div>
                 <div className="p-6 flex flex-col flex-1">
-                  <h3 className="text-lg font-bold text-ink-900 mb-2 group-hover:text-primary-600 transition-colors">{c.name}</h3>
+                  <h3 className="text-lg font-semibold text-ink-900 mb-2 group-hover:text-primary-600 transition-colors">{c.name}</h3>
                   <p className="text-sm text-ink-500 leading-relaxed mb-4 line-clamp-3">{c.description}</p>
                   <div className="mt-auto">
                     <div className="spec-row"><span className="spec-label inline-flex items-center gap-1.5"><Thermometer className="w-3.5 h-3.5" />Temperature</span><span className="spec-value">{c.temperatureRange}</span></div>
@@ -174,8 +174,8 @@ const Home = () => {
             <div className="rounded-lg overflow-hidden relative flex flex-col justify-end min-h-[320px] bg-primary-800">
               <img src={media.labTeam} alt="" className="absolute inset-0 w-full h-full object-cover opacity-35" loading="lazy" />
               <div className="relative p-7">
-                <p className="eyebrow-light mb-3">Custom Formulation</p>
-                <h3 className="text-2xl font-bold text-white mb-3">Can't find the right grade?</h3>
+                <p className="eyebrow-light mb-3">Custom formulation</p>
+                <h3 className="text-2xl font-semibold text-white mb-3">Can't find the right grade?</h3>
                 <p className="text-white/80 text-sm mb-6">We develop custom defoamer formulations for unusual process conditions and specific compliance requirements.</p>
                 <Link to="/contact" className="btn-accent text-sm px-5 py-2.5">Talk to a Chemist</Link>
               </div>
@@ -189,18 +189,18 @@ const Home = () => {
         <div className="container-max">
           <SectionHeading
             align="center"
-            eyebrow="Industries We Serve"
+            eyebrow="Industries we serve"
             title="Foam control for process industries"
             lead="Every industry has its own foam mechanism. We supply grades configured for the sub-processes inside each one."
           />
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5">
             {industries.map((ind) => (
               <Link key={ind.slug} to={`/solutions/${ind.slug}`} className="group relative block h-64 rounded-lg overflow-hidden shadow-card">
-                <img src={ind.heroImage} alt={ind.name} className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" />
+                <img src={ind.heroImage} alt={ind.name} className="absolute inset-0 w-full h-full object-cover" loading="lazy" />
                 <div className="absolute inset-0 bg-gradient-to-t from-primary-900/95 via-primary-900/40 to-transparent" />
                 <div className="absolute inset-x-0 bottom-0 p-5">
-                  <div className="w-8 h-[3px] bg-brand-500 mb-3 group-hover:w-14 transition-all" />
-                  <h3 className="text-base font-bold text-white leading-snug">{ind.name}</h3>
+                  <div className="w-8 h-[3px] bg-brand-500 mb-3" />
+                  <h3 className="text-base font-semibold text-white leading-snug">{ind.name}</h3>
                   <span className="mt-1 inline-flex items-center text-xs font-semibold text-white/80 opacity-0 group-hover:opacity-100 transition-opacity">
                     View solutions <ArrowRight className="w-3.5 h-3.5 ml-1" />
                   </span>
@@ -215,17 +215,17 @@ const Home = () => {
       <section className="section-padding bg-surface-muted">
         <div className="container-max grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           <div className="lg:col-span-5 order-2 lg:order-1">
-            <p className="eyebrow mb-4">How We Work</p>
+            <p className="eyebrow mb-4">How we work</p>
             <h2 className="section-title mb-4">From the lab bench to your plant</h2>
-            <p className="lead mb-10">A disciplined, four-stage approach so the grade that reaches your plant is the one that works there.</p>
+            <p className="lead mb-10">A disciplined, four-stage approach so the grade that reaches your plant is the one that works there</p>
             <ol className="relative border-l-2 border-primary-100 ml-5 space-y-8">
               {steps.map((s, i) => (
                 <li key={s.title} className="pl-10 relative">
                   <span className="absolute -left-[22px] top-0 w-11 h-11 rounded-full bg-white border-2 border-primary-600 text-primary-600 flex items-center justify-center">
                     {s.icon}
                   </span>
-                  <p className="text-xs font-bold text-brand-700 tracking-widest mb-1">STEP 0{i + 1}</p>
-                  <h3 className="text-lg font-bold text-ink-900 mb-1">{s.title}</h3>
+                  <p className="text-xs font-semibold text-brand-700 mb-1">Step {i + 1}</p>
+                  <h3 className="text-lg font-semibold text-ink-900 mb-1">{s.title}</h3>
                   <p className="text-sm text-ink-500 leading-relaxed">{s.desc}</p>
                 </li>
               ))}
@@ -243,7 +243,7 @@ const Home = () => {
       <section className="section-padding">
         <div className="container-max">
           <SectionHeading
-            eyebrow="Quality & Service"
+            eyebrow="Quality & service"
             title="What every customer receives"
             lead="Industrial buyers need more than a drum of chemical. This is what comes with every ChemAssure grade."
           />
@@ -256,7 +256,7 @@ const Home = () => {
             ].map((q) => (
               <div key={q.title} className="card p-7 border-t-[3px] border-t-primary-600">
                 <div className="w-12 h-12 rounded-md bg-primary-50 text-primary-600 flex items-center justify-center mb-5">{q.icon}</div>
-                <h3 className="text-base font-bold text-ink-900 mb-2">{q.title}</h3>
+                <h3 className="text-base font-semibold text-ink-900 mb-2">{q.title}</h3>
                 <p className="text-sm text-ink-500 leading-relaxed">{q.desc}</p>
               </div>
             ))}
@@ -271,10 +271,10 @@ const Home = () => {
         <div className="relative container-max px-4 sm:px-6 lg:px-8 py-20 lg:py-28">
           <div className="max-w-2xl">
             <p className="eyebrow-light mb-4">Sustainability</p>
-            <h2 className="text-3xl sm:text-4xl font-bold text-white mb-5">Lower dosage. Cleaner effluent. Honest claims.</h2>
+            <h2 className="text-3xl sm:text-4xl font-medium text-white mb-5">Lower dosage, cleaner effluent, honest claims</h2>
             <p className="text-white/85 text-lg leading-relaxed mb-8">
-              Our ECO-graded options include biodegradable, silicone-free and water-reuse compatible chemistries — and
-              optimised dosage means less chemical in your effluent, whatever the platform.
+              Our ECO-graded options include biodegradable, silicone-free and water-reuse compatible chemistries. Optimised
+              dosage also means less chemical in your effluent, whatever the platform.
             </p>
             <div className="flex flex-wrap gap-3 mb-8">
               {['Lower dosage', 'Biodegradable options', 'Silicone-free grades', 'Water-reuse compatible'].map((t) => (
@@ -294,8 +294,8 @@ const Home = () => {
         <div className="container-max">
           <div className="grid grid-cols-1 lg:grid-cols-2 rounded-lg overflow-hidden shadow-card-hover">
             <div className="bg-primary-700 p-10 sm:p-14">
-              <p className="eyebrow-light mb-4">Technical Enquiry</p>
-              <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4">Tell us about your foam problem</h2>
+              <p className="eyebrow-light mb-4">Technical enquiry</p>
+              <h2 className="text-3xl sm:text-4xl font-medium text-white mb-4">Tell us about your foam problem</h2>
               <p className="text-white/80 text-lg mb-8">
                 Share your process, temperature and pH. Our chemists will recommend a grade and arrange a sample for trial.
               </p>

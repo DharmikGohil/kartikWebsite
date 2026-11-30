@@ -63,11 +63,11 @@ export default function LocationIndustryPage() {
       {/* Sub-processes */}
       <section className="section-padding">
         <div className="container-max">
-          <SectionHeading eyebrow="Process Stages" title={`${industry.name} Process Stages`} />
+          <SectionHeading eyebrow="Process stages" title={`${industry.name} Process Stages`} />
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {industry.subProcesses.map((sp) => (
               <div key={sp.name} className="card p-6 border-t-[3px] border-t-primary-600 flex flex-col">
-                <h3 className="text-lg font-bold text-ink-900 mb-2">{sp.name}</h3>
+                <h3 className="text-lg font-semibold text-ink-900 mb-2">{sp.name}</h3>
                 <p className="text-ink-500 text-sm leading-relaxed mb-4">{sp.engineeringApproach.description}</p>
                 <div className="mt-auto">
                   <div className="spec-row">
@@ -88,12 +88,12 @@ export default function LocationIndustryPage() {
       {/* Chemistry options */}
       <section className="section-padding bg-surface-muted">
         <div className="container-max">
-          <SectionHeading eyebrow="Recommended Chemistry" title={`Defoamer Chemistry for ${industry.name}`} />
+          <SectionHeading eyebrow="Recommended chemistry" title={`Defoamer Chemistry for ${industry.name}`} />
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
             {relevantChemistry.slice(0, 4).map((chem) => (
               <Link key={chem.slug} to={`/chemistry/${chem.slug}/${industrySlug}`}
                 className="card card-hover p-6 group flex flex-col">
-                <h3 className="text-ink-900 font-bold mb-3 group-hover:text-primary-600 transition-colors">
+                <h3 className="text-ink-900 font-semibold mb-3 group-hover:text-primary-600 transition-colors">
                   {chem.shortName}
                 </h3>
                 <div className="spec-row"><span className="spec-label">Temperature</span><span className="spec-value">{chem.temperatureRange}</span></div>
@@ -111,7 +111,7 @@ export default function LocationIndustryPage() {
       {relevantProblems.length > 0 && (
         <section className="section-padding">
           <div className="container-max">
-            <SectionHeading eyebrow="Foam Problems" title={`Common Foam Problems in ${industry.name}`} />
+            <SectionHeading eyebrow="Foam problems" title={`Common Foam Problems in ${industry.name}`} />
             <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
               {relevantProblems.slice(0, 6).map((p) => (
                 <li key={p.slug}>
@@ -128,15 +128,15 @@ export default function LocationIndustryPage() {
         </section>
       )}
 
-      <FAQSection faqs={seo.faqs} heading={`${industry.name} Foam Control in ${locationName} - FAQ`} />
+      <FAQSection faqs={seo.faqs} heading={`${industry.name} Foam Control in ${locationName}: FAQ`} />
       <RelatedPages links={seo.relatedPages} heading="Related Solutions" hubLink={seo.hubPage} />
 
       <section className="section-padding">
         <div className="container-max">
           <div className="bg-primary-700 rounded-lg shadow-card-hover p-10 sm:p-14">
             <div className="max-w-2xl">
-              <p className="eyebrow-light mb-4">Technical Enquiry</p>
-              <h2 className="text-2xl sm:text-3xl font-bold text-white mb-4">
+              <p className="eyebrow-light mb-4">Technical enquiry</p>
+              <h2 className="text-2xl sm:text-3xl font-medium text-white mb-4">
                 Need {industry.name.toLowerCase()} foam control in {locationName}?
               </h2>
               <p className="text-white/80 text-lg mb-8">

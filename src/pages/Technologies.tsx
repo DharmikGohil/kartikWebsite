@@ -103,14 +103,14 @@ const TechCard = ({ title, body, tags, icon, bgImage }: TechCardProps) => (
   <div className="card card-hover flex flex-col h-full overflow-hidden group">
     {bgImage && (
       <div className="relative h-36 overflow-hidden">
-        <img src={bgImage} alt="" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" onError={(e) => { if (e.currentTarget.src !== media.warehouse) e.currentTarget.src = media.warehouse }} />
+        <img src={bgImage} alt="" className="w-full h-full object-cover" loading="lazy" onError={(e) => { if (e.currentTarget.src !== media.warehouse) e.currentTarget.src = media.warehouse }} />
       </div>
     )}
     <div className="p-6 flex flex-col flex-1">
       <div className="w-10 h-10 rounded-md bg-primary-50 text-primary-600 flex items-center justify-center mb-4">
         {icon}
       </div>
-      <h3 className="text-base font-bold text-ink-900 mb-3">{title}</h3>
+      <h3 className="text-base font-semibold text-ink-900 mb-3">{title}</h3>
       <p className="text-ink-500 text-sm leading-relaxed mb-4 flex-1">{body}</p>
       <div className="spec-row border-t border-surface-line">
         <span className="spec-label whitespace-nowrap">Typical use</span>
@@ -137,11 +137,11 @@ const Technologies = () => {
         imageAlt="Analyst working with laboratory instruments"
         eyebrow="Technologies"
         title="Foam Control Technologies Across Chemistry, Form & Sustainability"
-        subtitle="Our solutions are engineered using multiple chemistry platforms and physical formats, selected based on process conditions and environmental requirements."
+        subtitle="Our solutions are engineered using multiple chemistry platforms and physical formats, selected based on process conditions and environmental requirements"
         breadcrumbs={<Breadcrumbs items={seo.breadcrumbs} />}
       />
 
-      {/* Block A - Chemistry Platforms */}
+      {/* Block A: Chemistry Platforms */}
       <section className="section-padding bg-white">
         <div className="container-max">
           <SectionHeading eyebrow="Chemistry" title="Chemistry Platforms" />
@@ -153,7 +153,7 @@ const Technologies = () => {
         </div>
       </section>
 
-      {/* Block B - Physical Formats */}
+      {/* Block B: Physical Formats */}
       <section className="section-padding bg-surface-muted">
         <div className="container-max">
           <SectionHeading eyebrow="Form" title="Physical Formats" />
@@ -165,7 +165,7 @@ const Technologies = () => {
         </div>
       </section>
 
-      {/* Block C - Environmental Profile */}
+      {/* Block C: Environmental Profile */}
       <section className="section-padding bg-white">
         <div className="container-max">
           <SectionHeading eyebrow="Environment" title="Environmental Profile" />
@@ -181,8 +181,8 @@ const Technologies = () => {
       <section className="section-padding bg-surface-muted">
         <div className="container-max">
           <div className="bg-primary-700 rounded-lg shadow-card-hover p-10 sm:p-14">
-            <p className="eyebrow-light mb-4">Technical Enquiry</p>
-            <h2 className="text-2xl sm:text-3xl font-bold text-white mb-4">
+            <p className="eyebrow-light mb-4">Technical enquiry</p>
+            <h2 className="text-2xl sm:text-3xl font-medium text-white mb-4">
               Need help selecting the right technology?
             </h2>
             <p className="text-white/80 text-lg mb-8 max-w-2xl">

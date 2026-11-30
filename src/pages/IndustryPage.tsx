@@ -31,7 +31,7 @@ const SpecTable = ({ rows }: { rows: { label: string; value: string }[] }) => (
           key={i}
           className={`flex flex-col gap-0.5 px-4 py-3 border-surface-line ${i > 0 ? "border-t" : ""} ${i === 1 ? "sm:border-t-0" : ""} ${i % 2 === 1 ? "sm:border-l" : ""}`}
         >
-          <span className="text-[11px] text-ink-400 uppercase tracking-wider">{row.label}</span>
+          <span className="text-[11px] text-ink-400">{row.label}</span>
           <span className="text-ink-900 text-sm font-medium">{row.value}</span>
         </div>
       ))}
@@ -48,8 +48,8 @@ const SubProcessBlock = ({
 }) => (
   <div className="card overflow-hidden">
     <div className="bg-surface-muted px-6 sm:px-8 py-5 border-b border-surface-line border-l-4 border-l-primary-600 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-      <h3 className="text-xl sm:text-2xl font-bold text-ink-900">
-        Defoamer for {sub.name}{sub.productGrades?.[0] && <span className="ml-2 align-middle text-xs font-bold uppercase tracking-wider bg-primary-50 text-primary-700 border border-primary-100 px-2 py-1 rounded">{sub.productGrades[0].code}</span>}
+      <h3 className="text-xl sm:text-2xl font-semibold text-ink-900">
+        Defoamer for {sub.name}{sub.productGrades?.[0] && <span className="ml-2 align-middle text-xs font-semibold bg-primary-50 text-primary-700 border border-primary-100 px-2 py-1 rounded">{sub.productGrades[0].code}</span>}
       </h3>
       <Link
         to={`/solutions/${industrySlug}/${slugify(sub.name)}`}
@@ -64,8 +64,8 @@ const SubProcessBlock = ({
       <div>
         <div className="flex items-center space-x-2 mb-4">
           <AlertTriangle className="w-4 h-4 text-amber-600" />
-          <h4 className="text-xs font-bold text-ink-700 uppercase tracking-wider">
-            Common Foam Challenges
+          <h4 className="text-xs font-semibold text-ink-700">
+            Common foam challenges
           </h4>
         </div>
         <ul className="space-y-2">
@@ -82,16 +82,16 @@ const SubProcessBlock = ({
       <div>
         <div className="flex items-center space-x-2 mb-4">
           <Thermometer className="w-4 h-4 text-primary-600" />
-          <h4 className="text-xs font-bold text-ink-700 uppercase tracking-wider">
-            Operating Conditions
+          <h4 className="text-xs font-semibold text-ink-700">
+            Operating conditions
           </h4>
         </div>
         <SpecTable
           rows={[
             { label: "Temperature", value: sub.operatingConditions.temperature },
             { label: "pH", value: sub.operatingConditions.ph },
-            { label: "Foam Type", value: sub.operatingConditions.foamType },
-            { label: "Shear Level", value: sub.operatingConditions.shearLevel },
+            { label: "Foam type", value: sub.operatingConditions.foamType },
+            { label: "Shear level", value: sub.operatingConditions.shearLevel },
           ]}
         />
       </div>
@@ -100,8 +100,8 @@ const SubProcessBlock = ({
       <div>
         <div className="flex items-center space-x-2 mb-4">
           <FlaskConical className="w-4 h-4 text-primary-600" />
-          <h4 className="text-xs font-bold text-ink-700 uppercase tracking-wider">
-            Engineering Approach
+          <h4 className="text-xs font-semibold text-ink-700">
+            Engineering approach
           </h4>
         </div>
         <p className="text-ink-500 text-sm leading-relaxed mb-4">
@@ -109,10 +109,10 @@ const SubProcessBlock = ({
         </p>
         <SpecTable
           rows={[
-            { label: "Chemistry Platforms", value: sub.engineeringApproach.chemistryPlatforms },
-            { label: "Physical Forms", value: sub.engineeringApproach.physicalForms },
-            { label: "Incompatibility Level", value: sub.engineeringApproach.incompatibilityLevel },
-            { label: "ECO Grade", value: sub.engineeringApproach.ecoGrade },
+            { label: "Chemistry platforms", value: sub.engineeringApproach.chemistryPlatforms },
+            { label: "Physical forms", value: sub.engineeringApproach.physicalForms },
+            { label: "Incompatibility level", value: sub.engineeringApproach.incompatibilityLevel },
+            { label: "ECO grade", value: sub.engineeringApproach.ecoGrade },
           ]}
         />
       </div>
@@ -121,8 +121,8 @@ const SubProcessBlock = ({
       <div>
         <div className="flex items-center space-x-2 mb-4">
           <Settings className="w-4 h-4 text-primary-600" />
-          <h4 className="text-xs font-bold text-ink-700 uppercase tracking-wider">
-            Solution Configurations
+          <h4 className="text-xs font-semibold text-ink-700">
+            Solution configurations
           </h4>
         </div>
         <ul className="space-y-2">
@@ -159,7 +159,7 @@ const IndustryPage = () => {
       <PageHero
         image={industry.heroImage}
         imageAlt={`${industry.name} industrial process`}
-        eyebrow="Industry Solutions"
+        eyebrow="Industry solutions"
         breadcrumbs={<Breadcrumbs items={seo.breadcrumbs} />}
         title={
           <span className="flex items-center gap-4">
@@ -183,7 +183,7 @@ const IndustryPage = () => {
               </p>
             </div>
           )}
-          <p className="text-xs font-bold uppercase tracking-wider text-ink-500 mb-3">Process Applications</p>
+          <p className="text-xs font-semibold text-ink-500 mb-3">Process applications</p>
           <div className="flex flex-wrap gap-2">
             {industry.subProcesses.map((sub, i) => (
               <Link
@@ -202,7 +202,7 @@ const IndustryPage = () => {
       <section className="section-padding bg-surface-muted">
         <div className="container-max">
           <SectionHeading
-            eyebrow="Process Applications"
+            eyebrow="Process applications"
             title={`Foam control across ${industry.name.toLowerCase()} processes`}
           />
           <div className="space-y-8">
@@ -256,8 +256,8 @@ const IndustryPage = () => {
         <div className="container-max">
           <div className="grid grid-cols-1 lg:grid-cols-2 rounded-lg overflow-hidden shadow-card-hover">
             <div className="bg-primary-700 p-10 sm:p-14">
-              <p className="eyebrow-light mb-4">Technical Enquiry</p>
-              <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4">
+              <p className="eyebrow-light mb-4">Technical enquiry</p>
+              <h2 className="text-3xl sm:text-4xl font-medium text-white mb-4">
                 Discuss your {industry.name.toLowerCase()} process with our technical team
               </h2>
               <p className="text-white/80 text-lg mb-8">

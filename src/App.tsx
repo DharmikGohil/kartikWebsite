@@ -72,18 +72,18 @@ function App() {
             <Route path="/solutions/:industrySlug" element={<IndustryPage />} />
             <Route path="/solutions/:industrySlug/:subProcessSlug" element={<SubProcessPage />} />
 
-            {/* Location pages - India (hub → state → city) */}
+            {/* Location pages: India (hub → state → city) */}
             <Route path="/locations" element={<LocationsHub />} />
             <Route path="/locations/:stateSlug" element={<LocationPage />} />
             <Route path="/locations/:stateSlug/:citySlug" element={<LocationPage />} />
 
-            {/* Location × Industry cross-product - India */}
+            {/* Location × Industry cross-product: India */}
             <Route path="/locations/:stateSlug/:citySlug/:industrySlug" element={<LocationIndustryPage />} />
 
-            {/* Location × Chemistry cross-product - India */}
+            {/* Location × Chemistry cross-product: India */}
             <Route path="/locations/:stateSlug/:citySlug/chemistry/:chemistrySlug" element={<LocationChemistryPage />} />
 
-            {/* Location × Problem cross-product - India */}
+            {/* Location × Problem cross-product: India */}
             <Route path="/locations/:stateSlug/:citySlug/foam-problems/:problemSlug" element={<LocationProblemPage />} />
 
             {/* Global/International pages (hub → country → city) */}

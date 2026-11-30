@@ -39,7 +39,7 @@ export function ProblemsHubPage() {
                 <div className="w-11 h-11 rounded-md bg-amber-50 text-amber-600 flex items-center justify-center mb-4">
                   <AlertTriangle className="w-6 h-6" />
                 </div>
-                <h2 className="text-lg font-bold text-ink-900 mb-2 group-hover:text-primary-600 transition-colors">
+                <h2 className="text-lg font-medium text-ink-900 mb-2 group-hover:text-primary-600 transition-colors">
                   {p.name}
                 </h2>
                 <p className="text-ink-500 text-sm leading-relaxed line-clamp-2 mb-4">
@@ -84,7 +84,7 @@ export default function FoamProblemPage() {
       <PageHero
         image={media.microplate}
         imageAlt="Laboratory testing of process samples"
-        eyebrow="Foam Problem"
+        eyebrow="Foam problem"
         title={problem.name}
         subtitle={problem.description}
         breadcrumbs={<Breadcrumbs items={seo.breadcrumbs} />}
@@ -124,7 +124,7 @@ export default function FoamProblemPage() {
       <section className="section-padding bg-white">
         <div className="container-max">
           <SectionHeading eyebrow="Solution" title="Our Solution Approach" lead={problem.solutionApproach} />
-          <h3 className="text-lg font-bold text-ink-900 mb-4">Recommended Chemistry</h3>
+          <h3 className="text-lg font-semibold text-ink-900 mb-4">Recommended Chemistry</h3>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
             {recommendedChem.map((chem) =>
               chem ? (
@@ -134,13 +134,13 @@ export default function FoamProblemPage() {
                   className="card card-hover group overflow-hidden flex flex-col"
                 >
                   <div className="relative h-32 overflow-hidden">
-                    <img src={chemistryImages[chem.slug] ?? media.glassware} alt={chem.name} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" />
-                    <span className="absolute top-3 left-3 bg-white/95 text-primary-700 text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded">
+                    <img src={chemistryImages[chem.slug] ?? media.glassware} alt={chem.name} className="w-full h-full object-cover" loading="lazy" />
+                    <span className="absolute top-3 left-3 bg-white/95 text-primary-700 text-[11px] font-semibold px-2.5 py-1 rounded">
                       {chem.shortName}
                     </span>
                   </div>
                   <div className="p-5">
-                    <h4 className="text-base font-bold text-ink-900 mb-2 group-hover:text-primary-600 transition-colors">
+                    <h4 className="text-base font-semibold text-ink-900 mb-2 group-hover:text-primary-600 transition-colors">
                       {chem.name}
                     </h4>
                     <div className="spec-row"><span className="spec-label">Temperature</span><span className="spec-value">{chem.temperatureRange}</span></div>
@@ -176,14 +176,14 @@ export default function FoamProblemPage() {
         </div>
       </section>
 
-      <FAQSection faqs={seo.faqs} heading={`${problem.name} - FAQ`} />
+      <FAQSection faqs={seo.faqs} heading={`${problem.name} FAQ`} />
       <RelatedPages links={seo.relatedPages} heading="Related Foam Problems" hubLink={seo.hubPage} />
 
       <section className="section-padding bg-white">
         <div className="container-max">
           <div className="bg-primary-700 rounded-lg shadow-card-hover p-10 sm:p-14">
-            <p className="eyebrow-light mb-4">Technical Enquiry</p>
-            <h2 className="text-2xl sm:text-3xl font-bold text-white mb-4">
+            <p className="eyebrow-light mb-4">Technical enquiry</p>
+            <h2 className="text-2xl sm:text-3xl font-medium text-white mb-4">
               Experiencing {problem.name.toLowerCase()}?
             </h2>
             <p className="text-white/80 text-lg mb-8 max-w-2xl">
