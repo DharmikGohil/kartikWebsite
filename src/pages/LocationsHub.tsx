@@ -1,8 +1,11 @@
 // ─── Locations Hub Page ────────────────────────────────────────────
 
 import { Link } from "react-router-dom";
-import { MapPin } from "lucide-react";
+import { MapPin, ArrowRight } from "lucide-react";
 import { states } from "../data/locations";
+import { media } from "../data/media";
+import PageHero from "../components/PageHero";
+import SectionHeading from "../components/SectionHeading";
 import { SEOHead, Breadcrumbs, FAQSection } from "../seo";
 import { getLocationsHubSEO } from "../seo/locationSeo";
 
@@ -10,40 +13,39 @@ export default function LocationsHub() {
   const seo = getLocationsHubSEO();
 
   return (
-    <div className="min-h-screen bg-navy-900 pt-20">
+    <div className="bg-white">
       <SEOHead meta={seo.meta} schemas={seo.schemas} />
+      <PageHero
+        image={media.plantNight}
+        imageAlt="Chemical process plant at night"
+        eyebrow="Locations · India"
+        title="Foam Control Solutions Across India"
+        subtitle={`We serve industrial clients across ${states.length} states with application-specific defoamer and antifoam solutions engineered for local process conditions.`}
+        breadcrumbs={<Breadcrumbs items={seo.breadcrumbs} />}
+      />
+
       <section className="section-padding">
         <div className="container-max">
-          <Breadcrumbs items={seo.breadcrumbs} />
-          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-white mb-4">
-            Foam Control Solutions <span className="text-gradient">Across India</span>
-          </h1>
-          <p className="text-lg text-gray-300 max-w-3xl leading-relaxed">
-            We serve industrial clients across {states.length} states with application-specific defoamer and antifoam solutions engineered for local process conditions.
-          </p>
-        </div>
-      </section>
-
-      <section className="section-padding pt-0">
-        <div className="container-max">
+          <SectionHeading eyebrow="States We Serve" title="Browse by state" />
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
             {states.map((state) => (
               <Link
                 key={state.slug}
                 to={`/locations/${state.slug}`}
-                className="block p-6 rounded-xl bg-white/5 border border-white/5 hover:border-brand-500/30 hover:bg-white/[0.07] transition-colors group"
+                className="card card-hover block p-6 group"
               >
                 <div className="flex items-center gap-2 mb-3">
-                  <MapPin className="w-5 h-5 text-brand-400" />
-                  <h2 className="text-lg font-semibold text-white group-hover:text-brand-400 transition-colors">
+                  <MapPin className="w-5 h-5 text-brand-600 flex-shrink-0" />
+                  <h2 className="text-lg font-bold text-ink-900 group-hover:text-primary-600 transition-colors">
                     {state.name}
                   </h2>
                 </div>
-                <p className="text-gray-400 text-sm leading-relaxed line-clamp-2 mb-3">
+                <p className="text-ink-500 text-sm leading-relaxed line-clamp-2 mb-4">
                   {state.industrialProfile.split(".")[0]}.
                 </p>
-                <div className="text-xs text-gray-500">
-                  {state.cities.length} industrial cities
+                <div className="flex items-center justify-between pt-3 border-t border-surface-line text-xs">
+                  <span className="text-ink-400">{state.cities.length} industrial cities</span>
+                  <ArrowRight className="w-4 h-4 text-primary-600 group-hover:translate-x-1 transition-transform" />
                 </div>
               </Link>
             ))}

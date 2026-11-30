@@ -1,11 +1,13 @@
 // ─── Location × Industry Cross-Product Page ───────────────────────
 
 import { useParams, Link, Navigate } from "react-router-dom";
-import { ArrowRight, MapPin } from "lucide-react";
+import { ArrowRight, AlertTriangle, Gauge, Phone, Thermometer } from "lucide-react";
 import { industries } from "../data/industries";
 import { getStateBySlug, getCityInState, getCountryBySlug, getCityInCountry } from "../data/locations";
 import { chemistryPlatforms } from "../data/chemistryPlatforms";
 import { foamProblems } from "../data/foamProblems";
+import PageHero from "../components/PageHero";
+import SectionHeading from "../components/SectionHeading";
 import { SEOHead, Breadcrumbs, FAQSection, RelatedPages } from "../seo";
 import { getLocationIndustryPageSEO } from "../seo/crossProductSeo";
 
@@ -47,45 +49,35 @@ export default function LocationIndustryPage() {
   );
 
   return (
-    <div className="min-h-screen bg-navy-900 pt-20">
+    <div className="bg-white">
       <SEOHead meta={seo.meta} schemas={seo.schemas} />
-      <section className="section-padding pb-10">
-        <div className="container-max">
-          <Breadcrumbs items={seo.breadcrumbs} />
-          <div className="flex items-center gap-2 mb-4">
-            <MapPin className="w-5 h-5 text-brand-400" />
-            <span className="text-brand-400 font-medium text-sm uppercase tracking-wider">
-              {locationName} · {industry.name}
-            </span>
-          </div>
-          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-white mb-4">
-            {industry.name} Foam Control in{" "}
-            <span className="text-gradient">{locationName}</span>
-          </h1>
-          <p className="text-lg text-gray-300 max-w-3xl leading-relaxed">
-            {industry.shortDesc} Engineered defoamer solutions configured for {locationName} industrial operations.
-          </p>
-        </div>
-      </section>
+      <PageHero
+        image={industry.heroImage}
+        imageAlt={industry.name}
+        eyebrow={`${locationName} · ${industry.name}`}
+        title={`${industry.name} Foam Control in ${locationName}`}
+        subtitle={`${industry.shortDesc} Engineered defoamer solutions configured for ${locationName} industrial operations.`}
+        breadcrumbs={<Breadcrumbs items={seo.breadcrumbs} />}
+      />
 
       {/* Sub-processes */}
-      <section className="section-padding bg-navy-950/50">
+      <section className="section-padding">
         <div className="container-max">
-          <h2 className="text-2xl font-bold text-white mb-6">
-            {industry.name} Process Stages
-          </h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <SectionHeading eyebrow="Process Stages" title={`${industry.name} Process Stages`} />
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {industry.subProcesses.map((sp) => (
-              <div key={sp.name} className="p-6 rounded-xl bg-white/5 border border-white/5">
-                <h3 className="text-lg font-semibold text-white mb-2">{sp.name}</h3>
-                <p className="text-gray-400 text-sm mb-3">{sp.engineeringApproach.description}</p>
-                <div className="flex flex-wrap gap-2 text-xs">
-                  <span className="px-2 py-1 rounded bg-brand-500/10 text-brand-400">
-                    {sp.operatingConditions.temperature}
-                  </span>
-                  <span className="px-2 py-1 rounded bg-brand-500/10 text-brand-400">
-                    pH {sp.operatingConditions.ph}
-                  </span>
+              <div key={sp.name} className="card p-6 border-t-[3px] border-t-primary-600 flex flex-col">
+                <h3 className="text-lg font-bold text-ink-900 mb-2">{sp.name}</h3>
+                <p className="text-ink-500 text-sm leading-relaxed mb-4">{sp.engineeringApproach.description}</p>
+                <div className="mt-auto">
+                  <div className="spec-row">
+                    <span className="spec-label inline-flex items-center gap-1.5"><Thermometer className="w-3.5 h-3.5" />Temperature</span>
+                    <span className="spec-value">{sp.operatingConditions.temperature}</span>
+                  </div>
+                  <div className="spec-row">
+                    <span className="spec-label inline-flex items-center gap-1.5"><Gauge className="w-3.5 h-3.5" />pH</span>
+                    <span className="spec-value">pH {sp.operatingConditions.ph}</span>
+                  </div>
                 </div>
               </div>
             ))}
@@ -94,19 +86,21 @@ export default function LocationIndustryPage() {
       </section>
 
       {/* Chemistry options */}
-      <section className="section-padding">
+      <section className="section-padding bg-surface-muted">
         <div className="container-max">
-          <h2 className="text-2xl font-bold text-white mb-6">
-            Defoamer Chemistry for {industry.name}
-          </h2>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <SectionHeading eyebrow="Recommended Chemistry" title={`Defoamer Chemistry for ${industry.name}`} />
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
             {relevantChemistry.slice(0, 4).map((chem) => (
               <Link key={chem.slug} to={`/chemistry/${chem.slug}/${industrySlug}`}
-                className="p-5 rounded-xl bg-white/5 border border-white/5 hover:border-brand-500/30 transition-colors group">
-                <h3 className="text-white font-semibold mb-1 group-hover:text-brand-400 transition-colors">
+                className="card card-hover p-6 group flex flex-col">
+                <h3 className="text-ink-900 font-bold mb-3 group-hover:text-primary-600 transition-colors">
                   {chem.shortName}
                 </h3>
-                <p className="text-gray-400 text-sm">{chem.temperatureRange} · pH {chem.phRange}</p>
+                <div className="spec-row"><span className="spec-label">Temperature</span><span className="spec-value">{chem.temperatureRange}</span></div>
+                <div className="spec-row"><span className="spec-label">pH range</span><span className="spec-value">pH {chem.phRange}</span></div>
+                <span className="mt-4 inline-flex items-center text-sm font-semibold text-primary-600">
+                  Technical details <ArrowRight className="w-4 h-4 ml-1 group-hover:translate-x-1 transition-transform" />
+                </span>
               </Link>
             ))}
           </div>
@@ -115,19 +109,21 @@ export default function LocationIndustryPage() {
 
       {/* Common problems */}
       {relevantProblems.length > 0 && (
-        <section className="section-padding bg-navy-950/50">
+        <section className="section-padding">
           <div className="container-max">
-            <h2 className="text-2xl font-bold text-white mb-6">
-              Common Foam Problems in {industry.name}
-            </h2>
-            <div className="flex flex-wrap gap-3">
+            <SectionHeading eyebrow="Foam Problems" title={`Common Foam Problems in ${industry.name}`} />
+            <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
               {relevantProblems.slice(0, 6).map((p) => (
-                <Link key={p.slug} to={`/foam-problems/${p.slug}`}
-                  className="px-4 py-2 rounded-lg bg-white/5 border border-white/10 text-gray-300 hover:text-white hover:border-brand-500/30 transition-colors text-sm">
-                  {p.name}
-                </Link>
+                <li key={p.slug}>
+                  <Link to={`/foam-problems/${p.slug}`}
+                    className="card flex items-center gap-2.5 px-4 py-3 text-sm font-semibold text-ink-700 hover:text-primary-600 hover:border-primary-200 transition-colors group">
+                    <AlertTriangle className="w-4 h-4 text-brand-600 flex-shrink-0" />
+                    <span className="flex-1">{p.name}</span>
+                    <ArrowRight className="w-3.5 h-3.5 text-ink-400 group-hover:text-primary-600 transition-colors" />
+                  </Link>
+                </li>
               ))}
-            </div>
+            </ul>
           </div>
         </section>
       )}
@@ -137,17 +133,25 @@ export default function LocationIndustryPage() {
 
       <section className="section-padding">
         <div className="container-max">
-          <div className="bg-gradient-to-r from-brand-900/20 to-brand-800/10 border border-brand-500/15 rounded-2xl p-10 sm:p-14 text-center">
-            <h2 className="text-2xl sm:text-3xl font-bold text-white mb-4">
-              Need {industry.name.toLowerCase()} foam control in {locationName}?
-            </h2>
-            <p className="text-gray-300 mb-6 max-w-2xl mx-auto">
-              Tell us about your {industry.name.toLowerCase()} process and we'll configure a defoamer solution for your plant.
-            </p>
-            <Link to="/contact" className="btn-primary inline-flex items-center group">
-              Discuss Your Process
-              <ArrowRight className="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform" />
-            </Link>
+          <div className="bg-primary-700 rounded-lg shadow-card-hover p-10 sm:p-14">
+            <div className="max-w-2xl">
+              <p className="eyebrow-light mb-4">Technical Enquiry</p>
+              <h2 className="text-2xl sm:text-3xl font-bold text-white mb-4">
+                Need {industry.name.toLowerCase()} foam control in {locationName}?
+              </h2>
+              <p className="text-white/80 text-lg mb-8">
+                Tell us about your {industry.name.toLowerCase()} process and we'll configure a defoamer solution for your plant.
+              </p>
+              <div className="flex flex-col sm:flex-row gap-3">
+                <Link to="/contact" className="btn-accent group">
+                  Discuss Your Process
+                  <ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" />
+                </Link>
+                <a href="tel:+919313749421" className="btn-secondary">
+                  <Phone className="w-4 h-4 mr-2" /> +91 93137 49421
+                </a>
+              </div>
+            </div>
           </div>
         </div>
       </section>

@@ -1,10 +1,13 @@
 // ─── International Location Page ──────────────────────────────────
 
 import { useParams, Link, Navigate } from "react-router-dom";
-import { ArrowRight, Globe } from "lucide-react";
+import { ArrowRight, Globe, MapPin, Phone } from "lucide-react";
 import { industries } from "../data/industries";
 import { getCountryBySlug, getCityInCountry, countries } from "../data/locations";
 import { IndustryIcon } from "../data/industryIcons";
+import { media } from "../data/media";
+import PageHero from "../components/PageHero";
+import SectionHeading from "../components/SectionHeading";
 import { SEOHead, Breadcrumbs, FAQSection, RelatedPages } from "../seo";
 import { getGlobalLocationPageSEO, getGlobalHubSEO } from "../seo/globalLocationSeo";
 
@@ -29,39 +32,29 @@ export default function GlobalLocationPage() {
   );
 
   return (
-    <div className="min-h-screen bg-navy-900 pt-20">
+    <div className="bg-white">
       <SEOHead meta={seo.meta} schemas={seo.schemas} />
-      <section className="section-padding pb-10">
-        <div className="container-max">
-          <Breadcrumbs items={seo.breadcrumbs} />
-          <div className="flex items-center gap-2 mb-4">
-            <Globe className="w-5 h-5 text-brand-400" />
-            <span className="text-brand-400 font-medium text-sm uppercase tracking-wider">
-              {country.region} · {locationName}
-            </span>
-          </div>
-          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-white mb-4">
-            Foam Control Solutions in{" "}
-            <span className="text-gradient">{locationName}</span>
-          </h1>
-          <p className="text-lg text-gray-300 max-w-3xl leading-relaxed">
-            {country.industrialProfile}
-          </p>
-        </div>
-      </section>
+      <PageHero
+        image={media.warehouse}
+        imageAlt="Packed industrial goods ready for export"
+        eyebrow={`${country.region} · ${locationName}`}
+        title={`Foam Control Solutions in ${locationName}`}
+        subtitle={country.industrialProfile}
+        breadcrumbs={<Breadcrumbs items={seo.breadcrumbs} />}
+      />
 
-      <section className="section-padding bg-navy-950/50">
+      <section className="section-padding">
         <div className="container-max">
-          <h2 className="text-2xl font-bold text-white mb-6">
-            Industries We Serve in {locationName}
-          </h2>
+          <SectionHeading eyebrow="Industries" title={`Industries We Serve in ${locationName}`} />
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
             {relevantIndustries.map((ind) => (
               <Link key={ind.slug} to={`/solutions/${ind.slug}`}
-                className="block p-6 rounded-xl bg-white/5 border border-white/5 hover:border-brand-500/30 hover:bg-white/[0.07] transition-colors group">
-                <IndustryIcon slug={ind.slug} className="w-8 h-8 text-brand-400 mb-3" />
-                <h3 className="text-lg font-semibold text-white mb-2 group-hover:text-brand-400 transition-colors">{ind.name}</h3>
-                <p className="text-gray-400 text-sm leading-relaxed line-clamp-2">{ind.shortDesc}</p>
+                className="card card-hover block p-6 group">
+                <div className="w-12 h-12 rounded-md bg-primary-50 text-primary-600 flex items-center justify-center mb-4">
+                  <IndustryIcon slug={ind.slug} className="w-6 h-6" />
+                </div>
+                <h3 className="text-lg font-bold text-ink-900 mb-2 group-hover:text-primary-600 transition-colors">{ind.name}</h3>
+                <p className="text-ink-500 text-sm leading-relaxed line-clamp-2">{ind.shortDesc}</p>
               </Link>
             ))}
           </div>
@@ -69,17 +62,21 @@ export default function GlobalLocationPage() {
       </section>
 
       {!citySlug && country.cities.length > 0 && (
-        <section className="section-padding">
+        <section className="section-padding bg-surface-muted">
           <div className="container-max">
-            <h2 className="text-2xl font-bold text-white mb-6">Industrial Cities in {country.name}</h2>
-            <div className="flex flex-wrap gap-3">
+            <SectionHeading eyebrow="Industrial Cities" title={`Industrial Cities in ${country.name}`} />
+            <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
               {country.cities.map((c) => (
-                <Link key={c.slug} to={`/global/${countrySlug}/${c.slug}`}
-                  className="px-4 py-2 rounded-lg bg-white/5 border border-white/10 text-gray-300 hover:text-white hover:border-brand-500/30 transition-colors text-sm font-medium">
-                  {c.name}
-                </Link>
+                <li key={c.slug}>
+                  <Link to={`/global/${countrySlug}/${c.slug}`}
+                    className="card flex items-center gap-2.5 px-4 py-3 text-sm font-semibold text-ink-700 hover:text-primary-600 hover:border-primary-200 transition-colors group">
+                    <MapPin className="w-4 h-4 text-brand-600 flex-shrink-0" />
+                    <span className="flex-1">{c.name}</span>
+                    <ArrowRight className="w-3.5 h-3.5 text-ink-400 group-hover:text-primary-600 transition-colors" />
+                  </Link>
+                </li>
               ))}
-            </div>
+            </ul>
           </div>
         </section>
       )}
@@ -89,14 +86,22 @@ export default function GlobalLocationPage() {
 
       <section className="section-padding">
         <div className="container-max">
-          <div className="bg-gradient-to-r from-brand-900/20 to-brand-800/10 border border-brand-500/15 rounded-2xl p-10 sm:p-14 text-center">
-            <h2 className="text-2xl sm:text-3xl font-bold text-white mb-4">
-              Need foam control solutions in {locationName}?
-            </h2>
-            <Link to="/contact" className="btn-primary inline-flex items-center group">
-              Discuss Your Process
-              <ArrowRight className="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform" />
-            </Link>
+          <div className="bg-primary-700 rounded-lg shadow-card-hover p-10 sm:p-14">
+            <div className="max-w-2xl">
+              <p className="eyebrow-light mb-4">Technical Enquiry</p>
+              <h2 className="text-2xl sm:text-3xl font-bold text-white mb-8">
+                Need foam control solutions in {locationName}?
+              </h2>
+              <div className="flex flex-col sm:flex-row gap-3">
+                <Link to="/contact" className="btn-accent group">
+                  Discuss Your Process
+                  <ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" />
+                </Link>
+                <a href="tel:+919313749421" className="btn-secondary">
+                  <Phone className="w-4 h-4 mr-2" /> +91 93137 49421
+                </a>
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -109,31 +114,38 @@ export function GlobalHubPage() {
   const regions = [...new Set(countries.map((c) => c.region))];
 
   return (
-    <div className="min-h-screen bg-navy-900 pt-20">
+    <div className="bg-white">
       <SEOHead meta={seo.meta} schemas={seo.schemas} />
-      <section className="section-padding pb-10">
-        <div className="container-max">
-          <Breadcrumbs items={seo.breadcrumbs} />
-          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-white mb-4">
-            Global Foam Control <span className="text-gradient">Solutions</span>
-          </h1>
-          <p className="text-lg text-gray-300 max-w-3xl">
-            Industrial defoamer and antifoam solutions across {countries.length}+ countries worldwide.
-          </p>
-        </div>
-      </section>
+      <PageHero
+        image={media.warehouse}
+        imageAlt="Packed industrial goods ready for export"
+        eyebrow="Global Supply"
+        title="Global Foam Control Solutions"
+        subtitle={`Industrial defoamer and antifoam solutions across ${countries.length}+ countries worldwide.`}
+        breadcrumbs={<Breadcrumbs items={seo.breadcrumbs} />}
+      />
 
-      {regions.map((region) => (
-        <section key={region} className="section-padding border-t border-white/5">
+      {regions.map((region, idx) => (
+        <section key={region} className={`section-padding ${idx % 2 === 1 ? "bg-surface-muted" : ""}`}>
           <div className="container-max">
-            <h2 className="text-2xl font-bold text-white mb-6">{region}</h2>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <p className="eyebrow mb-4">Region</p>
+            <h2 className="section-title mb-8 flex items-center gap-3">
+              <Globe className="w-7 h-7 text-brand-600" />
+              {region}
+            </h2>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
               {countries.filter((c) => c.region === region).map((c) => (
                 <Link key={c.slug} to={`/global/${c.slug}`}
-                  className="p-5 rounded-xl bg-white/5 border border-white/5 hover:border-brand-500/30 transition-colors group">
-                  <h3 className="text-white font-semibold mb-1 group-hover:text-brand-400 transition-colors">{c.name}</h3>
-                  <p className="text-gray-400 text-sm line-clamp-2">{c.industrialProfile.split(".")[0]}.</p>
-                  <p className="text-brand-400/60 text-xs mt-2">{c.cities.length} cities</p>
+                  className="card card-hover p-6 group flex flex-col">
+                  <div className="flex items-center gap-2 mb-2">
+                    <MapPin className="w-4 h-4 text-brand-600 flex-shrink-0" />
+                    <h3 className="text-ink-900 font-bold group-hover:text-primary-600 transition-colors">{c.name}</h3>
+                  </div>
+                  <p className="text-ink-500 text-sm leading-relaxed line-clamp-2 mb-4">{c.industrialProfile.split(".")[0]}.</p>
+                  <div className="mt-auto flex items-center justify-between pt-3 border-t border-surface-line text-xs">
+                    <span className="text-ink-400">{c.cities.length} cities</span>
+                    <ArrowRight className="w-4 h-4 text-primary-600 group-hover:translate-x-1 transition-transform" />
+                  </div>
                 </Link>
               ))}
             </div>
