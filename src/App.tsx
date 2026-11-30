@@ -40,15 +40,15 @@ const GlobalHubPage = lazy(() => import("./pages/GlobalLocationPage").then((m) =
 
 function PageLoader() {
   return (
-    <div className="min-h-screen bg-navy-900 flex items-center justify-center">
-      <div className="w-8 h-8 border-2 border-brand-400 border-t-transparent rounded-full animate-spin" />
+    <div className="min-h-screen bg-white flex items-center justify-center">
+      <div className="w-8 h-8 border-2 border-primary-600 border-t-transparent rounded-full animate-spin" />
     </div>
   );
 }
 
 function App() {
   return (
-    <div className="min-h-screen bg-navy-900">
+    <div className="min-h-screen bg-white">
       <ScrollToTop />
       <Navbar />
       <main>

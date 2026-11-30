@@ -1,198 +1,319 @@
 import { Link } from 'react-router-dom'
-import { ArrowRight, Droplets, Settings, Leaf, Globe, Factory, FlaskConical, Shield, Zap } from 'lucide-react'
+import {
+  ArrowRight, FlaskConical, Microscope, Factory, ClipboardCheck, Thermometer, Gauge, Leaf,
+  FileText, Truck, Users, CheckCircle2, Phone,
+} from 'lucide-react'
 import { industries } from '../data/industries'
-import { IndustryIcon } from '../data/industryIcons'
+import { chemistryPlatforms } from '../data/chemistryPlatforms'
+import { media, chemistryImages } from '../data/media'
+import SectionHeading from '../components/SectionHeading'
 import { SEOHead, FAQSection, getHomePageSEO } from '../seo'
 
 const Home = () => {
-  const seo = getHomePageSEO();
-  const signals = [
-    { icon: <Settings className="w-7 h-7" />, title: 'Application-Driven', desc: 'Solutions configured for your specific process conditions, not generic products.', bgImage: 'https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=800&q=60' },
-    { icon: <FlaskConical className="w-7 h-7" />, title: 'Chemistry-Aware', desc: 'We select the right chemistry platform based on your operating window.', bgImage: 'https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?w=800&q=60' },
-    { icon: <Leaf className="w-7 h-7" />, title: 'Sustainability-Aware', desc: 'Lower dosage, biodegradable options and water-reuse compatible grades.', bgImage: 'https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=800&q=60' },
-    { icon: <Zap className="w-7 h-7" />, title: 'Growing Capability', desc: 'Expanding across industries with engineered foam control solutions.', bgImage: 'https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?w=800&q=60' },
+  const seo = getHomePageSEO()
+
+  const facts = [
+    { num: '5', label: 'Chemistry platforms', sub: 'Silicone to fatty-ester' },
+    { num: '22+', label: 'Product grades', sub: 'Emulsions, compounds, powders' },
+    { num: '10+', label: 'Industries served', sub: 'Across India & abroad' },
+    { num: '30–50%', label: 'Typical dosage savings', sub: 'Through grade optimisation' },
+  ]
+
+  const steps = [
+    { icon: <Microscope className="w-6 h-6" />, title: 'Process Audit', desc: 'We study your foam mechanism, temperature, pH, shear and chemistry before recommending anything.' },
+    { icon: <FlaskConical className="w-6 h-6" />, title: 'Lab Screening', desc: 'Candidate grades are screened against your process fluid for knockdown, persistence and compatibility.' },
+    { icon: <Factory className="w-6 h-6" />, title: 'Plant Trial', desc: 'Field trials under real plant conditions with dosage and dosing-point optimisation.' },
+    { icon: <ClipboardCheck className="w-6 h-6" />, title: 'Supply & Support', desc: 'Consistent batch supply with QC documentation and ongoing technical follow-up.' },
   ]
 
   return (
-    <div className="min-h-screen bg-navy-900">
+    <div className="bg-white">
       <SEOHead meta={seo.meta} schemas={seo.schemas} />
-      {/* Hero */}
-      <section className="relative min-h-screen flex items-center overflow-hidden">
-        {/* Background Image */}
+
+      {/* ── Hero ───────────────────────────────────────────── */}
+      <section className="relative min-h-[88vh] flex items-center overflow-hidden bg-navy-900">
         <div className="absolute inset-0">
           <img
-            src="https://images.unsplash.com/photo-1768128834456-0bb2432f727a?w=1600&q=80"
-            alt="Industrial chemical processing facility"
+            src={media.processPlant}
+            alt="Stainless steel chemical process plant with piping and reactors"
             className="w-full h-full object-cover"
             loading="eager"
           />
-          <div className="absolute inset-0 bg-navy-950/60" />
-          <div className="absolute inset-0 bg-gradient-to-t from-navy-900 via-navy-900/20 to-transparent" />
-          <div className="absolute inset-0 bg-gradient-to-r from-navy-950/50 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-r from-primary-900/95 via-primary-900/75 to-primary-900/10" />
         </div>
 
-        <div className="relative z-10 container-max px-4 sm:px-6 lg:px-8 py-32">
-          <div className="max-w-4xl">
-            <div className="flex items-center space-x-2 mb-6">
-              <Droplets className="w-5 h-5 text-brand-400" />
-              <span className="text-brand-400 font-medium text-sm uppercase tracking-wider">Foam Control Solutions</span>
-            </div>
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-white mb-6 leading-tight">
-              Industrial Foam Control Solutions Engineered for Process Efficiency{' '}
-              <span className="text-gradient">&amp; Sustainability</span>
+        <div className="relative z-10 container-max w-full px-4 sm:px-6 lg:px-8 pt-40 pb-40">
+          <div className="max-w-3xl">
+            <p className="eyebrow-light mb-6">Specialty Chemicals · Foam Control</p>
+            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-white mb-6 leading-[1.08]">
+              Defoamers &amp; Antifoams Engineered for Your Process
             </h1>
-            <p className="text-lg sm:text-xl text-gray-300 mb-10 max-w-3xl leading-relaxed">
-              Application-specific defoamers and antifoams designed for textiles, wastewater, paints, paper, construction, fermentation and sensitive water systems.
+            <p className="text-lg sm:text-xl text-white/85 mb-10 max-w-2xl leading-relaxed">
+              Application-specific foam control chemistry for textiles, wastewater, paints, paper, construction,
+              fermentation and sensitive water systems — formulated, tested and supplied from Surat, India.
             </p>
-            <div className="flex flex-col sm:flex-row gap-4">
-              <Link to="/contact" className="btn-primary text-base px-8 py-4 inline-flex items-center group">
-                Discuss Your Process
+            <div className="flex flex-col sm:flex-row gap-3">
+              <Link to="/chemistry" className="btn-accent text-base px-8 py-4 group">
+                Explore Our Products
                 <ArrowRight className="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform" />
               </Link>
-              <Link to="/solutions" className="btn-secondary text-base px-8 py-4">
-                Explore Solutions
+              <Link to="/contact" className="btn-secondary text-base px-8 py-4">
+                Request a Sample
               </Link>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Key Signals */}
-      <section className="section-padding bg-navy-950/50">
+      {/* ── Key facts bar (overlaps hero) ──────────────────── */}
+      <section className="relative z-20 -mt-20 px-4 sm:px-6 lg:px-8">
         <div className="container-max">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {signals.map((s, i) => (
+          <div className="grid grid-cols-2 lg:grid-cols-4 bg-white rounded-lg shadow-card-hover border border-surface-line overflow-hidden">
+            {facts.map((f, i) => (
               <div
-                key={i}
-                className="relative rounded-xl border border-white/5 hover:border-brand-500/20 transition-colors duration-200 overflow-hidden group"
+                key={f.label}
+                className={`p-6 lg:p-8 ${i > 0 ? 'lg:border-l' : ''} ${i % 2 === 1 ? 'border-l' : ''} ${i > 1 ? 'border-t lg:border-t-0' : ''} border-surface-line`}
               >
-                <div className="absolute inset-0">
-                  <img src={s.bgImage} alt="" className="w-full h-full object-cover opacity-30 group-hover:opacity-40 transition-opacity duration-500" loading="lazy" />
-                  <div className="absolute inset-0 bg-gradient-to-t from-navy-950/90 via-navy-900/70 to-navy-900/60" />
-                </div>
-                <div className="relative z-10 p-6">
-                  <div className="w-12 h-12 bg-brand-600/15 rounded-lg flex items-center justify-center mb-4 text-brand-400">
-                    {s.icon}
-                  </div>
-                  <h3 className="text-lg font-semibold text-white mb-2">{s.title}</h3>
-                  <p className="text-gray-400 text-sm leading-relaxed">{s.desc}</p>
-                </div>
+                <div className="text-3xl lg:text-4xl font-bold text-primary-600 mb-1">{f.num}</div>
+                <div className="text-sm font-semibold text-ink-900">{f.label}</div>
+                <div className="text-xs text-ink-400 mt-0.5">{f.sub}</div>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Industries Overview */}
+      {/* ── Company intro ──────────────────────────────────── */}
       <section className="section-padding">
-        <div className="container-max">
-          <div className="text-center mb-14">
-            <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4">Solutions by Industry</h2>
-            <p className="text-gray-400 text-lg max-w-2xl mx-auto">
-              Every industry has unique foam challenges. We engineer solutions for each.
+        <div className="container-max grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+          <div className="relative">
+            <img
+              src={media.chemistPipette}
+              alt="Chemist testing a defoamer formulation in the laboratory"
+              className="w-full aspect-[4/3] object-cover rounded-lg shadow-card"
+              loading="lazy"
+            />
+            <div className="hidden sm:block absolute -bottom-8 -right-6 w-48 bg-primary-700 text-white p-5 rounded-lg shadow-card-hover">
+              <FlaskConical className="w-7 h-7 text-brand-300 mb-2" />
+              <p className="text-sm font-semibold leading-snug">Formulation &amp; application support</p>
+            </div>
+            <div className="absolute -top-4 -left-4 w-24 h-24 border-l-4 border-t-4 border-brand-500 rounded-tl-lg -z-10" />
+          </div>
+          <div>
+            <p className="eyebrow mb-4">About ChemAssure Global</p>
+            <h2 className="section-title mb-6">A specialty chemical company focused on one thing: controlling foam</h2>
+            <p className="lead mb-5">
+              Large chemical companies sell from a catalogue. We engineer from your process. Every grade we supply is
+              selected and configured for your temperature, pH, shear and downstream requirements.
             </p>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-            {industries.map((ind) => (
-              <Link
-                key={ind.slug}
-                to={`/solutions/${ind.slug}`}
-                className="relative block rounded-xl border border-white/5 hover:border-brand-500/30 transition-colors duration-200 group h-full overflow-hidden"
-              >
-                <div className="absolute inset-0">
-                  <img src={ind.heroImage} alt="" className="w-full h-full object-cover opacity-30 group-hover:opacity-40 transition-opacity duration-500" loading="lazy" />
-                  <div className="absolute inset-0 bg-gradient-to-t from-navy-950/90 via-navy-900/70 to-navy-900/60" />
-                </div>
-                <div className="relative z-10 p-6">
-                  <IndustryIcon slug={ind.slug} className="w-8 h-8 text-brand-400 mb-3" />
-                  <h3 className="text-lg font-semibold text-white mb-2 group-hover:text-brand-400 transition-colors duration-200">{ind.name}</h3>
-                  <p className="text-gray-400 text-sm leading-relaxed">{ind.shortDesc}</p>
-                </div>
-              </Link>
-            ))}
-          </div>
-
-          <div className="text-center mt-10">
-            <Link to="/solutions" className="text-brand-400 hover:text-brand-300 font-medium inline-flex items-center group transition-colors duration-200">
-              View all industry solutions
-              <ArrowRight className="w-4 h-4 ml-1 group-hover:translate-x-1 transition-transform" />
+            <ul className="space-y-3 mb-8">
+              {[
+                'Process-first engineering — conditions analysed before chemistry is recommended',
+                'Direct access to our founder and technical team — no call centres',
+                'Honest sustainability — biodegradable and silicone-free options where they make sense',
+              ].map((t) => (
+                <li key={t} className="flex items-start gap-3 text-ink-700">
+                  <CheckCircle2 className="w-5 h-5 text-brand-600 flex-shrink-0 mt-0.5" />
+                  <span>{t}</span>
+                </li>
+              ))}
+            </ul>
+            <Link to="/about" className="btn-outline group">
+              Company Profile
+              <ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" />
             </Link>
           </div>
         </div>
       </section>
 
-      {/* Why Us */}
-      <section className="section-padding bg-navy-950/50">
+      {/* ── Product portfolio ──────────────────────────────── */}
+      <section className="section-padding bg-surface-muted">
         <div className="container-max">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-            <div>
-              <h2 className="text-3xl sm:text-4xl font-bold text-white mb-6">
-                Why ChemAssure Global?
-              </h2>
-              <p className="text-gray-300 text-lg mb-8 leading-relaxed">
-                Large chemical companies sell from a catalogue. We engineer from your process. That's the difference between a product and a solution.
-              </p>
-              <div className="space-y-4">
-                {[
-                  { icon: <Factory className="w-5 h-5" />, text: "Process-first engineering - we analyze your conditions before recommending chemistry" },
-                  { icon: <Shield className="w-5 h-5" />, text: "Direct access to our founder and technical team - no call centers" },
-                  { icon: <Globe className="w-5 h-5" />, text: "Serving 10+ industries across India with global-standard engineering" },
-                  { icon: <Leaf className="w-5 h-5" />, text: "Honest sustainability - we don't make blanket green claims" },
-                  { icon: <Zap className="w-5 h-5" />, text: "Dosage optimization that typically reduces chemical costs by 30-50%" },
-                ].map((item, i) => (
-                  <div key={i} className="flex items-start space-x-3">
-                    <div className="text-brand-400 mt-0.5">{item.icon}</div>
-                    <span className="text-gray-300">{item.text}</span>
+          <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 mb-12">
+            <SectionHeading
+              className="!mb-0"
+              eyebrow="Product Portfolio"
+              title="Five chemistry platforms. One right answer for your process."
+              lead="Our defoamers and antifoams are built on five chemistry platforms, each with a defined operating window. Choose by temperature, pH and sensitivity — or let us choose with you."
+            />
+            <Link to="/chemistry" className="btn-primary self-start lg:self-auto group whitespace-nowrap">
+              View All Products
+              <ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" />
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {chemistryPlatforms.map((c, i) => (
+              <Link
+                key={c.slug}
+                to={`/chemistry/${c.slug}`}
+                className={`card card-hover group overflow-hidden flex flex-col ${i === 0 ? 'lg:row-span-1' : ''}`}
+              >
+                <div className="relative h-44 overflow-hidden">
+                  <img src={chemistryImages[c.slug] ?? media.glassware} alt={c.name} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" />
+                  <span className="absolute top-4 left-4 bg-white/95 text-primary-700 text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded">
+                    {c.shortName}
+                  </span>
+                </div>
+                <div className="p-6 flex flex-col flex-1">
+                  <h3 className="text-lg font-bold text-ink-900 mb-2 group-hover:text-primary-600 transition-colors">{c.name}</h3>
+                  <p className="text-sm text-ink-500 leading-relaxed mb-4 line-clamp-3">{c.description}</p>
+                  <div className="mt-auto">
+                    <div className="spec-row"><span className="spec-label inline-flex items-center gap-1.5"><Thermometer className="w-3.5 h-3.5" />Temperature</span><span className="spec-value">{c.temperatureRange}</span></div>
+                    <div className="spec-row"><span className="spec-label inline-flex items-center gap-1.5"><Gauge className="w-3.5 h-3.5" />pH range</span><span className="spec-value">{c.phRange}</span></div>
+                    <div className="spec-row"><span className="spec-label inline-flex items-center gap-1.5"><Leaf className="w-3.5 h-3.5" />Biodegradability</span><span className="spec-value">{c.biodegradability.split('(')[0].trim()}</span></div>
+                    <span className="mt-4 inline-flex items-center text-sm font-semibold text-primary-600">
+                      Technical details <ArrowRight className="w-4 h-4 ml-1 group-hover:translate-x-1 transition-transform" />
+                    </span>
                   </div>
-                ))}
-              </div>
-              <div className="flex flex-col sm:flex-row gap-3 mt-8">
-                <Link to="/request-pricing" className="btn-primary text-sm px-6 py-3 inline-flex items-center group">
-                  Request Pricing
-                  <ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" />
-                </Link>
-                <Link to="/blog" className="btn-secondary text-sm px-6 py-3">
-                  Read Our Blog
-                </Link>
+                </div>
+              </Link>
+            ))}
+
+            {/* Custom formulation card */}
+            <div className="rounded-lg overflow-hidden relative flex flex-col justify-end min-h-[320px] bg-primary-800">
+              <img src={media.labTeam} alt="" className="absolute inset-0 w-full h-full object-cover opacity-35" loading="lazy" />
+              <div className="relative p-7">
+                <p className="eyebrow-light mb-3">Custom Formulation</p>
+                <h3 className="text-2xl font-bold text-white mb-3">Can't find the right grade?</h3>
+                <p className="text-white/80 text-sm mb-6">We develop custom defoamer formulations for unusual process conditions and specific compliance requirements.</p>
+                <Link to="/contact" className="btn-accent text-sm px-5 py-2.5">Talk to a Chemist</Link>
               </div>
             </div>
-            <div className="grid grid-cols-2 gap-4">
-              {[
-                { num: "10+", label: "Industries Served" },
-                { num: "5", label: "Chemistry Platforms" },
-                { num: "22+", label: "Product Grades" },
-                { num: "3", label: "ECO Grade Levels" },
-              ].map((stat, i) => (
-                <div key={i} className="p-6 rounded-xl bg-white/5 border border-white/5 text-center">
-                  <div className="text-3xl font-bold text-brand-400 mb-1">{stat.num}</div>
-                  <div className="text-gray-400 text-sm">{stat.label}</div>
+          </div>
+        </div>
+      </section>
+
+      {/* ── Industries ─────────────────────────────────────── */}
+      <section className="section-padding">
+        <div className="container-max">
+          <SectionHeading
+            align="center"
+            eyebrow="Industries We Serve"
+            title="Foam control for process industries"
+            lead="Every industry has its own foam mechanism. We supply grades configured for the sub-processes inside each one."
+          />
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5">
+            {industries.map((ind) => (
+              <Link key={ind.slug} to={`/solutions/${ind.slug}`} className="group relative block h-64 rounded-lg overflow-hidden shadow-card">
+                <img src={ind.heroImage} alt={ind.name} className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" />
+                <div className="absolute inset-0 bg-gradient-to-t from-primary-900/95 via-primary-900/40 to-transparent" />
+                <div className="absolute inset-x-0 bottom-0 p-5">
+                  <div className="w-8 h-[3px] bg-brand-500 mb-3 group-hover:w-14 transition-all" />
+                  <h3 className="text-base font-bold text-white leading-snug">{ind.name}</h3>
+                  <span className="mt-1 inline-flex items-center text-xs font-semibold text-white/80 opacity-0 group-hover:opacity-100 transition-opacity">
+                    View solutions <ArrowRight className="w-3.5 h-3.5 ml-1" />
+                  </span>
                 </div>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ── Lab to plant ───────────────────────────────────── */}
+      <section className="section-padding bg-surface-muted">
+        <div className="container-max grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          <div className="lg:col-span-5 order-2 lg:order-1">
+            <p className="eyebrow mb-4">How We Work</p>
+            <h2 className="section-title mb-4">From the lab bench to your plant</h2>
+            <p className="lead mb-10">A disciplined, four-stage approach so the grade that reaches your plant is the one that works there.</p>
+            <ol className="relative border-l-2 border-primary-100 ml-5 space-y-8">
+              {steps.map((s, i) => (
+                <li key={s.title} className="pl-10 relative">
+                  <span className="absolute -left-[22px] top-0 w-11 h-11 rounded-full bg-white border-2 border-primary-600 text-primary-600 flex items-center justify-center">
+                    {s.icon}
+                  </span>
+                  <p className="text-xs font-bold text-brand-700 tracking-widest mb-1">STEP 0{i + 1}</p>
+                  <h3 className="text-lg font-bold text-ink-900 mb-1">{s.title}</h3>
+                  <p className="text-sm text-ink-500 leading-relaxed">{s.desc}</p>
+                </li>
+              ))}
+            </ol>
+          </div>
+          <div className="lg:col-span-7 order-1 lg:order-2 grid grid-cols-2 gap-4">
+            <img src={media.qcLab} alt="Quality control laboratory" className="col-span-2 w-full h-72 object-cover rounded-lg shadow-card" loading="lazy" />
+            <img src={media.engineer} alt="Engineer working on process equipment" className="w-full h-48 object-cover rounded-lg shadow-card" loading="lazy" />
+            <img src={media.plantNight} alt="Chemical process plant at night" className="w-full h-48 object-cover rounded-lg shadow-card" loading="lazy" />
+          </div>
+        </div>
+      </section>
+
+      {/* ── Quality & service ──────────────────────────────── */}
+      <section className="section-padding">
+        <div className="container-max">
+          <SectionHeading
+            eyebrow="Quality & Service"
+            title="What every customer receives"
+            lead="Industrial buyers need more than a drum of chemical. This is what comes with every ChemAssure grade."
+          />
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {[
+              { icon: <FileText className="w-6 h-6" />, title: 'Technical Documentation', desc: 'Technical data and safety information for every grade, plus batch QC records on request.' },
+              { icon: <Microscope className="w-6 h-6" />, title: 'Raw Material Traceability', desc: 'Formulations traceable to raw materials from established suppliers, with batch records.' },
+              { icon: <Users className="w-6 h-6" />, title: 'On-Site Technical Support', desc: 'Engineers who visit your plant for trials, dosing optimisation and troubleshooting.' },
+              { icon: <Truck className="w-6 h-6" />, title: 'Reliable Supply', desc: 'Consistent batch quality in industrial pack sizes, dispatched from Surat, Gujarat.' },
+            ].map((q) => (
+              <div key={q.title} className="card p-7 border-t-[3px] border-t-primary-600">
+                <div className="w-12 h-12 rounded-md bg-primary-50 text-primary-600 flex items-center justify-center mb-5">{q.icon}</div>
+                <h3 className="text-base font-bold text-ink-900 mb-2">{q.title}</h3>
+                <p className="text-sm text-ink-500 leading-relaxed">{q.desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ── Sustainability band ────────────────────────────── */}
+      <section className="relative overflow-hidden">
+        <img src={media.greenLandscape} alt="" className="absolute inset-0 w-full h-full object-cover" loading="lazy" />
+        <div className="absolute inset-0 bg-gradient-to-r from-brand-950/95 via-brand-900/85 to-brand-900/30" />
+        <div className="relative container-max px-4 sm:px-6 lg:px-8 py-20 lg:py-28">
+          <div className="max-w-2xl">
+            <p className="eyebrow-light mb-4">Sustainability</p>
+            <h2 className="text-3xl sm:text-4xl font-bold text-white mb-5">Lower dosage. Cleaner effluent. Honest claims.</h2>
+            <p className="text-white/85 text-lg leading-relaxed mb-8">
+              Our ECO-graded options include biodegradable, silicone-free and water-reuse compatible chemistries — and
+              optimised dosage means less chemical in your effluent, whatever the platform.
+            </p>
+            <div className="flex flex-wrap gap-3 mb-8">
+              {['Lower dosage', 'Biodegradable options', 'Silicone-free grades', 'Water-reuse compatible'].map((t) => (
+                <span key={t} className="px-3 py-1.5 rounded border border-white/30 bg-white/10 text-white text-sm font-medium">{t}</span>
               ))}
             </div>
-          </div>
-        </div>
-      </section>
-
-      {/* CTA */}
-      <section className="section-padding">
-        <div className="container-max">
-          <div className="text-center bg-gradient-to-r from-brand-900/30 to-brand-800/20 border border-brand-500/20 rounded-2xl p-12 sm:p-16">
-            <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4">
-              Discuss Your Process with Our Technical Team
-            </h2>
-            <p className="text-gray-300 text-lg mb-8 max-w-2xl mx-auto">
-              Tell us about your foam challenge. We'll recommend a solution configured for your specific operating conditions.
-            </p>
-            <Link to="/contact" className="btn-primary text-base px-10 py-4 inline-flex items-center group">
-              Start a Conversation
-              <ArrowRight className="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform" />
+            <Link to="/sustainability" className="btn-secondary group">
+              Our Sustainability Approach
+              <ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" />
             </Link>
           </div>
         </div>
       </section>
 
-      {/* FAQ Section for SEO */}
+      {/* ── CTA ────────────────────────────────────────────── */}
+      <section className="section-padding">
+        <div className="container-max">
+          <div className="grid grid-cols-1 lg:grid-cols-2 rounded-lg overflow-hidden shadow-card-hover">
+            <div className="bg-primary-700 p-10 sm:p-14">
+              <p className="eyebrow-light mb-4">Technical Enquiry</p>
+              <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4">Tell us about your foam problem</h2>
+              <p className="text-white/80 text-lg mb-8">
+                Share your process, temperature and pH. Our chemists will recommend a grade and arrange a sample for trial.
+              </p>
+              <div className="flex flex-col sm:flex-row gap-3">
+                <Link to="/contact" className="btn-accent group">
+                  Request a Sample
+                  <ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" />
+                </Link>
+                <a href="tel:+919313749421" className="btn-secondary">
+                  <Phone className="w-4 h-4 mr-2" /> +91 93137 49421
+                </a>
+              </div>
+            </div>
+            <img src={media.labAnalysis} alt="Analyst working with laboratory instruments" className="w-full h-64 lg:h-full object-cover" loading="lazy" />
+          </div>
+        </div>
+      </section>
+
       <FAQSection faqs={seo.faqs} />
     </div>
   )
