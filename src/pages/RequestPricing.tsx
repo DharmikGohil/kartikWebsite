@@ -3,6 +3,8 @@ import { Send, CheckCircle, MessageCircle, Mail, Phone, MapPin } from 'lucide-re
 import { SEOHead, Breadcrumbs } from '../seo'
 import { SITE_NAME } from '../seo/config'
 import { buildBreadcrumbSchema, buildWebPageSchema } from '../seo/schema'
+import { media } from '../data/media'
+import PageHero from '../components/PageHero'
 
 const industryOptions = [
   "Textile Processing", "Wastewater Treatment", "Paints & Coatings", "Paper & Pulp",
@@ -69,41 +71,35 @@ Contact: ${formData.name} | ${formData.email} | ${formData.company} | ${formData
     }
   }
 
-  const inputClass = "w-full px-4 py-3 bg-white/5 text-white border border-white/10 rounded-lg focus:ring-2 focus:ring-brand-500 focus:border-brand-500/50 transition-colors duration-200 placeholder-gray-500 text-sm"
-  const labelClass = "block text-sm font-medium text-gray-300 mb-1.5"
+  const inputClass = "w-full px-4 py-3 bg-white text-ink-900 border border-surface-line rounded-md focus:outline-none focus:border-primary-500 focus:ring-2 focus:ring-primary-100 transition-colors duration-200 placeholder:text-ink-400 text-sm"
+  const labelClass = "block text-sm font-semibold text-ink-700 mb-1.5"
 
   return (
-    <div className="min-h-screen bg-navy-900 pt-20">
+    <div className="min-h-screen bg-white">
       <SEOHead
         meta={{ title: `Request Pricing | ${SITE_NAME}`, description: "Request pricing for ChemAssure Global defoamer and antifoam products. Get a customized quote for your industrial foam control needs.", canonical: "/request-pricing" }}
         schemas={[buildBreadcrumbSchema(breadcrumbs), buildWebPageSchema("Request Pricing", "Get pricing for industrial foam control products.", "/request-pricing")]}
       />
 
-      <section className="relative overflow-hidden">
-        <div className="absolute inset-0">
-          <img src="https://images.unsplash.com/photo-1768268959053-770212976791?w=1200&q=80" alt="Industrial golden pipes and machinery" className="w-full h-full object-cover" loading="eager" />
-          <div className="absolute inset-0 bg-navy-950/60" />
-          <div className="absolute inset-0 bg-gradient-to-t from-navy-900 via-navy-900/30 to-transparent" />
-        </div>
-        <div className="relative z-10 section-padding pb-10 pt-28">
-          <div className="container-max max-w-3xl">
-            <Breadcrumbs items={breadcrumbs} />
-            <h1 className="text-4xl sm:text-5xl font-bold text-white mb-4">
-              Request <span className="text-gradient">Pricing</span>
-            </h1>
-            <p className="text-lg text-gray-300 leading-relaxed">
-              Tell us what you need and we'll provide a customized quote. Pricing depends on product grade, volume, and delivery requirements.
-            </p>
-          </div>
-        </div>
-      </section>
+      <PageHero
+        image={media.warehouse}
+        imageAlt="Packed chemical products in a warehouse"
+        eyebrow="Commercial Enquiry"
+        breadcrumbs={<Breadcrumbs items={breadcrumbs} />}
+        title="Request Pricing"
+        subtitle="Tell us what you need and we'll provide a customized quote. Pricing depends on product grade, volume, and delivery requirements."
+      />
 
-      <section className="section-padding pt-0">
+      <section className="section-padding bg-surface-muted">
         <div className="container-max">
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-10">
             <div className="lg:col-span-2">
               {!isSubmitted ? (
-                <form onSubmit={handleSubmit} className="space-y-5">
+                <form onSubmit={handleSubmit} className="card p-6 sm:p-8 space-y-5">
+                  <div>
+                    <p className="eyebrow mb-3">Quote Request</p>
+                    <h2 className="text-2xl font-bold text-ink-900">Your Requirements</h2>
+                  </div>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div>
                       <label htmlFor="name" className={labelClass}>Full Name *</label>
@@ -128,7 +124,7 @@ Contact: ${formData.name} | ${formData.email} | ${formData.company} | ${formData
                     <label htmlFor="industry" className={labelClass}>Industry *</label>
                     <select id="industry" name="industry" value={formData.industry} onChange={handleChange} required className={inputClass}>
                       <option value="">Select industry</option>
-                      {industryOptions.map(opt => <option key={opt} value={opt} className="bg-navy-800">{opt}</option>)}
+                      {industryOptions.map(opt => <option key={opt} value={opt}>{opt}</option>)}
                     </select>
                   </div>
                   <div>
@@ -144,12 +140,12 @@ Contact: ${formData.name} | ${formData.email} | ${formData.company} | ${formData
                     <textarea id="additionalNotes" name="additionalNotes" value={formData.additionalNotes} onChange={handleChange} rows={3} className={inputClass + " resize-none"} placeholder="Delivery location, packaging preference, urgency..." />
                   </div>
                   <div className="flex items-start space-x-3">
-                    <input type="checkbox" id="agreeToTerms" name="agreeToTerms" checked={formData.agreeToTerms} onChange={handleChange} required className="w-4 h-4 text-brand-500 bg-white/5 border-white/20 rounded focus:ring-brand-500 mt-1" />
-                    <label htmlFor="agreeToTerms" className="text-sm text-gray-400">
+                    <input type="checkbox" id="agreeToTerms" name="agreeToTerms" checked={formData.agreeToTerms} onChange={handleChange} required className="w-4 h-4 accent-primary-600 border-surface-line rounded focus:ring-primary-500 mt-1" />
+                    <label htmlFor="agreeToTerms" className="text-sm text-ink-500">
                       I agree to the processing of my data for the purpose of providing a pricing quote.
                     </label>
                   </div>
-                  <button type="submit" disabled={isSubmitting || !formData.agreeToTerms} className={`w-full py-3.5 px-8 rounded-lg font-semibold text-sm ${isSubmitting || !formData.agreeToTerms ? 'bg-gray-700/30 text-gray-500 cursor-not-allowed' : 'btn-primary'}`}>
+                  <button type="submit" disabled={isSubmitting || !formData.agreeToTerms} className={`w-full py-3.5 px-8 rounded-md font-semibold text-sm ${isSubmitting || !formData.agreeToTerms ? 'bg-surface-line text-ink-400 cursor-not-allowed' : 'btn-primary'}`}>
                     {isSubmitting ? (
                       <span className="flex items-center justify-center space-x-2"><span className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" /><span>Sending...</span></span>
                     ) : (
@@ -158,35 +154,36 @@ Contact: ${formData.name} | ${formData.email} | ${formData.company} | ${formData
                   </button>
                 </form>
               ) : (
-                <div className="text-center p-10 bg-white/5 rounded-2xl border border-brand-500/20">
-                  <CheckCircle className="w-14 h-14 text-brand-400 mx-auto mb-4" />
-                  <h3 className="text-2xl font-bold text-white mb-2">Request Received</h3>
-                  <p className="text-gray-300">We'll prepare a customized quote and respond within 1 business day.</p>
+                <div className="card text-center p-10 border-t-[3px] border-t-brand-500">
+                  <CheckCircle className="w-14 h-14 text-brand-600 mx-auto mb-4" />
+                  <h3 className="text-2xl font-bold text-ink-900 mb-2">Request Received</h3>
+                  <p className="text-ink-700">We'll prepare a customized quote and respond within 1 business day.</p>
                 </div>
               )}
             </div>
 
             <div className="space-y-6">
-              <div className="p-6 rounded-xl bg-white/5 border border-white/5">
-                <h3 className="text-lg font-semibold text-white mb-4">Contact Information</h3>
+              <div className="p-7 rounded-lg bg-primary-700 text-white shadow-card">
+                <p className="eyebrow-light mb-3">Get in Touch</p>
+                <h3 className="text-lg font-bold text-white mb-5">Contact Information</h3>
                 <div className="space-y-4">
-                  <a href="mailto:chemsassureglobal@gmail.com" className="flex items-center space-x-3 text-gray-400 hover:text-brand-400 transition-colors text-sm">
-                    <Mail size={16} className="text-brand-400" /><span>chemsassureglobal@gmail.com</span>
+                  <a href="mailto:chemsassureglobal@gmail.com" className="flex items-center space-x-3 text-white/85 hover:text-white transition-colors text-sm">
+                    <Mail size={16} className="text-brand-300 flex-shrink-0" /><span>chemsassureglobal@gmail.com</span>
                   </a>
-                  <a href="tel:+919313749421" className="flex items-center space-x-3 text-gray-400 hover:text-brand-400 transition-colors text-sm">
-                    <Phone size={16} className="text-brand-400" /><span>+91 93137 49421</span>
+                  <a href="tel:+919313749421" className="flex items-center space-x-3 text-white/85 hover:text-white transition-colors text-sm">
+                    <Phone size={16} className="text-brand-300 flex-shrink-0" /><span>+91 93137 49421</span>
                   </a>
-                  <div className="flex items-center space-x-3 text-gray-400 text-sm">
-                    <MapPin size={16} className="text-brand-400" /><span>Ground Floor, Plot No. 134, Pramukh Park Society, Sanya Road, Simada Gam, Patel Park, Surat - 395006, Gujarat, India</span>
+                  <div className="flex items-start space-x-3 text-white/85 text-sm">
+                    <MapPin size={16} className="text-brand-300 flex-shrink-0" /><span>Ground Floor, Plot No. 134, Pramukh Park Society, Sanya Road, Simada Gam, Patel Park, Surat - 395006, Gujarat, India</span>
                   </div>
                 </div>
               </div>
-              <a href="https://wa.me/919313749421" className="flex items-center justify-center space-x-2 w-full py-3 px-6 bg-green-600 hover:bg-green-700 text-white font-semibold rounded-lg transition-colors text-sm">
+              <a href="https://wa.me/919313749421" className="flex items-center justify-center space-x-2 w-full py-3 px-6 bg-brand-600 hover:bg-brand-700 text-white font-semibold rounded-md transition-colors text-sm">
                 <MessageCircle className="w-4 h-4" /><span>Chat on WhatsApp</span>
               </a>
-              <div className="p-6 rounded-xl bg-brand-900/15 border border-brand-500/15">
-                <h3 className="text-sm font-semibold text-white mb-2">Pricing depends on:</h3>
-                <ul className="space-y-1.5 text-gray-400 text-xs">
+              <div className="card p-6 border-l-[3px] border-l-brand-500">
+                <h3 className="text-sm font-bold text-ink-900 mb-2">Pricing depends on:</h3>
+                <ul className="space-y-1.5 text-ink-500 text-sm">
                   <li>• Product grade and chemistry platform</li>
                   <li>• Order volume and frequency</li>
                   <li>• Packaging requirements</li>
