@@ -72,9 +72,9 @@ const Home = () => {
             {facts.map((f, i) => (
               <div
                 key={f.label}
-                className={`p-6 lg:p-8 ${i > 0 ? 'lg:border-l' : ''} ${i % 2 === 1 ? 'border-l' : ''} ${i > 1 ? 'border-t lg:border-t-0' : ''} border-surface-line`}
+                className={`p-5 sm:p-6 lg:p-8 ${i > 0 ? 'lg:border-l' : ''} ${i % 2 === 1 ? 'border-l' : ''} ${i > 1 ? 'border-t lg:border-t-0' : ''} border-surface-line`}
               >
-                <div className="text-3xl lg:text-4xl font-bold text-primary-600 mb-1">{f.num}</div>
+                <div className="text-2xl sm:text-3xl lg:text-4xl font-bold text-primary-600 mb-1 whitespace-nowrap">{f.num}</div>
                 <div className="text-sm font-semibold text-ink-900">{f.label}</div>
                 <div className="text-xs text-ink-400 mt-0.5">{f.sub}</div>
               </div>
