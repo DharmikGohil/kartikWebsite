@@ -1,12 +1,13 @@
 // ─── International Location Page ──────────────────────────────────
 
 import { useParams, Link, Navigate } from "react-router-dom";
-import { ArrowRight, Globe, MapPin, Phone } from "lucide-react";
+import { ArrowRight, MapPin } from "lucide-react";
 import { industries } from "../data/industries";
-import { getCountryBySlug, getCityInCountry, countries } from "../data/locations";
+import { getCountryBySlug, getCityInCountry } from "../data/locations";
 import { IndustryIcon } from "../data/industryIcons";
 import { media } from "../data/media";
 import PageHero from "../components/PageHero";
+import InternationalSupply, { ExportSteps } from "../components/InternationalSupply";
 import SectionHeading from "../components/SectionHeading";
 import { SEOHead, Breadcrumbs, FAQSection, RelatedPages } from "../seo";
 import { getGlobalLocationPageSEO, getGlobalHubSEO } from "../seo/globalLocationSeo";
@@ -81,6 +82,17 @@ export default function GlobalLocationPage() {
         </section>
       )}
 
+      <section className="section-padding">
+        <div className="container-max">
+          <SectionHeading
+            eyebrow="Export supply"
+            title={`Ordering from ${country.name}`}
+            lead={`We supply customers in ${country.name} directly from Surat, India. This is how an order comes together`}
+          />
+          <ExportSteps />
+        </div>
+      </section>
+
       <FAQSection faqs={seo.faqs} heading={`Foam control in ${locationName}: FAQ`} />
       <RelatedPages links={seo.relatedPages} heading="Related solutions" hubLink={seo.hubPage} />
 
@@ -93,12 +105,11 @@ export default function GlobalLocationPage() {
                 Need foam control solutions in {locationName}?
               </h2>
               <div className="flex flex-col sm:flex-row gap-3">
-                <Link to="/contact" className="btn-accent group">
-                  Discuss your process
-                  <ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" />
+                <Link to="/contact?enquiry=export" className="btn-accent">
+                  Send an export enquiry
                 </Link>
-                <a href="tel:+919313749421" className="btn-secondary">
-                  <Phone className="w-4 h-4 mr-2" /> +91 93137 49421
+                <a href="https://wa.me/919313749421" target="_blank" rel="noopener noreferrer" className="btn-secondary">
+                  WhatsApp +91 93137 49421
                 </a>
               </div>
             </div>
@@ -111,7 +122,6 @@ export default function GlobalLocationPage() {
 
 export function GlobalHubPage() {
   const seo = getGlobalHubSEO();
-  const regions = [...new Set(countries.map((c) => c.region))];
 
   return (
     <div className="bg-white">
@@ -121,37 +131,11 @@ export function GlobalHubPage() {
         imageAlt="Packed industrial goods ready for export"
         eyebrow="Global supply"
         title="Global foam control solutions"
-        subtitle={`Industrial defoamer and antifoam solutions across ${countries.length}+ countries worldwide`}
+        subtitle="We take orders from process plants outside India and ship from Surat, Gujarat. Choose a country to see the industries we support there"
         breadcrumbs={<Breadcrumbs items={seo.breadcrumbs} />}
       />
 
-      {regions.map((region, idx) => (
-        <section key={region} className={`section-padding ${idx % 2 === 1 ? "bg-surface-muted" : ""}`}>
-          <div className="container-max">
-            <p className="eyebrow mb-4">Region</p>
-            <h2 className="section-title mb-8 flex items-center gap-3">
-              <Globe className="w-7 h-7 text-brand-600" />
-              {region}
-            </h2>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-              {countries.filter((c) => c.region === region).map((c) => (
-                <Link key={c.slug} to={`/global/${c.slug}`}
-                  className="card card-hover p-6 group flex flex-col">
-                  <div className="flex items-center gap-2 mb-2">
-                    <MapPin className="w-4 h-4 text-brand-600 flex-shrink-0" />
-                    <h3 className="text-ink-900 font-semibold group-hover:text-primary-600 transition-colors">{c.name}</h3>
-                  </div>
-                  <p className="text-ink-500 text-sm leading-relaxed line-clamp-2 mb-4">{c.industrialProfile.split(".")[0]}.</p>
-                  <div className="mt-auto flex items-center justify-between pt-3 border-t border-surface-line text-xs">
-                    <span className="text-ink-400">{c.cities.length} cities</span>
-                    <ArrowRight className="w-4 h-4 text-primary-600 group-hover:translate-x-1 transition-transform" />
-                  </div>
-                </Link>
-              ))}
-            </div>
-          </div>
-        </section>
-      ))}
+      <InternationalSupply showHubLink={false} />
 
       <FAQSection faqs={seo.faqs} heading="Global foam control FAQ" />
       <RelatedPages links={seo.relatedPages} heading="Related" hubLink={seo.hubPage} />

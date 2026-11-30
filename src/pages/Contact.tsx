@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { useSearchParams } from 'react-router-dom'
 import { Mail, Phone, MapPin, Send, CheckCircle, MessageCircle } from 'lucide-react'
 import { SEOHead, Breadcrumbs, getContactPageSEO } from '../seo'
 import { media } from '../data/media'
@@ -34,8 +35,10 @@ const processStepOptions: Record<string, string[]> = {
 
 const Contact = () => {
   const seo = getContactPageSEO();
+  const [searchParams] = useSearchParams()
+  const initialEnquiryType = searchParams.get('enquiry') === 'export' ? 'Export (outside India)' : 'Domestic (India)'
   const [formData, setFormData] = useState({
-    name: '', email: '', company: '', phone: '',
+    name: '', email: '', company: '', phone: '', country: '', enquiryType: initialEnquiryType,
     industry: '', processStep: '', temperatureRange: '',
     phRange: '', foamDescription: '', preferredForm: '',
     sustainabilityImportance: '', agreeToTerms: false,
@@ -63,6 +66,8 @@ const Contact = () => {
     try {
       const message = `FOAM CONTROL INQUIRY
 
+Enquiry type: ${formData.enquiryType}
+Country: ${formData.country}
 Industry: ${formData.industry}
 Process Step: ${formData.processStep}
 Temperature Range: ${formData.temperatureRange}
@@ -85,7 +90,7 @@ Contact: ${formData.name} | ${formData.email} | ${formData.company} | ${formData
         setIsSubmitted(true)
         setTimeout(() => {
           setIsSubmitted(false)
-          setFormData({ name: '', email: '', company: '', phone: '', industry: '', processStep: '', temperatureRange: '', phRange: '', foamDescription: '', preferredForm: '', sustainabilityImportance: '', agreeToTerms: false })
+          setFormData({ name: '', email: '', company: '', phone: '', country: '', enquiryType: initialEnquiryType, industry: '', processStep: '', temperatureRange: '', phRange: '', foamDescription: '', preferredForm: '', sustainabilityImportance: '', agreeToTerms: false })
         }, 6000)
       } else {
         throw new Error(result.error || 'Failed to send')
@@ -139,7 +144,21 @@ Contact: ${formData.name} | ${formData.email} | ${formData.company} | ${formData
                     </div>
                     <div>
                       <label htmlFor="phone" className={labelClass}>Phone</label>
-                      <input type="tel" id="phone" name="phone" value={formData.phone} onChange={handleChange} className={inputClass} placeholder="+91 ..." />
+                      <input type="tel" id="phone" name="phone" value={formData.phone} onChange={handleChange} className={inputClass} placeholder="Include country code" />
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                      <label htmlFor="enquiryType" className={labelClass}>Enquiry type</label>
+                      <select id="enquiryType" name="enquiryType" value={formData.enquiryType} onChange={handleChange} className={inputClass}>
+                        <option>Domestic (India)</option>
+                        <option>Export (outside India)</option>
+                      </select>
+                    </div>
+                    <div>
+                      <label htmlFor="country" className={labelClass}>Country *</label>
+                      <input type="text" id="country" name="country" value={formData.country} onChange={handleChange} required autoComplete="country-name" className={inputClass} placeholder="Where your plant is located" />
                     </div>
                   </div>
 
@@ -169,7 +188,7 @@ Contact: ${formData.name} | ${formData.email} | ${formData.company} | ${formData
                       <input type="text" id="temperatureRange" name="temperatureRange" value={formData.temperatureRange} onChange={handleChange} className={inputClass} placeholder="e.g. 60-90°C" />
                     </div>
                     <div>
-                      <label htmlFor="phRange" className={labelClass}>pH Range</label>
+                      <label htmlFor="phRange" className={labelClass}>pH range</label>
                       <input type="text" id="phRange" name="phRange" value={formData.phRange} onChange={handleChange} className={inputClass} placeholder="e.g. 6-8" />
                     </div>
                   </div>

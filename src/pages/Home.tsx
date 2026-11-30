@@ -7,6 +7,7 @@ import { industries } from '../data/industries'
 import { chemistryPlatforms } from '../data/chemistryPlatforms'
 import { media, chemistryImages } from '../data/media'
 import SectionHeading from '../components/SectionHeading'
+import InternationalSupply from '../components/InternationalSupply'
 import { SEOHead, FAQSection, getHomePageSEO } from '../seo'
 
 const Home = () => {
@@ -15,7 +16,7 @@ const Home = () => {
   const facts = [
     { num: '5', label: 'Chemistry platforms', sub: 'Silicone to fatty-ester' },
     { num: '22+', label: 'Product grades', sub: 'Emulsions, compounds, powders' },
-    { num: '10+', label: 'Industries served', sub: 'Across India & abroad' },
+    { num: '10+', label: 'Industries served', sub: 'In India and international markets' },
     { num: '30 to 50%', label: 'Typical dosage savings', sub: 'Through grade optimisation' },
   ]
 
@@ -44,13 +45,13 @@ const Home = () => {
 
         <div className="relative z-10 container-max w-full px-4 sm:px-6 lg:px-8 pt-40 pb-40">
           <div className="max-w-3xl">
-            <p className="eyebrow-light mb-6">Specialty chemicals · Foam control</p>
+            <p className="eyebrow-light mb-6">Specialty chemicals · Formulated in India, supplied internationally</p>
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-medium text-white mb-6 leading-tight max-w-2xl">
               Defoamers for textile, wastewater, paint and paper plants
             </h1>
             <p className="text-lg sm:text-xl text-white/85 mb-10 max-w-2xl leading-relaxed">
               Silicone, silicone-free, polyether and fatty ester grades, chosen for your temperature, pH and shear.
-              Formulated and supplied from Surat, India.
+              Formulated in Surat, India and supplied to customers at home and overseas.
             </p>
             <div className="flex flex-col sm:flex-row sm:items-center gap-5">
               <Link to="/contact" className="btn-accent text-base px-8 py-4">
@@ -262,6 +263,9 @@ const Home = () => {
           </div>
         </div>
       </section>
+
+      <div className="border-t border-surface-line" />
+      <InternationalSupply />
 
       {/* ── Sustainability band ────────────────────────────── */}
       <section className="relative overflow-hidden">
