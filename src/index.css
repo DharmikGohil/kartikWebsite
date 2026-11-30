@@ -2,65 +2,129 @@
 @tailwind components;
 @tailwind utilities;
 
+/*
+ * ChemAssure design system — light, industrial "specialty chemicals" look.
+ * Surfaces: white + surface-muted (#f4f6f9). Text: ink-*. Primary: corporate blue.
+ * Accent: logo green (brand-*). Dark navy is reserved for photo heroes,
+ * the CTA band and the footer.
+ */
+
 @layer base {
   html {
     scroll-behavior: smooth;
   }
-  
+
   body {
     font-family: 'Satoshi', system-ui, -apple-system, sans-serif;
     line-height: 1.7;
-    color: #F2F4F7;
-    background-color: #0B1D36;
+    color: #2e3a4d;
+    background-color: #ffffff;
+    -webkit-font-smoothing: antialiased;
   }
 
   h1, h2, h3, h4, h5, h6 {
     font-family: 'Satoshi', system-ui, sans-serif;
     font-weight: 700;
     line-height: 1.2;
-    color: #F2F4F7;
+    color: #0f1b2d;
+    letter-spacing: -0.01em;
   }
 }
 
 @layer components {
+  /* Buttons — squared-off, solid, corporate */
   .btn-primary {
-    @apply bg-brand-600 hover:bg-brand-700 text-white font-semibold py-3 px-7 rounded-lg transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:ring-offset-2 focus:ring-offset-navy-900;
-  }
-
-  .btn-secondary {
-    @apply bg-transparent hover:bg-white/10 text-white border-2 border-white/20 hover:border-brand-400 font-semibold py-3 px-7 rounded-lg transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-white/30 focus:ring-offset-2 focus:ring-offset-navy-900;
+    @apply inline-flex items-center justify-center bg-primary-600 hover:bg-primary-700 text-white font-semibold py-3 px-7 rounded-md transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-400 focus-visible:ring-offset-2;
   }
 
   .btn-accent {
-    @apply bg-accent-500 hover:bg-accent-600 text-white font-semibold py-3 px-7 rounded-lg transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-accent-400 focus:ring-offset-2 focus:ring-offset-navy-900;
+    @apply inline-flex items-center justify-center bg-brand-600 hover:bg-brand-700 text-white font-semibold py-3 px-7 rounded-md transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-400 focus-visible:ring-offset-2;
+  }
+
+  /* Outline button for use on dark/photo backgrounds */
+  .btn-secondary {
+    @apply inline-flex items-center justify-center bg-transparent hover:bg-white hover:text-ink-900 text-white border border-white/70 font-semibold py-3 px-7 rounded-md transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/60 focus-visible:ring-offset-2;
+  }
+
+  /* Outline button for use on light backgrounds */
+  .btn-outline {
+    @apply inline-flex items-center justify-center bg-white hover:bg-primary-50 text-primary-700 border border-primary-600 font-semibold py-3 px-7 rounded-md transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-400 focus-visible:ring-offset-2;
   }
 
   .section-padding {
-    @apply py-20 px-4 sm:px-6 lg:px-8;
+    @apply py-16 sm:py-20 lg:py-24 px-4 sm:px-6 lg:px-8;
   }
 
   .container-max {
     @apply max-w-7xl mx-auto;
   }
 
+  /* Small uppercase label with a green rule, used above section headings */
+  .eyebrow {
+    @apply inline-flex items-center gap-3 text-xs font-bold uppercase tracking-[0.18em] text-brand-700;
+  }
+  .eyebrow::before {
+    content: '';
+    @apply block w-8 h-[3px] bg-brand-500;
+  }
+  .eyebrow-light {
+    @apply inline-flex items-center gap-3 text-xs font-bold uppercase tracking-[0.18em] text-brand-300;
+  }
+  .eyebrow-light::before {
+    content: '';
+    @apply block w-8 h-[3px] bg-brand-500;
+  }
+
+  .section-title {
+    @apply text-3xl sm:text-4xl font-bold text-ink-900;
+  }
+
+  .lead {
+    @apply text-lg text-ink-500 leading-relaxed;
+  }
+
+  /* Cards */
+  .card {
+    @apply bg-white border border-surface-line rounded-lg shadow-card;
+  }
+  .card-hover {
+    @apply transition-all duration-300 hover:shadow-card-hover hover:-translate-y-0.5 hover:border-primary-200;
+  }
+
+  /* Spec / data table rows used for technical data */
+  .spec-row {
+    @apply flex justify-between gap-4 py-2 border-b border-surface-line text-sm last:border-0;
+  }
+  .spec-label {
+    @apply text-ink-400;
+  }
+  .spec-value {
+    @apply text-ink-900 font-medium text-right;
+  }
+
+  /* Kept for backwards compatibility; prefer plain text colour on light UI */
   .text-gradient {
-    @apply bg-gradient-to-r from-brand-400 to-brand-300 bg-clip-text text-transparent;
+    @apply text-brand-400;
   }
 
   .nav-link {
-    @apply relative px-4 py-2 text-gray-300 hover:text-white transition-colors duration-200 font-medium rounded-lg hover:bg-white/10;
+    @apply relative px-3 py-2 text-ink-700 hover:text-primary-600 transition-colors duration-200 font-semibold;
     white-space: nowrap;
   }
 
   .nav-link.active {
-    @apply text-white bg-brand-600/20 border border-brand-500/30;
+    @apply text-primary-600;
+  }
+  .nav-link.active::after {
+    content: '';
+    @apply absolute left-3 right-3 -bottom-[21px] h-[3px] bg-brand-500;
   }
 }
 
-::-webkit-scrollbar { width: 8px; }
-::-webkit-scrollbar-track { background: #0B1D36; }
-::-webkit-scrollbar-thumb { background: #7cc242; border-radius: 4px; }
-::-webkit-scrollbar-thumb:hover { background: #5ca22d; }
+::-webkit-scrollbar { width: 10px; }
+::-webkit-scrollbar-track { background: #f4f6f9; }
+::-webkit-scrollbar-thumb { background: #b3c9ec; border-radius: 5px; }
+::-webkit-scrollbar-thumb:hover { background: #1E4FA1; }
 
 @media (prefers-reduced-motion: reduce) {
   * {

@@ -1,257 +1,263 @@
 import { useState, useEffect, useRef } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { Menu, X, ChevronDown } from "lucide-react";
+import { Menu, X, ChevronDown, Phone, Mail, MapPin, ArrowRight } from "lucide-react";
 import { industries } from "../data/industries";
+import { chemistryPlatforms } from "../data/chemistryPlatforms";
 import { IndustryIcon } from "../data/industryIcons";
+
+export const Logo = ({ dark = false }: { dark?: boolean }) => (
+  <Link to="/" className="flex items-center gap-2.5 flex-shrink-0" aria-label="ChemAssure Global home">
+    <svg width="40" height="40" viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg" className="flex-shrink-0">
+      <path d="M 120 200 C 160 140, 280 140, 360 190 C 290 160, 200 180, 120 230 Z" fill={dark ? "#82a6de" : "#1E4FA1"} />
+      <path d="M 320 200 C 280 260, 160 260, 80 210 C 150 240, 240 220, 320 170 Z" fill="#7CC242" />
+    </svg>
+    <div className="flex flex-col">
+      <span className={`text-xl font-bold leading-tight tracking-tight ${dark ? "text-white" : "text-primary-800"}`}>ChemAssure</span>
+      <span className="text-[11px] text-brand-600 font-bold uppercase tracking-[0.25em] -mt-0.5">Global</span>
+    </div>
+  </Link>
+);
+
+type MenuKey = "products" | "industries" | null;
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
-  const [industriesOpen, setIndustriesOpen] = useState(false);
-  const [mobileIndustriesOpen, setMobileIndustriesOpen] = useState(false);
+  const [menu, setMenu] = useState<MenuKey>(null);
+  const [mobileSection, setMobileSection] = useState<MenuKey>(null);
   const [isScrolled, setIsScrolled] = useState(false);
   const location = useLocation();
-  const dropdownRef = useRef<HTMLDivElement>(null);
+  const navRef = useRef<HTMLDivElement>(null);
   const timeoutRef = useRef<number | null>(null);
 
-  const navLinks = [
-    { name: "Home", href: "/" },
+  const links = [
     { name: "Engineering", href: "/foam-control-engineering" },
     { name: "Technologies", href: "/technologies" },
-    { name: "Blog", href: "/blog" },
+    { name: "Sustainability", href: "/sustainability" },
     { name: "About", href: "/about" },
+    { name: "Insights", href: "/blog" },
     { name: "Contact", href: "/contact" },
   ];
 
   useEffect(() => {
-    const handleScroll = () => setIsScrolled(window.scrollY > 50);
-    window.addEventListener("scroll", handleScroll);
+    const handleScroll = () => setIsScrolled(window.scrollY > 40);
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  // Close dropdown on route change
   useEffect(() => {
-    setIndustriesOpen(false);
+    setMenu(null);
     setIsOpen(false);
-    setMobileIndustriesOpen(false);
+    setMobileSection(null);
   }, [location.pathname]);
 
-  // Close dropdown on outside click
   useEffect(() => {
     const handleClick = (e: MouseEvent) => {
-      if (dropdownRef.current && !dropdownRef.current.contains(e.target as Node)) {
-        setIndustriesOpen(false);
-      }
+      if (navRef.current && !navRef.current.contains(e.target as Node)) setMenu(null);
     };
     document.addEventListener("mousedown", handleClick);
     return () => document.removeEventListener("mousedown", handleClick);
   }, []);
 
-  const handleMouseEnter = () => {
+  const open = (key: MenuKey) => {
     if (timeoutRef.current) clearTimeout(timeoutRef.current);
-    setIndustriesOpen(true);
+    setMenu(key);
+  };
+  const close = () => {
+    timeoutRef.current = window.setTimeout(() => setMenu(null), 150);
   };
 
-  const handleMouseLeave = () => {
-    timeoutRef.current = window.setTimeout(() => setIndustriesOpen(false), 150);
-  };
-
-  const isActive = (path: string) => {
-    if (path === "/") return location.pathname === "/";
-    return location.pathname.startsWith(path);
-  };
+  const isActive = (path: string) => (path === "/" ? location.pathname === "/" : location.pathname.startsWith(path));
 
   return (
-    <nav
-      className={`fixed top-0 left-0 right-0 z-50 transition-colors duration-300 ${
-        isScrolled
-          ? "bg-navy-950/95 backdrop-blur-xl border-b border-white/5"
-          : "bg-navy-950/80 backdrop-blur-md"
-      }`}>
-      <div className="max-w-screen-2xl mx-auto">
-        <div className="flex justify-between items-center h-16 px-4 lg:px-6">
-          {/* Logo */}
-          <Link to="/" className="flex items-center space-x-2.5 flex-shrink-0">
-            <svg width="36" height="36" viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg" className="flex-shrink-0">
-              <path d="M 120 200 C 160 140, 280 140, 360 190 C 290 160, 200 180, 120 230 Z" fill="#1E4FA1"/>
-              <path d="M 320 200 C 280 260, 160 260, 80 210 C 150 240, 240 220, 320 170 Z" fill="#7CC242"/>
-            </svg>
-            <div className="flex flex-col">
-              <span className="text-xl font-bold text-white leading-tight tracking-tight">ChemAssure</span>
-              <span className="text-[11px] text-accent-500 font-bold uppercase tracking-widest -mt-0.5">Global</span>
-            </div>
-          </Link>
+    <header className="fixed top-0 left-0 right-0 z-50">
+      {/* Utility bar */}
+      <div
+        className={`hidden md:block bg-primary-900 text-white/80 text-xs overflow-hidden transition-all duration-300 ${
+          isScrolled ? "max-h-0" : "max-h-10"
+        }`}
+      >
+        <div className="container-max px-4 sm:px-6 lg:px-8 h-9 flex items-center justify-between">
+          <div className="flex items-center gap-6">
+            <a href="tel:+919313749421" className="flex items-center gap-1.5 hover:text-white">
+              <Phone className="w-3.5 h-3.5 text-brand-400" /> +91 93137 49421
+            </a>
+            <a href="mailto:chemsassureglobal@gmail.com" className="flex items-center gap-1.5 hover:text-white">
+              <Mail className="w-3.5 h-3.5 text-brand-400" /> chemsassureglobal@gmail.com
+            </a>
+            <span className="hidden lg:flex items-center gap-1.5">
+              <MapPin className="w-3.5 h-3.5 text-brand-400" /> Surat, Gujarat, India
+            </span>
+          </div>
+          <div className="flex items-center gap-5">
+            <Link to="/locations" className="hover:text-white">Service Locations</Link>
+            <Link to="/foam-problems" className="hover:text-white">Foam Troubleshooting</Link>
+            <Link to="/request-pricing" className="text-brand-300 font-semibold hover:text-white">Request Pricing</Link>
+          </div>
+        </div>
+      </div>
 
-          {/* Desktop Nav */}
-          <div className="hidden lg:flex items-center space-x-0.5">
-            {/* Home & Engineering */}
-            {navLinks.slice(0, 2).map((item) => (
-              <Link
-                key={item.name}
-                to={item.href}
-                className={`nav-link text-[13px] px-3 py-1.5 ${isActive(item.href) ? "active" : ""}`}>
-                {item.name}
-              </Link>
-            ))}
+      {/* Main bar */}
+      <nav
+        ref={navRef}
+        className={`bg-white border-b border-surface-line transition-shadow duration-300 ${isScrolled ? "shadow-card" : ""}`}
+      >
+        <div className="container-max px-4 sm:px-6 lg:px-8">
+          <div className="flex justify-between items-center h-[72px]">
+            <Logo />
 
-            {/* Industries Dropdown */}
-            <div
-              ref={dropdownRef}
-              className="relative"
-              onMouseEnter={handleMouseEnter}
-              onMouseLeave={handleMouseLeave}
-            >
-              <button
-                onClick={() => setIndustriesOpen(!industriesOpen)}
-                className={`nav-link text-[13px] px-3 py-1.5 inline-flex items-center gap-1 ${
-                  isActive("/solutions") ? "active" : ""
-                }`}
-              >
-                Industries
-                <ChevronDown className={`w-3.5 h-3.5 transition-transform duration-200 ${industriesOpen ? "rotate-180" : ""}`} />
-              </button>
-
-              {industriesOpen && (
-                <div className="absolute top-full left-0 mt-1 w-72 bg-navy-950 border border-white/10 rounded-xl shadow-2xl shadow-black/40 py-2 z-50">
-                  {industries.map((ind) => (
-                    <Link
-                      key={ind.slug}
-                      to={`/solutions/${ind.slug}`}
-                      className={`flex items-center gap-3 px-4 py-2.5 text-[13px] transition-colors duration-150 ${
-                        location.pathname === `/solutions/${ind.slug}`
-                          ? "text-brand-400 bg-brand-600/10"
-                          : "text-gray-400 hover:text-white hover:bg-white/5"
-                      }`}
-                    >
-                      <IndustryIcon slug={ind.slug} className="w-4 h-4 text-brand-400" />
-                      <span>{ind.name}</span>
-                    </Link>
-                  ))}
-                  <div className="border-t border-white/5 mt-1 pt-1">
-                    <Link
-                      to="/solutions"
-                      className="block px-4 py-2.5 text-[13px] text-brand-400 hover:text-brand-300 hover:bg-white/5 transition-colors duration-150 font-medium"
-                    >
-                      View All Industries →
+            {/* Desktop */}
+            <div className="hidden xl:flex items-center gap-1 text-sm">
+              {/* Products mega menu */}
+              <div className="relative" onMouseEnter={() => open("products")} onMouseLeave={close}>
+                <button
+                  onClick={() => setMenu(menu === "products" ? null : "products")}
+                  className={`nav-link inline-flex items-center gap-1 ${isActive("/chemistry") ? "active" : ""}`}
+                  aria-expanded={menu === "products"}
+                >
+                  Products
+                  <ChevronDown className={`w-4 h-4 transition-transform ${menu === "products" ? "rotate-180" : ""}`} />
+                </button>
+                {menu === "products" && (
+                  <div className="absolute top-full left-0 mt-[18px] w-[520px] bg-white border border-surface-line border-t-[3px] border-t-brand-500 rounded-b-lg shadow-card-hover p-6">
+                    <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-ink-400 mb-3">Defoamer &amp; Antifoam Chemistries</p>
+                    <div className="grid grid-cols-1 gap-1">
+                      {chemistryPlatforms.map((c) => (
+                        <Link
+                          key={c.slug}
+                          to={`/chemistry/${c.slug}`}
+                          className="group flex items-start justify-between gap-4 px-3 py-2.5 rounded-md hover:bg-surface-muted"
+                        >
+                          <div>
+                            <div className="font-semibold text-ink-900 group-hover:text-primary-600">{c.name}</div>
+                            <div className="text-xs text-ink-400">
+                              {c.temperatureRange} · pH {c.phRange}
+                            </div>
+                          </div>
+                          <ArrowRight className="w-4 h-4 mt-1 text-ink-400 group-hover:text-primary-600" />
+                        </Link>
+                      ))}
+                    </div>
+                    <Link to="/chemistry" className="mt-4 inline-flex items-center text-sm font-semibold text-primary-600 hover:text-primary-700">
+                      View full product portfolio <ArrowRight className="w-4 h-4 ml-1" />
                     </Link>
                   </div>
-                </div>
-              )}
+                )}
+              </div>
+
+              {/* Industries mega menu */}
+              <div className="relative" onMouseEnter={() => open("industries")} onMouseLeave={close}>
+                <button
+                  onClick={() => setMenu(menu === "industries" ? null : "industries")}
+                  className={`nav-link inline-flex items-center gap-1 ${isActive("/solutions") ? "active" : ""}`}
+                  aria-expanded={menu === "industries"}
+                >
+                  Industries
+                  <ChevronDown className={`w-4 h-4 transition-transform ${menu === "industries" ? "rotate-180" : ""}`} />
+                </button>
+                {menu === "industries" && (
+                  <div className="absolute top-full left-0 mt-[18px] w-[560px] bg-white border border-surface-line border-t-[3px] border-t-brand-500 rounded-b-lg shadow-card-hover p-6">
+                    <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-ink-400 mb-3">Industries We Serve</p>
+                    <div className="grid grid-cols-2 gap-1">
+                      {industries.map((ind) => (
+                        <Link
+                          key={ind.slug}
+                          to={`/solutions/${ind.slug}`}
+                          className={`flex items-center gap-3 px-3 py-2 rounded-md text-[13px] ${
+                            location.pathname === `/solutions/${ind.slug}`
+                              ? "bg-primary-50 text-primary-700"
+                              : "text-ink-700 hover:bg-surface-muted hover:text-primary-600"
+                          }`}
+                        >
+                          <IndustryIcon slug={ind.slug} className="w-4 h-4 text-brand-600 flex-shrink-0" />
+                          <span>{ind.name}</span>
+                        </Link>
+                      ))}
+                    </div>
+                    <Link to="/solutions" className="mt-4 inline-flex items-center text-sm font-semibold text-primary-600 hover:text-primary-700">
+                      All industry solutions <ArrowRight className="w-4 h-4 ml-1" />
+                    </Link>
+                  </div>
+                )}
+              </div>
+
+              {links.map((item) => (
+                <Link key={item.name} to={item.href} className={`nav-link ${isActive(item.href) ? "active" : ""}`}>
+                  {item.name}
+                </Link>
+              ))}
             </div>
 
-            {/* Rest of nav links */}
-            {navLinks.slice(2).map((item) => (
-              <Link
-                key={item.name}
-                to={item.href}
-                className={`nav-link text-[13px] px-3 py-1.5 ${isActive(item.href) ? "active" : ""}`}>
-                {item.name}
+            <div className="hidden xl:block">
+              <Link to="/request-pricing" className="btn-primary text-sm px-5 py-2.5">
+                Request a Quote
               </Link>
-            ))}
-          </div>
+            </div>
 
-          {/* CTA */}
-          <div className="hidden lg:block flex-shrink-0">
-            <Link to="/contact" className="btn-primary text-[13px] px-5 py-2">
-              Discuss Your Process
-            </Link>
-          </div>
-
-          {/* Mobile toggle */}
-          <div className="lg:hidden">
+            {/* Mobile toggle */}
             <button
-               onClick={() => setIsOpen(!isOpen)}
-              className="text-white p-2 rounded-lg bg-white/10 hover:bg-white/20 transition-colors"
-              aria-label="Toggle menu">
-              {isOpen ? <X size={22} /> : <Menu size={22} />}
+              onClick={() => setIsOpen(!isOpen)}
+              className="xl:hidden text-ink-900 p-2 rounded-md hover:bg-surface-muted"
+              aria-label="Toggle menu"
+              aria-expanded={isOpen}
+            >
+              {isOpen ? <X size={24} /> : <Menu size={24} />}
             </button>
           </div>
         </div>
 
-        {/* Mobile Nav */}
+        {/* Mobile */}
         {isOpen && (
-          <div className="lg:hidden px-4 pt-2 pb-6 space-y-1 bg-navy-950/98 backdrop-blur-xl border-t border-white/5">
-            {navLinks.slice(0, 2).map((item) => (
-              <Link
-                key={item.name}
-                to={item.href}
-                className={`${
-                  isActive(item.href)
-                    ? "bg-brand-600/20 text-white border-brand-500/30"
-                    : "text-gray-300 hover:bg-white/5 hover:text-white"
-                } block px-4 py-3 text-sm font-medium rounded-lg border border-transparent transition-colors duration-200`}
-                onClick={() => setIsOpen(false)}>
-                {item.name}
-              </Link>
-            ))}
-
-            {/* Mobile Industries Accordion */}
-            <div>
-              <button
-                onClick={() => setMobileIndustriesOpen(!mobileIndustriesOpen)}
-                className={`${
-                  isActive("/solutions")
-                    ? "bg-brand-600/20 text-white border-brand-500/30"
-                    : "text-gray-300 hover:bg-white/5 hover:text-white"
-                } w-full flex items-center justify-between px-4 py-3 text-sm font-medium rounded-lg border border-transparent transition-colors duration-200`}
-              >
-                <span>Industries</span>
-                <ChevronDown className={`w-4 h-4 transition-transform duration-200 ${mobileIndustriesOpen ? "rotate-180" : ""}`} />
-              </button>
-
-              {mobileIndustriesOpen && (
-                <div className="ml-4 mt-1 space-y-0.5 border-l border-white/5 pl-3">
-                  {industries.map((ind) => (
-                    <Link
-                      key={ind.slug}
-                      to={`/solutions/${ind.slug}`}
-                      className={`flex items-center gap-2.5 px-3 py-2 text-sm rounded-lg transition-colors duration-150 ${
-                        location.pathname === `/solutions/${ind.slug}`
-                          ? "text-brand-400 bg-brand-600/10"
-                          : "text-gray-400 hover:text-white hover:bg-white/5"
-                      }`}
-                      onClick={() => setIsOpen(false)}
-                    >
-                      <IndustryIcon slug={ind.slug} className="w-4 h-4 text-brand-400" />
-                      <span>{ind.name}</span>
-                    </Link>
-                  ))}
-                  <Link
-                    to="/solutions"
-                    className="block px-3 py-2 text-sm text-brand-400 hover:text-brand-300 font-medium rounded-lg transition-colors duration-150"
-                    onClick={() => setIsOpen(false)}
+          <div className="xl:hidden border-t border-surface-line bg-white max-h-[calc(100vh-72px)] overflow-y-auto">
+            <div className="px-4 py-4 space-y-1">
+              {([
+                { key: "products" as const, label: "Products", items: chemistryPlatforms.map((c) => ({ href: `/chemistry/${c.slug}`, name: c.name })), all: { href: "/chemistry", name: "All products" } },
+                { key: "industries" as const, label: "Industries", items: industries.map((i) => ({ href: `/solutions/${i.slug}`, name: i.name })), all: { href: "/solutions", name: "All industries" } },
+              ]).map((sec) => (
+                <div key={sec.key}>
+                  <button
+                    onClick={() => setMobileSection(mobileSection === sec.key ? null : sec.key)}
+                    className="w-full flex items-center justify-between px-3 py-3 text-base font-semibold text-ink-900 rounded-md hover:bg-surface-muted"
                   >
-                    View All Industries →
-                  </Link>
+                    {sec.label}
+                    <ChevronDown className={`w-5 h-5 transition-transform ${mobileSection === sec.key ? "rotate-180" : ""}`} />
+                  </button>
+                  {mobileSection === sec.key && (
+                    <div className="ml-3 pl-3 border-l-2 border-brand-500 space-y-0.5 mb-2">
+                      {sec.items.map((it) => (
+                        <Link key={it.href} to={it.href} className="block px-3 py-2 text-sm text-ink-700 rounded-md hover:bg-surface-muted">
+                          {it.name}
+                        </Link>
+                      ))}
+                      <Link to={sec.all.href} className="block px-3 py-2 text-sm font-semibold text-primary-600">
+                        {sec.all.name} →
+                      </Link>
+                    </div>
+                  )}
                 </div>
-              )}
-            </div>
-
-            {navLinks.slice(2).map((item) => (
-              <Link
-                key={item.name}
-                to={item.href}
-                className={`${
-                  isActive(item.href)
-                    ? "bg-brand-600/20 text-white border-brand-500/30"
-                    : "text-gray-300 hover:bg-white/5 hover:text-white"
-                } block px-4 py-3 text-sm font-medium rounded-lg border border-transparent transition-colors duration-200`}
-                onClick={() => setIsOpen(false)}>
-                {item.name}
-              </Link>
-            ))}
-
-            <div className="pt-3">
-              <Link
-                to="/contact"
-                className="btn-primary w-full text-center block text-sm"
-                onClick={() => setIsOpen(false)}>
-                Discuss Your Process
-              </Link>
+              ))}
+              {links.map((item) => (
+                <Link
+                  key={item.name}
+                  to={item.href}
+                  className={`block px-3 py-3 text-base font-semibold rounded-md ${
+                    isActive(item.href) ? "text-primary-600 bg-primary-50" : "text-ink-900 hover:bg-surface-muted"
+                  }`}
+                >
+                  {item.name}
+                </Link>
+              ))}
+              <div className="pt-3 grid gap-2">
+                <Link to="/request-pricing" className="btn-primary w-full">Request a Quote</Link>
+                <a href="tel:+919313749421" className="btn-outline w-full">
+                  <Phone className="w-4 h-4 mr-2" /> Call +91 93137 49421
+                </a>
+              </div>
             </div>
           </div>
         )}
-      </div>
-    </nav>
+      </nav>
+    </header>
   );
 };
 
