@@ -30,8 +30,8 @@ const Navbar = () => {
   const timeoutRef = useRef<number | null>(null);
 
   const links = [
+    { name: "Global supply", href: "/global" },
     { name: "Engineering", href: "/foam-control-engineering" },
-    { name: "Technologies", href: "/technologies" },
     { name: "Sustainability", href: "/sustainability" },
     { name: "About", href: "/about" },
     { name: "Insights", href: "/blog" },
@@ -86,13 +86,13 @@ const Navbar = () => {
               <Mail className="w-3.5 h-3.5 text-brand-400" /> chemsassureglobal@gmail.com
             </a>
             <span className="hidden lg:flex items-center gap-1.5">
-              <MapPin className="w-3.5 h-3.5 text-brand-400" /> Surat, Gujarat, India
+              <MapPin className="w-3.5 h-3.5 text-brand-400" /> Surat, India · Domestic and export supply
             </span>
           </div>
           <div className="flex items-center gap-5">
-            <Link to="/locations" className="hover:text-white">Service locations</Link>
-            <Link to="/foam-problems" className="hover:text-white">Foam troubleshooting</Link>
-            <Link to="/request-pricing" className="hover:text-white">Request pricing</Link>
+            <Link to="/contact?enquiry=export" className="hover:text-white">Export enquiries</Link>
+            <a href="https://wa.me/919313749421" target="_blank" rel="noopener noreferrer" className="hover:text-white">WhatsApp</a>
+                        <Link to="/request-pricing" className="hover:text-white">Request pricing</Link>
           </div>
         </div>
       </div>
@@ -138,9 +138,14 @@ const Navbar = () => {
                         </Link>
                       ))}
                     </div>
-                    <Link to="/chemistry" className="mt-4 inline-flex items-center text-sm font-semibold text-primary-600 hover:text-primary-700">
-                      View full product portfolio <ArrowRight className="w-4 h-4 ml-1" />
-                    </Link>
+                    <div className="mt-4 pt-4 border-t border-surface-line flex flex-wrap gap-x-6 gap-y-2">
+                      <Link to="/chemistry" className="inline-flex items-center text-sm font-semibold text-primary-600 hover:text-primary-700">
+                        View full product portfolio <ArrowRight className="w-4 h-4 ml-1" />
+                      </Link>
+                      <Link to="/technologies" className="inline-flex items-center text-sm font-medium text-ink-700 hover:text-primary-600">
+                        Product forms and technologies
+                      </Link>
+                    </div>
                   </div>
                 )}
               </div>
@@ -211,7 +216,7 @@ const Navbar = () => {
           <div className="xl:hidden border-t border-surface-line bg-white max-h-[calc(100vh-72px)] overflow-y-auto">
             <div className="px-4 py-4 space-y-1">
               {([
-                { key: "products" as const, label: "Products", items: chemistryPlatforms.map((c) => ({ href: `/chemistry/${c.slug}`, name: c.name })), all: { href: "/chemistry", name: "All products" } },
+                { key: "products" as const, label: "Products", items: [...chemistryPlatforms.map((c) => ({ href: `/chemistry/${c.slug}`, name: c.name })), { href: "/technologies", name: "Product forms and technologies" }], all: { href: "/chemistry", name: "All products" } },
                 { key: "industries" as const, label: "Industries", items: industries.map((i) => ({ href: `/solutions/${i.slug}`, name: i.name })), all: { href: "/solutions", name: "All industries" } },
               ]).map((sec) => (
                 <div key={sec.key}>

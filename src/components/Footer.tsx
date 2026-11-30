@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { Mail, Phone, MapPin, Linkedin, ArrowRight } from "lucide-react";
+import { Mail, Phone, MapPin, Linkedin, ArrowRight, MessageCircle } from "lucide-react";
 import { Logo } from "./Navbar";
 import { chemistryPlatforms } from "../data/chemistryPlatforms";
 
@@ -55,11 +55,14 @@ const Footer = () => {
           <div className="lg:col-span-4 space-y-5">
             <Logo dark />
             <p className="text-white/60 text-sm leading-relaxed max-w-sm">
-              Specialty chemicals company manufacturing application-specific defoamers and antifoams for process industries across India and abroad.
+              Specialty chemicals company formulating application-specific defoamers and antifoams in Surat, India, for process plants in India and international markets. Export enquiries welcome.
             </p>
             <div className="space-y-3 text-sm">
               <a href="tel:+919313749421" className="flex items-center gap-3 text-white/70 hover:text-white">
                 <Phone size={15} className="text-brand-400 flex-shrink-0" /> +91 93137 49421
+              </a>
+              <a href="https://wa.me/919313749421" target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 text-white/70 hover:text-white">
+                <MessageCircle size={15} className="text-brand-400 flex-shrink-0" /> WhatsApp for export enquiries
               </a>
               <a href="mailto:chemsassureglobal@gmail.com" className="flex items-center gap-3 text-white/70 hover:text-white">
                 <Mail size={15} className="text-brand-400 flex-shrink-0" /> chemsassureglobal@gmail.com

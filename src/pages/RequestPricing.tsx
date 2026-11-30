@@ -19,7 +19,7 @@ const RequestPricing = () => {
   ];
 
   const [formData, setFormData] = useState({
-    name: '', email: '', company: '', phone: '',
+    name: '', email: '', company: '', phone: '', country: '', incoterm: '',
     industry: '', productCodes: '', estimatedVolume: '',
     additionalNotes: '', agreeToTerms: false,
   })
@@ -43,6 +43,8 @@ const RequestPricing = () => {
       const message = `PRICING REQUEST
 
 Industry: ${formData.industry}
+Destination country: ${formData.country}
+Preferred Incoterm: ${formData.incoterm || 'Not specified'}
 Product Codes / Grades: ${formData.productCodes || 'Not specified'}
 Estimated Monthly Volume: ${formData.estimatedVolume || 'Not specified'}
 
@@ -61,7 +63,7 @@ Contact: ${formData.name} | ${formData.email} | ${formData.company} | ${formData
         setIsSubmitted(true)
         setTimeout(() => {
           setIsSubmitted(false)
-          setFormData({ name: '', email: '', company: '', phone: '', industry: '', productCodes: '', estimatedVolume: '', additionalNotes: '', agreeToTerms: false })
+          setFormData({ name: '', email: '', company: '', phone: '', country: '', incoterm: '', industry: '', productCodes: '', estimatedVolume: '', additionalNotes: '', agreeToTerms: false })
         }, 6000)
       } else {
         throw new Error(result.error || 'Failed to send')
@@ -119,7 +121,7 @@ Contact: ${formData.name} | ${formData.email} | ${formData.company} | ${formData
                     </div>
                     <div>
                       <label htmlFor="phone" className={labelClass}>Phone</label>
-                      <input type="tel" id="phone" name="phone" value={formData.phone} onChange={handleChange} className={inputClass} placeholder="+91 ..." />
+                      <input type="tel" id="phone" name="phone" value={formData.phone} onChange={handleChange} className={inputClass} placeholder="Include country code" />
                     </div>
                   </div>
                   <div>
@@ -128,6 +130,24 @@ Contact: ${formData.name} | ${formData.email} | ${formData.company} | ${formData
                       <option value="">Select industry</option>
                       {industryOptions.map(opt => <option key={opt} value={opt}>{opt}</option>)}
                     </select>
+                  </div>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                      <label htmlFor="country" className={labelClass}>Delivery country *</label>
+                      <input type="text" id="country" name="country" value={formData.country} onChange={handleChange} required autoComplete="country-name" className={inputClass} placeholder="Where the order ships to" />
+                    </div>
+                    <div>
+                      <label htmlFor="incoterm" className={labelClass}>Preferred Incoterm</label>
+                      <select id="incoterm" name="incoterm" value={formData.incoterm} onChange={handleChange} className={inputClass}>
+                        <option value="">Not sure / domestic delivery</option>
+                        <option>EXW (Ex works)</option>
+                        <option>FCA (Free carrier)</option>
+                        <option>FOB (Free on board)</option>
+                        <option>CFR (Cost and freight)</option>
+                        <option>CIF (Cost, insurance and freight)</option>
+                        <option>DAP (Delivered at place)</option>
+                      </select>
+                    </div>
                   </div>
                   <div>
                     <label htmlFor="productCodes" className={labelClass}>Product codes / grades (if known)</label>
