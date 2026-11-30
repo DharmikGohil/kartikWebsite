@@ -1,6 +1,9 @@
 import { Link } from 'react-router-dom'
-import { ArrowRight, Leaf, Droplets, Recycle, BarChart3, AlertCircle } from 'lucide-react'
+import { ArrowRight, Droplets, Recycle, BarChart3, AlertCircle } from 'lucide-react'
 import { SEOHead, Breadcrumbs, FAQSection, RelatedPages, getSustainabilityPageSEO } from '../seo'
+import PageHero from '../components/PageHero'
+import SectionHeading from '../components/SectionHeading'
+import { media } from '../data/media'
 
 const Sustainability = () => {
   const seo = getSustainabilityPageSEO();
@@ -23,51 +26,36 @@ const Sustainability = () => {
   ]
 
   return (
-    <div className="min-h-screen bg-navy-900 pt-20">
+    <div className="bg-white">
       <SEOHead meta={seo.meta} schemas={seo.schemas} />
-      <section className="relative overflow-hidden">
-        <div className="absolute inset-0">
-          <img src="https://images.unsplash.com/photo-1721386124635-6d6aeb84b684?w=1200&q=80" alt="Green leaf with water droplet - sustainability" className="w-full h-full object-cover" loading="eager" />
-          <div className="absolute inset-0 bg-navy-950/60" />
-          <div className="absolute inset-0 bg-gradient-to-t from-navy-900 via-navy-900/30 to-transparent" />
-        </div>
-        <div className="relative z-10 section-padding pt-28">
-          <div className="container-max max-w-3xl">
-            <Breadcrumbs items={seo.breadcrumbs} />
-            <div className="flex items-center space-x-2 mb-4">
-              <Leaf className="w-5 h-5 text-green-400" />
-              <span className="text-green-400 font-medium text-sm uppercase tracking-wider">Sustainability</span>
-            </div>
-            <h1 className="text-4xl sm:text-5xl font-bold text-white mb-6">
-              Sustainable Foam Control <span className="text-gradient">by Design</span>
-            </h1>
-            <p className="text-lg text-gray-300 leading-relaxed">
-              Sustainability in foam control isn't about marketing claims. It's about engineering solutions that inherently reduce environmental impact through smarter chemistry, lower dosage and better process fit.
-            </p>
-          </div>
-        </div>
-      </section>
+      <PageHero
+        image={media.greenLandscape}
+        imageAlt="Green hills with wind turbines - sustainability"
+        eyebrow="Sustainability"
+        title="Sustainable Foam Control by Design"
+        subtitle="Sustainability in foam control isn't about marketing claims. It's about engineering solutions that inherently reduce environmental impact through smarter chemistry, lower dosage and better process fit."
+        breadcrumbs={<Breadcrumbs items={seo.breadcrumbs} />}
+      />
 
-      <section className="section-padding bg-navy-950/50">
+      <section className="section-padding bg-white">
         <div className="container-max">
-          <h2 className="text-3xl font-bold text-white mb-4">Our Approach</h2>
-          <p className="text-gray-400 text-lg max-w-2xl mb-10">
-            Three principles guide our sustainability thinking.
-          </p>
+          <SectionHeading
+            eyebrow="Principles"
+            title="Our Approach"
+            lead="Three principles guide our sustainability thinking."
+          />
 
-          <div className="space-y-6">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {principles.map((p, i) => (
               <div
                 key={i}
-                className="flex flex-col md:flex-row items-start gap-6 p-8 rounded-xl bg-white/5 border border-white/5"
+                className="card p-8 border-t-[3px] border-t-brand-500"
               >
-                <div className="w-14 h-14 bg-green-600/15 rounded-xl flex items-center justify-center text-green-400 flex-shrink-0">
+                <div className="w-14 h-14 bg-brand-50 rounded-md flex items-center justify-center text-brand-600 mb-5">
                   {p.icon}
                 </div>
-                <div>
-                  <h3 className="text-xl font-semibold text-white mb-3">{p.title}</h3>
-                  <p className="text-gray-400 leading-relaxed">{p.desc}</p>
-                </div>
+                <h3 className="text-xl font-bold text-ink-900 mb-3">{p.title}</h3>
+                <p className="text-ink-500 leading-relaxed">{p.desc}</p>
               </div>
             ))}
           </div>
@@ -75,14 +63,14 @@ const Sustainability = () => {
       </section>
 
       {/* Honesty Note */}
-      <section className="section-padding">
+      <section className="section-padding bg-surface-muted">
         <div className="container-max">
-          <div className="p-8 rounded-xl bg-amber-900/10 border border-amber-500/15">
+          <div className="card p-8 border-l-4 border-l-amber-500">
             <div className="flex items-start space-x-4">
-              <AlertCircle className="w-6 h-6 text-amber-400 flex-shrink-0 mt-1" />
+              <AlertCircle className="w-6 h-6 text-amber-600 flex-shrink-0 mt-1" />
               <div>
-                <h3 className="text-lg font-semibold text-white mb-2">A Note on Honesty</h3>
-                <p className="text-gray-300 leading-relaxed">
+                <h3 className="text-lg font-bold text-ink-900 mb-2">A Note on Honesty</h3>
+                <p className="text-ink-700 leading-relaxed">
                   Sustainability performance depends on application and system design. We don't make blanket "green" claims. Instead, we work with you to understand your environmental targets and configure solutions that genuinely move you toward them - with measurable results, not marketing language.
                 </p>
               </div>
@@ -92,16 +80,17 @@ const Sustainability = () => {
       </section>
 
       {/* CTA */}
-      <section className="section-padding bg-navy-950/50">
+      <section className="section-padding bg-white">
         <div className="container-max">
-          <div className="bg-gradient-to-r from-brand-900/20 to-brand-800/10 border border-brand-500/15 rounded-2xl p-10 sm:p-14 text-center">
+          <div className="bg-primary-700 rounded-lg shadow-card-hover p-10 sm:p-14">
+            <p className="eyebrow-light mb-4">Technical Enquiry</p>
             <h2 className="text-2xl sm:text-3xl font-bold text-white mb-4">
               Want to reduce your environmental footprint?
             </h2>
-            <p className="text-gray-300 mb-6 max-w-2xl mx-auto">
+            <p className="text-white/80 text-lg mb-8 max-w-2xl">
               Let's discuss how optimized foam control can lower your chemical discharge and improve process sustainability.
             </p>
-            <Link to="/contact" className="btn-primary inline-flex items-center group">
+            <Link to="/contact" className="btn-accent group">
               Discuss Your Process
               <ArrowRight className="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform" />
             </Link>

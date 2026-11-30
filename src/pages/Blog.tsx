@@ -1,9 +1,25 @@
 import { Link } from 'react-router-dom'
-import { ArrowRight, BookOpen, Clock } from 'lucide-react'
+import { ArrowRight, Clock } from 'lucide-react'
 import { blogArticles } from '../data/blogArticles'
 import { SEOHead, Breadcrumbs } from '../seo'
 import { SITE_NAME } from '../seo/config'
 import { buildBreadcrumbSchema, buildWebPageSchema } from '../seo/schema'
+import { media } from '../data/media'
+import PageHero from '../components/PageHero'
+
+// Articles have no images of their own; rotate through curated lab / plant photos.
+const blogImages = [
+  media.chemistPipette,
+  media.qcLab,
+  media.engineer,
+  media.flasks,
+  media.microscope,
+  media.storageSilos,
+  media.beaker,
+  media.plantNight,
+  media.labAnalysis,
+  media.warehouse,
+]
 
 const Blog = () => {
   const breadcrumbs = [
@@ -14,7 +30,7 @@ const Blog = () => {
   const categories = [...new Set(blogArticles.map(a => a.category))];
 
   return (
-    <div className="min-h-screen bg-navy-900 pt-20">
+    <div className="bg-white">
       <SEOHead
         meta={{
           title: `Foam Control Blog - Technical Articles & Industry Insights | ${SITE_NAME}`,
@@ -27,63 +43,56 @@ const Blog = () => {
         ]}
       />
 
-      <section className="relative overflow-hidden">
-        <div className="absolute inset-0">
-          <img src="https://images.unsplash.com/photo-1766297247072-93fd815afef3?w=1200&q=80" alt="Laboratory shelves with glassware" className="w-full h-full object-cover" loading="eager" />
-          <div className="absolute inset-0 bg-navy-950/60" />
-          <div className="absolute inset-0 bg-gradient-to-t from-navy-900 via-navy-900/30 to-transparent" />
-        </div>
-        <div className="relative z-10 section-padding pt-28">
-          <div className="container-max max-w-3xl">
-            <Breadcrumbs items={breadcrumbs} />
-            <div className="flex items-center space-x-2 mb-4">
-              <BookOpen className="w-5 h-5 text-brand-400" />
-              <span className="text-brand-400 font-medium text-sm uppercase tracking-wider">Technical Blog</span>
-            </div>
-            <h1 className="text-4xl sm:text-5xl font-bold text-white mb-6">
-              Foam Control <span className="text-gradient">Insights</span>
-            </h1>
-            <p className="text-lg text-gray-300 leading-relaxed">
-              Practical articles on defoamer selection, dosage optimization, and industry-specific foam control. Written by our engineering team.
-            </p>
-          </div>
-        </div>
-      </section>
+      <PageHero
+        image={media.labTeam}
+        imageAlt="Scientists working in an R&D laboratory"
+        eyebrow="Technical Blog"
+        title="Foam Control Insights"
+        subtitle="Practical articles on defoamer selection, dosage optimization, and industry-specific foam control. Written by our engineering team."
+        breadcrumbs={<Breadcrumbs items={breadcrumbs} />}
+      />
 
-      <section className="section-padding pt-0">
+      <section className="section-padding bg-surface-muted">
         <div className="container-max">
-          <div className="flex flex-wrap gap-2 mb-8">
+          <div className="flex flex-wrap gap-2 mb-10">
             {categories.map(cat => (
-              <span key={cat} className="text-xs font-medium px-3 py-1.5 rounded-full bg-white/5 border border-white/10 text-gray-400">
+              <span key={cat} className="text-xs font-semibold px-3 py-1.5 rounded bg-white border border-surface-line text-ink-700">
                 {cat}
               </span>
             ))}
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {blogArticles.map((article) => (
+            {blogArticles.map((article, i) => (
               <Link
                 key={article.slug}
                 to={`/blog/${article.slug}`}
-                className="block p-6 rounded-xl bg-white/[0.03] border border-white/5 hover:border-brand-500/30 hover:bg-white/[0.05] transition-colors duration-200 group h-full flex flex-col"
+                className="card card-hover overflow-hidden group h-full flex flex-col"
               >
-                <div className="flex items-center space-x-2 mb-3">
-                  <span className="text-[10px] font-semibold uppercase tracking-wider text-brand-400 bg-brand-900/20 px-2 py-0.5 rounded">
+                <div className="relative h-48 overflow-hidden">
+                  <img src={blogImages[i % blogImages.length]} alt="" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" />
+                  <span className="absolute top-4 left-4 bg-white/95 text-primary-700 text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded">
                     {article.category}
                   </span>
-                  <span className="flex items-center text-[10px] text-gray-500">
-                    <Clock className="w-3 h-3 mr-1" />
-                    {article.readTime}
-                  </span>
                 </div>
-                <h2 className="text-lg font-semibold text-white mb-3 group-hover:text-brand-400 transition-colors duration-200 leading-snug">
-                  {article.title}
-                </h2>
-                <p className="text-gray-400 text-sm leading-relaxed mb-4 flex-1">
-                  {article.excerpt}
-                </p>
-                <div className="text-brand-400 text-sm font-medium inline-flex items-center">
-                  Read article <ArrowRight className="w-4 h-4 ml-1" />
+                <div className="p-6 flex flex-col flex-1">
+                  <div className="flex items-center gap-3 mb-3 text-xs text-ink-400">
+                    <span>{article.publishedDate}</span>
+                    <span aria-hidden="true">·</span>
+                    <span className="flex items-center">
+                      <Clock className="w-3 h-3 mr-1" />
+                      {article.readTime}
+                    </span>
+                  </div>
+                  <h2 className="text-lg font-bold text-ink-900 mb-3 group-hover:text-primary-600 transition-colors duration-200 leading-snug">
+                    {article.title}
+                  </h2>
+                  <p className="text-ink-500 text-sm leading-relaxed mb-5 flex-1">
+                    {article.excerpt}
+                  </p>
+                  <div className="text-primary-600 text-sm font-semibold inline-flex items-center">
+                    Read article <ArrowRight className="w-4 h-4 ml-1 group-hover:translate-x-1 transition-transform" />
+                  </div>
                 </div>
               </Link>
             ))}
@@ -91,16 +100,17 @@ const Blog = () => {
         </div>
       </section>
 
-      <section className="section-padding bg-navy-950/50">
+      <section className="section-padding bg-white">
         <div className="container-max">
-          <div className="bg-gradient-to-r from-brand-900/20 to-brand-800/10 border border-brand-500/15 rounded-2xl p-10 sm:p-14 text-center">
+          <div className="bg-primary-700 rounded-lg shadow-card-hover p-10 sm:p-14">
+            <p className="eyebrow-light mb-4">Technical Enquiry</p>
             <h2 className="text-2xl sm:text-3xl font-bold text-white mb-4">
               Have a foam problem we haven't covered?
             </h2>
-            <p className="text-gray-300 mb-6 max-w-2xl mx-auto">
+            <p className="text-white/80 text-lg mb-8 max-w-2xl">
               Tell us about your process. We'll help you find the right solution.
             </p>
-            <Link to="/contact" className="btn-primary inline-flex items-center group">
+            <Link to="/contact" className="btn-accent group">
               Discuss Your Process
               <ArrowRight className="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform" />
             </Link>

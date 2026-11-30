@@ -1,6 +1,9 @@
 import { Link } from 'react-router-dom'
-import { ArrowRight, FlaskConical, Box, Leaf, Beaker, Droplets, Wind, Trees, Factory, Recycle, ShieldCheck, Waves } from 'lucide-react'
+import { ArrowRight, Box, Beaker, Droplets, Wind, Trees, Factory, Recycle, ShieldCheck, Waves } from 'lucide-react'
 import { SEOHead, Breadcrumbs, FAQSection, RelatedPages, getTechnologiesPageSEO } from '../seo'
+import PageHero from '../components/PageHero'
+import SectionHeading from '../components/SectionHeading'
+import { media } from '../data/media'
 
 const chemistryPlatforms = [
   {
@@ -53,7 +56,7 @@ const physicalFormats = [
     body: "Solid and powder defoaming systems developed for dry blending or delayed-release applications, providing long shelf life and compatibility with dry formulation processes.",
     tags: "Cement, Mortar, Detergents",
     icon: <Box className="w-5 h-5" />,
-    bgImage: "https://images.unsplash.com/photo-1558618666-fcd25c85f82e?w=800&q=60",
+    bgImage: "https://images.unsplash.com/photo-1587293852726-70cdb56c2866?w=800&q=60",
   },
 ]
 
@@ -97,23 +100,25 @@ interface TechCardProps {
 }
 
 const TechCard = ({ title, body, tags, icon, bgImage }: TechCardProps) => (
-  <div className="relative rounded-xl border border-white/5 hover:border-brand-500/20 transition-colors duration-200 flex flex-col h-full overflow-hidden group">
+  <div className="card card-hover flex flex-col h-full overflow-hidden group">
     {bgImage && (
-      <div className="absolute inset-0">
-        <img src={bgImage} alt="" className="w-full h-full object-cover opacity-30 group-hover:opacity-40 transition-opacity duration-500" loading="lazy" />
-        <div className="absolute inset-0 bg-gradient-to-t from-navy-950/90 via-navy-900/70 to-navy-900/60" />
+      <div className="relative h-36 overflow-hidden">
+        <img src={bgImage} alt="" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" onError={(e) => { if (e.currentTarget.src !== media.warehouse) e.currentTarget.src = media.warehouse }} />
       </div>
     )}
-    <div className={`relative z-10 p-6 flex flex-col h-full ${!bgImage ? 'bg-white/[0.03]' : ''}`}>
-      <div className="w-10 h-10 rounded-lg bg-white/5 flex items-center justify-center text-gray-400 mb-4">
+    <div className="p-6 flex flex-col flex-1">
+      <div className="w-10 h-10 rounded-md bg-primary-50 text-primary-600 flex items-center justify-center mb-4">
         {icon}
       </div>
-      <h3 className="text-base font-semibold text-white mb-3">{title}</h3>
-      <p className="text-gray-400 text-sm leading-relaxed mb-4 flex-1">{body}</p>
-      <div className="text-[11px] text-gray-500 uppercase tracking-wider mb-4">{tags}</div>
+      <h3 className="text-base font-bold text-ink-900 mb-3">{title}</h3>
+      <p className="text-ink-500 text-sm leading-relaxed mb-4 flex-1">{body}</p>
+      <div className="spec-row border-t border-surface-line">
+        <span className="spec-label whitespace-nowrap">Typical use</span>
+        <span className="spec-value">{tags}</span>
+      </div>
       <Link
         to="/solutions"
-        className="text-brand-400 hover:text-brand-300 text-sm font-medium inline-flex items-center transition-colors duration-200"
+        className="mt-4 text-primary-600 hover:text-primary-700 text-sm font-semibold inline-flex items-center transition-colors duration-200"
       >
         View applications <ArrowRight className="w-3.5 h-3.5 ml-1" />
       </Link>
@@ -125,37 +130,22 @@ const Technologies = () => {
   const seo = getTechnologiesPageSEO();
 
   return (
-    <div className="min-h-screen bg-navy-900 pt-20">
+    <div className="bg-white">
       <SEOHead meta={seo.meta} schemas={seo.schemas} />
-      {/* Header */}
-      <section className="relative overflow-hidden">
-        <div className="absolute inset-0">
-          <img src="https://images.unsplash.com/photo-1738918922725-d70c666ddccb?w=1200&q=80" alt="Industrial tanks and technology" className="w-full h-full object-cover" loading="eager" />
-          <div className="absolute inset-0 bg-navy-950/60" />
-          <div className="absolute inset-0 bg-gradient-to-t from-navy-900 via-navy-900/30 to-transparent" />
-        </div>
-        <div className="relative z-10 section-padding pt-28">
-          <div className="container-max max-w-3xl">
-            <Breadcrumbs items={seo.breadcrumbs} />
-            <h1 className="text-4xl sm:text-5xl font-bold text-white mb-6">
-              Foam Control Technologies Across Chemistry, Form{' '}
-              <span className="text-gradient">& Sustainability</span>
-            </h1>
-            <p className="text-lg text-gray-300 leading-relaxed">
-              Our solutions are engineered using multiple chemistry platforms and physical formats, selected based on process conditions and environmental requirements.
-            </p>
-          </div>
-        </div>
-      </section>
+      <PageHero
+        image={media.labAnalysis}
+        imageAlt="Analyst working with laboratory instruments"
+        eyebrow="Technologies"
+        title="Foam Control Technologies Across Chemistry, Form & Sustainability"
+        subtitle="Our solutions are engineered using multiple chemistry platforms and physical formats, selected based on process conditions and environmental requirements."
+        breadcrumbs={<Breadcrumbs items={seo.breadcrumbs} />}
+      />
 
       {/* Block A - Chemistry Platforms */}
-      <section className="section-padding pt-0">
+      <section className="section-padding bg-white">
         <div className="container-max">
-          <div className="flex items-center space-x-3 mb-8">
-            <FlaskConical className="w-5 h-5 text-brand-400" />
-            <h2 className="text-xl sm:text-2xl font-bold text-white">Chemistry Platforms</h2>
-          </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <SectionHeading eyebrow="Chemistry" title="Chemistry Platforms" />
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {chemistryPlatforms.map((c, i) => (
               <TechCard key={i} {...c} />
             ))}
@@ -164,13 +154,10 @@ const Technologies = () => {
       </section>
 
       {/* Block B - Physical Formats */}
-      <section className="section-padding bg-navy-950/50">
+      <section className="section-padding bg-surface-muted">
         <div className="container-max">
-          <div className="flex items-center space-x-3 mb-8">
-            <Box className="w-5 h-5 text-brand-400" />
-            <h2 className="text-xl sm:text-2xl font-bold text-white">Physical Formats</h2>
-          </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          <SectionHeading eyebrow="Form" title="Physical Formats" />
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {physicalFormats.map((f, i) => (
               <TechCard key={i} {...f} />
             ))}
@@ -179,13 +166,10 @@ const Technologies = () => {
       </section>
 
       {/* Block C - Environmental Profile */}
-      <section className="section-padding">
+      <section className="section-padding bg-white">
         <div className="container-max">
-          <div className="flex items-center space-x-3 mb-8">
-            <Leaf className="w-5 h-5 text-green-400" />
-            <h2 className="text-xl sm:text-2xl font-bold text-white">Environmental Profile</h2>
-          </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <SectionHeading eyebrow="Environment" title="Environmental Profile" />
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {envProfiles.map((e, i) => (
               <TechCard key={i} {...e} />
             ))}
@@ -194,16 +178,17 @@ const Technologies = () => {
       </section>
 
       {/* CTA */}
-      <section className="section-padding bg-navy-950/50">
+      <section className="section-padding bg-surface-muted">
         <div className="container-max">
-          <div className="bg-gradient-to-r from-brand-900/20 to-brand-800/10 border border-brand-500/15 rounded-2xl p-10 sm:p-14 text-center">
+          <div className="bg-primary-700 rounded-lg shadow-card-hover p-10 sm:p-14">
+            <p className="eyebrow-light mb-4">Technical Enquiry</p>
             <h2 className="text-2xl sm:text-3xl font-bold text-white mb-4">
               Need help selecting the right technology?
             </h2>
-            <p className="text-gray-300 mb-6 max-w-2xl mx-auto">
+            <p className="text-white/80 text-lg mb-8 max-w-2xl">
               Our technical team will recommend the right chemistry, form and environmental profile for your process.
             </p>
-            <Link to="/contact" className="btn-primary inline-flex items-center group">
+            <Link to="/contact" className="btn-accent group">
               Discuss Your Process
               <ArrowRight className="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform" />
             </Link>
