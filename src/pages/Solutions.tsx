@@ -18,7 +18,7 @@ const Solutions = () => {
         imageAlt="Industrial process plant with stainless steel piping"
         eyebrow="Industries we serve"
         breadcrumbs={<Breadcrumbs items={seo.breadcrumbs} />}
-        title="Solutions by Industry"
+        title="Solutions by industry"
         subtitle="Every industry has unique foam challenges, operating conditions and chemistry requirements. We engineer foam control solutions specific to each, not one-size-fits-all products."
       />
 
@@ -69,7 +69,7 @@ const Solutions = () => {
               </p>
               <div className="flex flex-col sm:flex-row gap-3">
                 <Link to="/contact" className="btn-accent group">
-                  Discuss Your Process
+                  Discuss your process
                   <ArrowRight className="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform" />
                 </Link>
               </div>

@@ -40,7 +40,7 @@ export default function LocationPage() {
         image={citySlug ? media.productionLine : media.storageSilos}
         imageAlt={citySlug ? "Industrial production line" : "Industrial storage tanks"}
         eyebrow={locationName}
-        title={`Foam Control Solutions in ${locationName}`}
+        title={`Foam control solutions in ${locationName}`}
         subtitle={state.industrialProfile}
         breadcrumbs={<Breadcrumbs items={seo.breadcrumbs} />}
       />
@@ -48,7 +48,7 @@ export default function LocationPage() {
       {/* Industries in this location */}
       <section className="section-padding">
         <div className="container-max">
-          <SectionHeading eyebrow="Industries" title={`Industries We Serve in ${locationName}`} />
+          <SectionHeading eyebrow="Industries" title={`Industries we serve in ${locationName}`} />
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
             {relevantIndustries.map((ind) => (
               <Link
@@ -75,7 +75,7 @@ export default function LocationPage() {
       {!citySlug && state.cities.length > 0 && (
         <section className="section-padding bg-surface-muted">
           <div className="container-max">
-            <SectionHeading eyebrow="Industrial cities" title={`Industrial Cities in ${state.name}`} />
+            <SectionHeading eyebrow="Industrial cities" title={`Industrial cities in ${state.name}`} />
             <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
               {state.cities.map((c) => (
                 <li key={c.slug}>
@@ -98,7 +98,7 @@ export default function LocationPage() {
       {!citySlug && (
         <section className="section-padding">
           <div className="container-max">
-            <SectionHeading eyebrow="Across India" title="Other States We Serve" />
+            <SectionHeading eyebrow="Across India" title="Other states we serve" />
             <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
               {states
                 .filter((s) => s.slug !== stateSlug)
@@ -120,8 +120,8 @@ export default function LocationPage() {
         </section>
       )}
 
-      <FAQSection faqs={seo.faqs} heading={`Foam Control in ${locationName}: FAQ`} />
-      <RelatedPages links={seo.relatedPages} heading="Related Solutions" hubLink={seo.hubPage} />
+      <FAQSection faqs={seo.faqs} heading={`Foam control in ${locationName}: FAQ`} />
+      <RelatedPages links={seo.relatedPages} heading="Related solutions" hubLink={seo.hubPage} />
 
       {/* CTA */}
       <section className="section-padding">
@@ -137,7 +137,7 @@ export default function LocationPage() {
               </p>
               <div className="flex flex-col sm:flex-row gap-3">
                 <Link to="/contact" className="btn-accent group">
-                  Discuss Your Process
+                  Discuss your process
                   <ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" />
                 </Link>
                 <a href="tel:+919313749421" className="btn-secondary">

@@ -10,17 +10,17 @@ const Sustainability = () => {
   const principles = [
     {
       icon: <BarChart3 className="w-7 h-7" />,
-      title: "Lower Dosage = Lower Discharge",
+      title: "Lower dosage = lower discharge",
       desc: "Efficient defoaming means less chemical per unit of production. Lower dosage directly reduces the chemical load in your effluent stream. We optimize formulations for maximum performance at minimum concentration.",
     },
     {
       icon: <Recycle className="w-7 h-7" />,
-      title: "Process Stability = Less Waste",
+      title: "Process stability = less waste",
       desc: "Stable foam control means fewer process upsets, less rework and reduced material waste. When foam is controlled reliably, your process runs cleaner and produces less off-spec output.",
     },
     {
       icon: <Droplets className="w-7 h-7" />,
-      title: "Targeted Chemistry = Reduced Environmental Load",
+      title: "Targeted chemistry = reduced environmental load",
       desc: "Selecting the right chemistry for your specific process means no over-engineering and no unnecessary chemical complexity. Targeted solutions reduce environmental impact by design.",
     },
   ]
@@ -32,7 +32,7 @@ const Sustainability = () => {
         image={media.greenLandscape}
         imageAlt="Green hills with wind turbines"
         eyebrow="Sustainability"
-        title="Sustainable Foam Control by Design"
+        title="Sustainable foam control by design"
         subtitle="Sustainability in foam control isn't about marketing claims. It's about engineering solutions that inherently reduce environmental impact through smarter chemistry, lower dosage and better process fit."
         breadcrumbs={<Breadcrumbs items={seo.breadcrumbs} />}
       />
@@ -41,7 +41,7 @@ const Sustainability = () => {
         <div className="container-max">
           <SectionHeading
             eyebrow="Principles"
-            title="Our Approach"
+            title="Our approach"
             lead="Three principles guide our sustainability thinking"
           />
 
@@ -49,7 +49,7 @@ const Sustainability = () => {
             {principles.map((p, i) => (
               <div
                 key={i}
-                className="card p-8 border-t-[3px] border-t-brand-500"
+                className="card p-8"
               >
                 <div className="w-14 h-14 bg-brand-50 rounded-md flex items-center justify-center text-brand-600 mb-5">
                   {p.icon}
@@ -65,11 +65,11 @@ const Sustainability = () => {
       {/* Honesty Note */}
       <section className="section-padding bg-surface-muted">
         <div className="container-max">
-          <div className="card p-8 border-l-4 border-l-amber-500">
+          <div className="card p-8">
             <div className="flex items-start space-x-4">
               <AlertCircle className="w-6 h-6 text-amber-600 flex-shrink-0 mt-1" />
               <div>
-                <h3 className="text-lg font-semibold text-ink-900 mb-2">A Note on Honesty</h3>
+                <h3 className="text-lg font-semibold text-ink-900 mb-2">A note on honesty</h3>
                 <p className="text-ink-700 leading-relaxed">
                   Sustainability performance depends on application and system design. We don't make blanket "green" claims. Instead, we work with you to understand your environmental targets and configure solutions that genuinely move you toward them, with measurable results, not marketing language.
                 </p>
@@ -91,7 +91,7 @@ const Sustainability = () => {
               Let's discuss how optimized foam control can lower your chemical discharge and improve process sustainability.
             </p>
             <Link to="/contact" className="btn-accent group">
-              Discuss Your Process
+              Discuss your process
               <ArrowRight className="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform" />
             </Link>
           </div>
@@ -99,7 +99,7 @@ const Sustainability = () => {
       </section>
 
       <FAQSection faqs={seo.faqs} />
-      <RelatedPages links={seo.relatedPages} heading="Explore More" />
+      <RelatedPages links={seo.relatedPages} heading="Explore more" />
     </div>
   )
 }

@@ -15,7 +15,7 @@ const industryOptions = [
 const RequestPricing = () => {
   const breadcrumbs = [
     { name: "Home", url: "/" },
-    { name: "Request Pricing", url: "/request-pricing" },
+    { name: "Request pricing", url: "/request-pricing" },
   ];
 
   const [formData, setFormData] = useState({
@@ -25,6 +25,7 @@ const RequestPricing = () => {
   })
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [isSubmitted, setIsSubmitted] = useState(false)
+  const [submitError, setSubmitError] = useState('')
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
     const { name, value, type } = e.target
@@ -36,6 +37,7 @@ const RequestPricing = () => {
     e.preventDefault()
     if (!formData.agreeToTerms) return
     setIsSubmitting(true)
+    setSubmitError('')
 
     try {
       const message = `PRICING REQUEST
@@ -65,7 +67,7 @@ Contact: ${formData.name} | ${formData.email} | ${formData.company} | ${formData
         throw new Error(result.error || 'Failed to send')
       }
     } catch (error) {
-      alert(error instanceof Error ? error.message : 'Failed to send. Please try again.')
+      setSubmitError(`Your message wasn't sent${error instanceof Error && error.message !== 'Failed to send' ? ` (${error.message})` : ''}. Please try again, or call +91 93137 49421.`)
     } finally {
       setIsSubmitting(false)
     }
@@ -86,7 +88,7 @@ Contact: ${formData.name} | ${formData.email} | ${formData.company} | ${formData
         imageAlt="Packed chemical products in a warehouse"
         eyebrow="Commercial enquiry"
         breadcrumbs={<Breadcrumbs items={breadcrumbs} />}
-        title="Request Pricing"
+        title="Request pricing"
         subtitle="Tell us what you need and we'll provide a customized quote. Pricing depends on product grade, volume, and delivery requirements."
       />
 
@@ -98,11 +100,11 @@ Contact: ${formData.name} | ${formData.email} | ${formData.company} | ${formData
                 <form onSubmit={handleSubmit} className="card p-6 sm:p-8 space-y-5">
                   <div>
                     <p className="eyebrow mb-3">Quote request</p>
-                    <h2 className="text-2xl font-medium text-ink-900">Your Requirements</h2>
+                    <h2 className="text-2xl font-medium text-ink-900">Your requirements</h2>
                   </div>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div>
-                      <label htmlFor="name" className={labelClass}>Full Name *</label>
+                      <label htmlFor="name" className={labelClass}>Full name *</label>
                       <input type="text" id="name" name="name" value={formData.name} onChange={handleChange} required className={inputClass} placeholder="Your name" />
                     </div>
                     <div>
@@ -128,15 +130,15 @@ Contact: ${formData.name} | ${formData.email} | ${formData.company} | ${formData
                     </select>
                   </div>
                   <div>
-                    <label htmlFor="productCodes" className={labelClass}>Product Codes / Grades (if known)</label>
+                    <label htmlFor="productCodes" className={labelClass}>Product codes / grades (if known)</label>
                     <input type="text" id="productCodes" name="productCodes" value={formData.productCodes} onChange={handleChange} className={inputClass} placeholder="e.g. TP-101, WW-102, or describe what you need" />
                   </div>
                   <div>
-                    <label htmlFor="estimatedVolume" className={labelClass}>Estimated Monthly Volume</label>
+                    <label htmlFor="estimatedVolume" className={labelClass}>Estimated monthly volume</label>
                     <input type="text" id="estimatedVolume" name="estimatedVolume" value={formData.estimatedVolume} onChange={handleChange} className={inputClass} placeholder="e.g. 200 kg/month, 1 ton/month" />
                   </div>
                   <div>
-                    <label htmlFor="additionalNotes" className={labelClass}>Additional Notes</label>
+                    <label htmlFor="additionalNotes" className={labelClass}>Additional notes</label>
                     <textarea id="additionalNotes" name="additionalNotes" value={formData.additionalNotes} onChange={handleChange} rows={3} className={inputClass + " resize-none"} placeholder="Delivery location, packaging preference, urgency..." />
                   </div>
                   <div className="flex items-start space-x-3">
@@ -145,18 +147,21 @@ Contact: ${formData.name} | ${formData.email} | ${formData.company} | ${formData
                       I agree to the processing of my data for the purpose of providing a pricing quote.
                     </label>
                   </div>
+                  {submitError && (
+                    <p role="alert" className="text-sm text-red-700 bg-red-50 border border-red-200 rounded-md px-4 py-3">{submitError}</p>
+                  )}
                   <button type="submit" disabled={isSubmitting || !formData.agreeToTerms} className={`w-full py-3.5 px-8 rounded-md font-semibold text-sm ${isSubmitting || !formData.agreeToTerms ? 'bg-surface-line text-ink-400 cursor-not-allowed' : 'btn-primary'}`}>
                     {isSubmitting ? (
                       <span className="flex items-center justify-center space-x-2"><span className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" /><span>Sending...</span></span>
                     ) : (
-                      <span className="flex items-center justify-center space-x-2"><Send className="w-4 h-4" /><span>Request Quote</span></span>
+                      <span className="flex items-center justify-center space-x-2"><Send className="w-4 h-4" /><span>Request a quote</span></span>
                     )}
                   </button>
                 </form>
               ) : (
-                <div className="card text-center p-10 border-t-[3px] border-t-brand-500">
+                <div className="card text-center p-10">
                   <CheckCircle className="w-14 h-14 text-brand-600 mx-auto mb-4" />
-                  <h3 className="text-2xl font-semibold text-ink-900 mb-2">Request Received</h3>
+                  <h3 className="text-2xl font-semibold text-ink-900 mb-2">Request received</h3>
                   <p className="text-ink-700">We'll prepare a customized quote and respond within 1 business day.</p>
                 </div>
               )}
@@ -165,7 +170,7 @@ Contact: ${formData.name} | ${formData.email} | ${formData.company} | ${formData
             <div className="space-y-6">
               <div className="p-7 rounded-lg bg-primary-700 text-white shadow-card">
                 <p className="eyebrow-light mb-3">Get in touch</p>
-                <h3 className="text-lg font-semibold text-white mb-5">Contact Information</h3>
+                <h3 className="text-lg font-semibold text-white mb-5">Contact information</h3>
                 <div className="space-y-4">
                   <a href="mailto:chemsassureglobal@gmail.com" className="flex items-center space-x-3 text-white/85 hover:text-white transition-colors text-sm">
                     <Mail size={16} className="text-brand-300 flex-shrink-0" /><span>chemsassureglobal@gmail.com</span>
@@ -181,7 +186,7 @@ Contact: ${formData.name} | ${formData.email} | ${formData.company} | ${formData
               <a href="https://wa.me/919313749421" className="flex items-center justify-center space-x-2 w-full py-3 px-6 bg-brand-600 hover:bg-brand-700 text-white font-semibold rounded-md transition-colors text-sm">
                 <MessageCircle className="w-4 h-4" /><span>Chat on WhatsApp</span>
               </a>
-              <div className="card p-6 border-l-[3px] border-l-brand-500">
+              <div className="card p-6">
                 <h3 className="text-sm font-semibold text-ink-900 mb-2">Pricing depends on:</h3>
                 <ul className="space-y-1.5 text-ink-500 text-sm">
                   <li>• Product grade and chemistry platform</li>

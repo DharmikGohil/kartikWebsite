@@ -12,7 +12,7 @@ interface RelatedPagesProps {
 
 export default function RelatedPages({
   links,
-  heading = "Related Solutions",
+  heading = "Related solutions",
   hubLink,
 }: RelatedPagesProps) {
   if (!links.length) return null;
@@ -26,7 +26,7 @@ export default function RelatedPages({
             <Link
               key={link.href}
               to={link.href}
-              className="block p-5 rounded-lg bg-white border border-surface-line border-l-[3px] border-l-brand-500 shadow-sm hover:shadow-card-hover hover:border-primary-200 transition-all duration-200 group"
+              className="block p-5 rounded-lg bg-white border border-surface-line shadow-sm hover:shadow-card-hover hover:border-primary-200 transition-all duration-200 group"
             >
               <h3 className="text-base font-semibold text-ink-900 mb-1 group-hover:text-primary-600 transition-colors">
                 {link.label}

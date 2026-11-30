@@ -13,7 +13,7 @@ export interface BlogArticle {
 export const blogArticles: BlogArticle[] = [
   {
     slug: "how-to-select-right-defoamer-for-your-process",
-    title: "How to Select the Right Defoamer for Your Industrial Process",
+    title: "How to select the right defoamer for your industrial process",
     excerpt: "Choosing a defoamer isn't about picking the cheapest option. It's about matching chemistry to your process conditions. Here's a practical framework.",
     category: "Engineering",
     readTime: "5 min",
@@ -30,7 +30,7 @@ export const blogArticles: BlogArticle[] = [
   },
   {
     slug: "silicone-vs-silicone-free-defoamers-when-to-use-which",
-    title: "Silicone vs. Silicone-Free Defoamers: When to Use Which",
+    title: "Silicone vs. silicone-free defoamers: when to use which",
     excerpt: "The silicone vs. silicone-free debate isn't about which is better. It's about which is right for your specific process. Here's how to decide.",
     category: "Technology",
     readTime: "4 min",
@@ -46,7 +46,7 @@ export const blogArticles: BlogArticle[] = [
   },
   {
     slug: "foam-control-in-wastewater-treatment-common-mistakes",
-    title: "Foam Control in Wastewater Treatment: 5 Common Mistakes",
+    title: "Foam control in wastewater treatment: 5 common mistakes",
     excerpt: "Wastewater foam is one of the most mismanaged problems in industrial treatment. Here are the mistakes we see most often, and how to avoid them.",
     category: "Wastewater",
     readTime: "5 min",
@@ -62,7 +62,7 @@ export const blogArticles: BlogArticle[] = [
   },
   {
     slug: "understanding-foam-mechanisms-in-industrial-processes",
-    title: "Understanding Foam Mechanisms in Industrial Processes",
+    title: "Understanding foam mechanisms in industrial processes",
     excerpt: "Not all foam is the same. Understanding the mechanism behind your foam problem is the first step to solving it efficiently.",
     category: "Engineering",
     readTime: "6 min",
@@ -78,7 +78,7 @@ export const blogArticles: BlogArticle[] = [
   },
   {
     slug: "why-defoamer-dosage-optimization-matters",
-    title: "Why Defoamer Dosage Optimization Matters More Than Product Selection",
+    title: "Why defoamer dosage optimization matters more than product selection",
     excerpt: "You can have the perfect defoamer chemistry and still waste money if your dosage isn't optimized. Here's why dosage engineering matters.",
     category: "Cost optimization",
     readTime: "4 min",
@@ -94,7 +94,7 @@ export const blogArticles: BlogArticle[] = [
   },
   {
     slug: "foam-control-for-textile-industry-complete-guide",
-    title: "Foam Control for the Textile Industry: A Complete Guide",
+    title: "Foam control for the textile industry: a complete guide",
     excerpt: "From scouring to finishing, every textile process has unique foam challenges. Here's how to approach foam control across the entire textile production chain.",
     category: "Textile",
     readTime: "7 min",
@@ -111,7 +111,7 @@ export const blogArticles: BlogArticle[] = [
   },
   {
     slug: "biodegradable-defoamers-what-they-are-and-when-you-need-them",
-    title: "Biodegradable Defoamers: What They Are and When You Need Them",
+    title: "Biodegradable defoamers: what they are and when you need them",
     excerpt: "Biodegradability in defoamers isn't just a marketing claim. Here's what it actually means and when it matters for your process.",
     category: "Sustainability",
     readTime: "4 min",
@@ -127,7 +127,7 @@ export const blogArticles: BlogArticle[] = [
   },
   {
     slug: "defoamer-for-paint-manufacturing-avoiding-surface-defects",
-    title: "Defoamer for Paint Manufacturing: How to Avoid Surface Defects",
+    title: "Defoamer for paint manufacturing: how to avoid surface defects",
     excerpt: "Surface defects from defoamers are the most common quality complaint in paint manufacturing. Here's how to prevent them.",
     category: "Paints & coatings",
     readTime: "5 min",
@@ -145,7 +145,7 @@ export const blogArticles: BlogArticle[] = [
   },
   {
     slug: "foam-problems-in-sugar-mills-causes-and-solutions",
-    title: "Foam Problems in Sugar Mills: Causes and Solutions",
+    title: "Foam problems in sugar mills: causes and solutions",
     excerpt: "Sugar processing generates some of the most persistent foam in any industry. Here's what causes it and how to control it without contamination risk.",
     category: "Sugar & fermentation",
     readTime: "5 min",
@@ -161,7 +161,7 @@ export const blogArticles: BlogArticle[] = [
   },
   {
     slug: "what-is-foam-control-engineering",
-    title: "What Is Foam Control Engineering? A Process-First Approach",
+    title: "What is foam control engineering? A process-first approach",
     excerpt: "Foam control engineering is not about selling defoamers. It's about understanding your process well enough to configure the right solution.",
     category: "Engineering",
     readTime: "5 min",
@@ -179,7 +179,7 @@ export const blogArticles: BlogArticle[] = [
   },
   {
     slug: "cement-and-concrete-foam-control-protecting-compressive-strength",
-    title: "Cement & Concrete Foam Control: Protecting Compressive Strength",
+    title: "Cement & concrete foam control: protecting compressive strength",
     excerpt: "Every 1% of unwanted air in concrete reduces compressive strength by about 5%. Here's how to control air entrainment without compromising structural integrity.",
     category: "Construction",
     readTime: "4 min",
@@ -196,7 +196,7 @@ export const blogArticles: BlogArticle[] = [
   },
   {
     slug: "membrane-bioreactor-foam-control-protecting-your-membranes",
-    title: "MBR Foam Control: How to Protect Your Membranes",
+    title: "MBR foam control: how to protect your membranes",
     excerpt: "Foam in MBR systems doesn't just look bad. It fouls membranes, reduces flux, and shortens membrane life. Here's how to control it safely.",
     category: "Wastewater",
     readTime: "5 min",
@@ -213,7 +213,7 @@ export const blogArticles: BlogArticle[] = [
   },
   {
     slug: "oil-and-gas-foam-control-extreme-conditions",
-    title: "Oil & Gas Foam Control: Engineering for Extreme Conditions",
+    title: "Oil & gas foam control: engineering for extreme conditions",
     excerpt: "Foam in oil-gas separators, amine units, and drilling operations requires defoamers that perform under conditions no other industry demands.",
     category: "Oil & Gas",
     readTime: "5 min",
@@ -230,7 +230,7 @@ export const blogArticles: BlogArticle[] = [
   },
   {
     slug: "pharma-biotech-foam-control-purity-and-compliance",
-    title: "Pharma & Biotech Foam Control: Where Purity Meets Performance",
+    title: "Pharma & biotech foam control: where purity meets performance",
     excerpt: "In pharmaceutical manufacturing, the defoamer is part of the process, not just an additive. Here's how to approach foam control in regulated environments.",
     category: "Pharma & Biotech",
     readTime: "5 min",
@@ -247,7 +247,7 @@ export const blogArticles: BlogArticle[] = [
   },
   {
     slug: "reducing-defoamer-costs-without-compromising-performance",
-    title: "How to Reduce Defoamer Costs by 30-50% Without Compromising Performance",
+    title: "How to reduce defoamer costs by 30-50% without compromising performance",
     excerpt: "Most plants overspend on defoamers. Here are practical strategies to cut costs while maintaining or improving foam control.",
     category: "Cost optimization",
     readTime: "4 min",

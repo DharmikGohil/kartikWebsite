@@ -11,7 +11,7 @@ export function getFoamProblemPageSEO(problemSlug?: string): SEOPageData {
     // Hub page
     const breadcrumbs: BreadcrumbItem[] = [
       { name: "Home", url: "/" },
-      { name: "Foam Problems", url: "/foam-problems" },
+      { name: "Foam problems", url: "/foam-problems" },
     ];
     const faqs: FAQItem[] = [
       {
@@ -45,7 +45,7 @@ export function getFoamProblemPageSEO(problemSlug?: string): SEOPageData {
 
   const breadcrumbs: BreadcrumbItem[] = [
     { name: "Home", url: "/" },
-    { name: "Foam Problems", url: "/foam-problems" },
+    { name: "Foam problems", url: "/foam-problems" },
     { name: problem.name, url: `/foam-problems/${problemSlug}` },
   ];
 

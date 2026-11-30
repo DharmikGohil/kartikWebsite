@@ -11,7 +11,7 @@ export function getChemistryPageSEO(chemistrySlug?: string): SEOPageData {
     // Hub page
     const breadcrumbs: BreadcrumbItem[] = [
       { name: "Home", url: "/" },
-      { name: "Chemistry Platforms", url: "/chemistry" },
+      { name: "Chemistry platforms", url: "/chemistry" },
     ];
     const faqs: FAQItem[] = [
       {

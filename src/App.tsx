@@ -51,7 +51,10 @@ function App() {
     <div className="min-h-screen bg-white">
       <ScrollToTop />
       <Navbar />
-      <main>
+      <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:bg-white focus:text-primary-700 focus:px-4 focus:py-2 focus:rounded-md focus:shadow-card-hover">
+        Skip to content
+      </a>
+      <main id="main">
         <Suspense fallback={<PageLoader />}>
           <Routes>
             {/* Core pages */}

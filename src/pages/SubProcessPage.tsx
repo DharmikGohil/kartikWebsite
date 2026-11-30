@@ -48,7 +48,7 @@ export default function SubProcessPage() {
         }
         title={
           <>
-            Defoamer for {subProcess.name}{subProcess.productGrades?.[0] && <span className="ml-3 align-middle inline-block text-sm font-semibold bg-white/10 border border-white/30 text-white px-2.5 py-1 rounded">{subProcess.productGrades[0].code}</span>} Foam Control
+            Defoamer for {subProcess.name}{subProcess.productGrades?.[0] && <span className="ml-3 align-middle inline-block text-sm font-semibold bg-white/10 border border-white/30 text-white px-2.5 py-1 rounded">{subProcess.productGrades[0].code}</span>} foam control
           </>
         }
         subtitle={subProcess.engineeringApproach.description}
@@ -61,7 +61,7 @@ export default function SubProcessPage() {
             <p className="eyebrow mb-4">Process challenge</p>
             <div className="flex items-center gap-3 mb-6">
               <AlertTriangle className="w-6 h-6 text-amber-600" />
-              <h2 className="section-title">Common Foam Challenges</h2>
+              <h2 className="section-title">Common foam challenges</h2>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               {subProcess.foamChallenges.map((c, i) => (
@@ -78,7 +78,7 @@ export default function SubProcessPage() {
             <p className="eyebrow mb-4">Technical data</p>
             <div className="flex items-center gap-3 mb-6">
               <Thermometer className="w-6 h-6 text-primary-600" />
-              <h2 className="section-title">Operating Conditions</h2>
+              <h2 className="section-title">Operating conditions</h2>
             </div>
             <div className="card overflow-hidden">
               <div className="px-5 py-3 bg-surface-muted border-b border-surface-line text-xs font-semibold text-ink-500">
@@ -108,7 +108,7 @@ export default function SubProcessPage() {
           <p className="eyebrow mb-4">Our approach</p>
           <div className="flex items-center gap-3 mb-6">
             <FlaskConical className="w-6 h-6 text-primary-600" />
-            <h2 className="section-title">Engineering Approach</h2>
+            <h2 className="section-title">Engineering approach</h2>
           </div>
           <p className="lead mb-8 max-w-3xl">
             {subProcess.engineeringApproach.description}
@@ -146,7 +146,7 @@ export default function SubProcessPage() {
             <p className="eyebrow mb-4">Recommended configurations</p>
             <div className="flex items-center gap-3 mb-6">
               <Settings className="w-6 h-6 text-primary-600" />
-              <h2 className="section-title">Solution Configurations</h2>
+              <h2 className="section-title">Solution configurations</h2>
             </div>
             <div className="space-y-3">
               {subProcess.solutionConfigurations.map((config, i) => (
@@ -174,19 +174,19 @@ export default function SubProcessPage() {
             <Leaf className="w-6 h-6 text-brand-600" />
             <h2 className="section-title">Sustainability</h2>
           </div>
-          <div className="p-6 rounded-md bg-brand-50 border-l-4 border-brand-500 max-w-3xl">
+          <div className="p-6 rounded-md bg-brand-50 max-w-3xl">
             <p className="text-ink-700 leading-relaxed">{industry.sustainabilityNote}</p>
           </div>
         </div>
       </section>
 
       {/* FAQs */}
-      <FAQSection faqs={seo.faqs} heading={`${subProcess.name} Foam Control FAQ`} />
+      <FAQSection faqs={seo.faqs} heading={`${subProcess.name} foam control FAQ`} />
 
       {/* Related Pages (hub-and-spoke internal linking) */}
       <RelatedPages
         links={seo.relatedPages}
-        heading="Related Foam Control Solutions"
+        heading="Related foam control solutions"
         hubLink={seo.hubPage}
       />
 
@@ -204,7 +204,7 @@ export default function SubProcessPage() {
               </p>
               <div className="flex flex-col sm:flex-row gap-3">
                 <Link to="/contact" className="btn-accent group">
-                  Discuss Your Process
+                  Discuss your process
                   <ArrowRight className="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform" />
                 </Link>
                 <Link to={`/solutions/${industry.slug}`} className="btn-secondary">

@@ -9,7 +9,7 @@ interface FAQSectionProps {
   heading?: string;
 }
 
-export default function FAQSection({ faqs, heading = "Frequently Asked Questions" }: FAQSectionProps) {
+export default function FAQSection({ faqs, heading = "Frequently asked questions" }: FAQSectionProps) {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   if (!faqs.length) return null;
@@ -33,7 +33,7 @@ export default function FAQSection({ faqs, heading = "Frequently Asked Questions
                 className="w-full flex items-center justify-between px-6 py-4 text-left"
                 aria-expanded={openIndex === i}
               >
-                <span className="text-ink-900 font-semibold text-[15px] pr-4">{faq.question}</span>
+                <span className="text-ink-900 font-semibold text-base pr-4">{faq.question}</span>
                 <ChevronDown
                   className={`w-4 h-4 text-primary-600 flex-shrink-0 transition-transform duration-200 ${
                     openIndex === i ? "rotate-180" : ""

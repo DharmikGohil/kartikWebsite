@@ -62,28 +62,28 @@ const physicalFormats = [
 
 const envProfiles = [
   {
-    title: "Industrial Grade",
+    title: "Industrial grade",
     body: "Performance-driven foam control solutions optimized for demanding industrial processes where regulatory sensitivity is limited and maximum operational efficiency is required.",
     tags: "Textile, Paper, Cement",
     icon: <Factory className="w-5 h-5" />,
     bgImage: "https://images.unsplash.com/photo-1513828583688-c52646db42da?w=800&q=60",
   },
   {
-    title: "ETP Compatible",
+    title: "ETP compatible",
     body: "Foam control systems developed for wastewater treatment environments, focusing on biological compatibility, reduced toxicity and stable long-term performance under continuous aeration.",
     tags: "ETP, STP",
     icon: <Droplets className="w-5 h-5" />,
     bgImage: "https://images.unsplash.com/photo-1611273426858-450d8e3c9fce?w=800&q=60",
   },
   {
-    title: "Water-Reuse Oriented",
+    title: "Water-reuse oriented",
     body: "Advanced foam control solutions engineered with enhanced biodegradability and low aquatic impact, supporting wastewater reuse and sustainability-focused treatment systems.",
     tags: "Reuse STP, ZLD",
     icon: <Recycle className="w-5 h-5" />,
     bgImage: "https://images.unsplash.com/photo-1468421870903-4df1664ac249?w=800&q=60",
   },
   {
-    title: "Food-Contact Capable (Custom)",
+    title: "Food-contact capable (custom)",
     body: "Qualification-based foam control solutions developed through collaborative evaluation, designed to meet process safety and regulatory expectations for food, beverage and sensitive applications.",
     tags: "Food, Beverage, Pharma",
     icon: <ShieldCheck className="w-5 h-5" />,
@@ -136,7 +136,7 @@ const Technologies = () => {
         image={media.labAnalysis}
         imageAlt="Analyst working with laboratory instruments"
         eyebrow="Technologies"
-        title="Foam Control Technologies Across Chemistry, Form & Sustainability"
+        title="Foam control technologies across chemistry, form & sustainability"
         subtitle="Our solutions are engineered using multiple chemistry platforms and physical formats, selected based on process conditions and environmental requirements"
         breadcrumbs={<Breadcrumbs items={seo.breadcrumbs} />}
       />
@@ -144,7 +144,7 @@ const Technologies = () => {
       {/* Block A: Chemistry Platforms */}
       <section className="section-padding bg-white">
         <div className="container-max">
-          <SectionHeading eyebrow="Chemistry" title="Chemistry Platforms" />
+          <SectionHeading eyebrow="Chemistry" title="Chemistry platforms" />
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {chemistryPlatforms.map((c, i) => (
               <TechCard key={i} {...c} />
@@ -156,7 +156,7 @@ const Technologies = () => {
       {/* Block B: Physical Formats */}
       <section className="section-padding bg-surface-muted">
         <div className="container-max">
-          <SectionHeading eyebrow="Form" title="Physical Formats" />
+          <SectionHeading eyebrow="Form" title="Physical formats" />
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {physicalFormats.map((f, i) => (
               <TechCard key={i} {...f} />
@@ -168,7 +168,7 @@ const Technologies = () => {
       {/* Block C: Environmental Profile */}
       <section className="section-padding bg-white">
         <div className="container-max">
-          <SectionHeading eyebrow="Environment" title="Environmental Profile" />
+          <SectionHeading eyebrow="Environment" title="Environmental profile" />
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {envProfiles.map((e, i) => (
               <TechCard key={i} {...e} />
@@ -189,7 +189,7 @@ const Technologies = () => {
               Our technical team will recommend the right chemistry, form and environmental profile for your process.
             </p>
             <Link to="/contact" className="btn-accent group">
-              Discuss Your Process
+              Discuss your process
               <ArrowRight className="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform" />
             </Link>
           </div>
@@ -197,7 +197,7 @@ const Technologies = () => {
       </section>
 
       <FAQSection faqs={seo.faqs} />
-      <RelatedPages links={seo.relatedPages} heading="Explore More" />
+      <RelatedPages links={seo.relatedPages} heading="Explore more" />
     </div>
   )
 }

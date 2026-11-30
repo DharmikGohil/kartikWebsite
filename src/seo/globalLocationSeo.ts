@@ -67,7 +67,7 @@ export function getGlobalLocationPageSEO(countrySlug: string, citySlug?: string)
     ],
     relatedPages: relevantIndustries.slice(0, 3).map((i) => ({
       href: `/solutions/${i.slug}`,
-      label: `${i.name} Foam Control`,
+      label: `${i.name} foam control`,
       description: i.shortDesc,
     })),
     hubPage: { href: "/global", label: "All global locations" },
@@ -101,7 +101,7 @@ export function getGlobalHubSEO(): SEOPageData {
     schemas: [buildBreadcrumbSchema(breadcrumbs), buildFAQSchema(faqs)!],
     relatedPages: countries.slice(0, 6).map((c) => ({
       href: `/global/${c.slug}`,
-      label: `Foam Control in ${c.name}`,
+      label: `Foam control in ${c.name}`,
       description: c.industrialProfile.split(".")[0] + ".",
     })),
   };

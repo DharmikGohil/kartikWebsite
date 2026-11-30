@@ -55,7 +55,7 @@ export default function LocationIndustryPage() {
         image={industry.heroImage}
         imageAlt={industry.name}
         eyebrow={`${locationName} · ${industry.name}`}
-        title={`${industry.name} Foam Control in ${locationName}`}
+        title={`${industry.name} foam control in ${locationName}`}
         subtitle={`${industry.shortDesc} Engineered defoamer solutions configured for ${locationName} industrial operations.`}
         breadcrumbs={<Breadcrumbs items={seo.breadcrumbs} />}
       />
@@ -63,10 +63,10 @@ export default function LocationIndustryPage() {
       {/* Sub-processes */}
       <section className="section-padding">
         <div className="container-max">
-          <SectionHeading eyebrow="Process stages" title={`${industry.name} Process Stages`} />
+          <SectionHeading eyebrow="Process stages" title={`${industry.name} process stages`} />
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {industry.subProcesses.map((sp) => (
-              <div key={sp.name} className="card p-6 border-t-[3px] border-t-primary-600 flex flex-col">
+              <div key={sp.name} className="card p-6 flex flex-col">
                 <h3 className="text-lg font-semibold text-ink-900 mb-2">{sp.name}</h3>
                 <p className="text-ink-500 text-sm leading-relaxed mb-4">{sp.engineeringApproach.description}</p>
                 <div className="mt-auto">
@@ -88,7 +88,7 @@ export default function LocationIndustryPage() {
       {/* Chemistry options */}
       <section className="section-padding bg-surface-muted">
         <div className="container-max">
-          <SectionHeading eyebrow="Recommended chemistry" title={`Defoamer Chemistry for ${industry.name}`} />
+          <SectionHeading eyebrow="Recommended chemistry" title={`Defoamer chemistry for ${industry.name}`} />
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
             {relevantChemistry.slice(0, 4).map((chem) => (
               <Link key={chem.slug} to={`/chemistry/${chem.slug}/${industrySlug}`}
@@ -111,7 +111,7 @@ export default function LocationIndustryPage() {
       {relevantProblems.length > 0 && (
         <section className="section-padding">
           <div className="container-max">
-            <SectionHeading eyebrow="Foam problems" title={`Common Foam Problems in ${industry.name}`} />
+            <SectionHeading eyebrow="Foam problems" title={`Common foam problems in ${industry.name}`} />
             <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
               {relevantProblems.slice(0, 6).map((p) => (
                 <li key={p.slug}>
@@ -128,8 +128,8 @@ export default function LocationIndustryPage() {
         </section>
       )}
 
-      <FAQSection faqs={seo.faqs} heading={`${industry.name} Foam Control in ${locationName}: FAQ`} />
-      <RelatedPages links={seo.relatedPages} heading="Related Solutions" hubLink={seo.hubPage} />
+      <FAQSection faqs={seo.faqs} heading={`${industry.name} foam control in ${locationName}: FAQ`} />
+      <RelatedPages links={seo.relatedPages} heading="Related solutions" hubLink={seo.hubPage} />
 
       <section className="section-padding">
         <div className="container-max">
@@ -144,7 +144,7 @@ export default function LocationIndustryPage() {
               </p>
               <div className="flex flex-col sm:flex-row gap-3">
                 <Link to="/contact" className="btn-accent group">
-                  Discuss Your Process
+                  Discuss your process
                   <ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" />
                 </Link>
                 <a href="tel:+919313749421" className="btn-secondary">

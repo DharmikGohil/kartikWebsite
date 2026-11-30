@@ -16,14 +16,14 @@ const Home = () => {
     { num: '5', label: 'Chemistry platforms', sub: 'Silicone to fatty-ester' },
     { num: '22+', label: 'Product grades', sub: 'Emulsions, compounds, powders' },
     { num: '10+', label: 'Industries served', sub: 'Across India & abroad' },
-    { num: '30-50%', label: 'Typical dosage savings', sub: 'Through grade optimisation' },
+    { num: '30 to 50%', label: 'Typical dosage savings', sub: 'Through grade optimisation' },
   ]
 
   const steps = [
-    { icon: <Microscope className="w-6 h-6" />, title: 'Process Audit', desc: 'We study your foam mechanism, temperature, pH, shear and chemistry before recommending anything.' },
-    { icon: <FlaskConical className="w-6 h-6" />, title: 'Lab Screening', desc: 'Candidate grades are screened against your process fluid for knockdown, persistence and compatibility.' },
-    { icon: <Factory className="w-6 h-6" />, title: 'Plant Trial', desc: 'Field trials under real plant conditions with dosage and dosing-point optimisation.' },
-    { icon: <ClipboardCheck className="w-6 h-6" />, title: 'Supply & Support', desc: 'Consistent batch supply with QC documentation and ongoing technical follow-up.' },
+    { icon: <Microscope className="w-5 h-5" />, title: 'Process audit', desc: 'We study your foam mechanism, temperature, pH, shear and chemistry before recommending anything.' },
+    { icon: <FlaskConical className="w-6 h-6" />, title: 'Lab screening', desc: 'Candidate grades are screened against your process fluid for knockdown, persistence and compatibility.' },
+    { icon: <Factory className="w-6 h-6" />, title: 'Plant trial', desc: 'Field trials under real plant conditions with dosage and dosing-point optimisation.' },
+    { icon: <ClipboardCheck className="w-6 h-6" />, title: 'Supply and support', desc: 'Consistent batch supply with QC documentation and ongoing technical follow-up.' },
   ]
 
   return (
@@ -45,20 +45,20 @@ const Home = () => {
         <div className="relative z-10 container-max w-full px-4 sm:px-6 lg:px-8 pt-40 pb-40">
           <div className="max-w-3xl">
             <p className="eyebrow-light mb-6">Specialty chemicals · Foam control</p>
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-medium text-white mb-6 leading-[1.08]">
-              Defoamers &amp; Antifoams Engineered for Your Process
+            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-medium text-white mb-6 leading-tight max-w-2xl">
+              Defoamers for textile, wastewater, paint and paper plants
             </h1>
             <p className="text-lg sm:text-xl text-white/85 mb-10 max-w-2xl leading-relaxed">
-              Application-specific foam control chemistry for textiles, wastewater, paints, paper, construction,
-              fermentation and sensitive water systems. Formulated, tested and supplied from Surat, India.
+              Silicone, silicone-free, polyether and fatty ester grades, chosen for your temperature, pH and shear.
+              Formulated and supplied from Surat, India.
             </p>
-            <div className="flex flex-col sm:flex-row gap-3">
-              <Link to="/chemistry" className="btn-accent text-base px-8 py-4 group">
-                Explore Our Products
-                <ArrowRight className="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform" />
+            <div className="flex flex-col sm:flex-row sm:items-center gap-5">
+              <Link to="/contact" className="btn-accent text-base px-8 py-4">
+                Request a sample
               </Link>
-              <Link to="/contact" className="btn-secondary text-base px-8 py-4">
-                Request a Sample
+              <Link to="/chemistry" className="inline-flex items-center text-white font-medium hover:text-brand-300 transition-colors">
+                See the product range
+                <ArrowRight className="w-4 h-4 ml-2" />
               </Link>
             </div>
           </div>
@@ -93,11 +93,6 @@ const Home = () => {
               className="w-full aspect-[4/3] object-cover rounded-lg shadow-card"
               loading="lazy"
             />
-            <div className="hidden sm:block absolute -bottom-8 -right-6 w-48 bg-primary-700 text-white p-5 rounded-lg shadow-card-hover">
-              <FlaskConical className="w-7 h-7 text-brand-300 mb-2" />
-              <p className="text-sm font-semibold leading-snug">Formulation &amp; application support</p>
-            </div>
-            <div className="absolute -top-4 -left-4 w-24 h-24 border-l-4 border-t-4 border-brand-500 rounded-tl-lg -z-10" />
           </div>
           <div>
             <p className="eyebrow mb-4">About ChemAssure Global</p>
@@ -119,7 +114,7 @@ const Home = () => {
               ))}
             </ul>
             <Link to="/about" className="btn-outline group">
-              Company Profile
+              Company profile
               <ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" />
             </Link>
           </div>
@@ -137,7 +132,7 @@ const Home = () => {
               lead="Our defoamers and antifoams are built on five chemistry platforms, each with a defined operating window. Choose by temperature, pH and sensitivity, or let us choose with you."
             />
             <Link to="/chemistry" className="btn-primary self-start lg:self-auto group whitespace-nowrap">
-              View All Products
+              View all products
               <ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" />
             </Link>
           </div>
@@ -151,7 +146,7 @@ const Home = () => {
               >
                 <div className="relative h-44 overflow-hidden">
                   <img src={chemistryImages[c.slug] ?? media.glassware} alt={c.name} className="w-full h-full object-cover" loading="lazy" />
-                  <span className="absolute top-4 left-4 bg-white/95 text-primary-700 text-[11px] font-semibold px-2.5 py-1 rounded">
+                  <span className="absolute top-4 left-4 bg-white/95 text-primary-700 text-xs font-semibold px-2.5 py-1 rounded">
                     {c.shortName}
                   </span>
                 </div>
@@ -177,7 +172,7 @@ const Home = () => {
                 <p className="eyebrow-light mb-3">Custom formulation</p>
                 <h3 className="text-2xl font-semibold text-white mb-3">Can't find the right grade?</h3>
                 <p className="text-white/80 text-sm mb-6">We develop custom defoamer formulations for unusual process conditions and specific compliance requirements.</p>
-                <Link to="/contact" className="btn-accent text-sm px-5 py-2.5">Talk to a Chemist</Link>
+                <Link to="/contact" className="btn-accent text-sm px-5 py-2.5">Talk to a chemist</Link>
               </div>
             </div>
           </div>
@@ -242,24 +237,28 @@ const Home = () => {
       {/* ── Quality & service ──────────────────────────────── */}
       <section className="section-padding">
         <div className="container-max">
-          <SectionHeading
-            eyebrow="Quality & service"
-            title="What every customer receives"
-            lead="Industrial buyers need more than a drum of chemical. This is what comes with every ChemAssure grade."
-          />
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
+          <div className="lg:col-span-4">
+            <p className="eyebrow mb-4">Quality and service</p>
+            <h2 className="section-title mb-4">What comes with every grade</h2>
+            <p className="lead">Industrial buyers need more than a drum of chemical</p>
+          </div>
+          <div className="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-x-12">
             {[
-              { icon: <FileText className="w-6 h-6" />, title: 'Technical Documentation', desc: 'Technical data and safety information for every grade, plus batch QC records on request.' },
-              { icon: <Microscope className="w-6 h-6" />, title: 'Raw Material Traceability', desc: 'Formulations traceable to raw materials from established suppliers, with batch records.' },
-              { icon: <Users className="w-6 h-6" />, title: 'On-Site Technical Support', desc: 'Engineers who visit your plant for trials, dosing optimisation and troubleshooting.' },
-              { icon: <Truck className="w-6 h-6" />, title: 'Reliable Supply', desc: 'Consistent batch quality in industrial pack sizes, dispatched from Surat, Gujarat.' },
+              { icon: <FileText className="w-5 h-5" />, title: 'Technical documentation', desc: 'Technical data and safety information for every grade, plus batch QC records on request.' },
+              { icon: <Microscope className="w-5 h-5" />, title: 'Raw material traceability', desc: 'Formulations traceable to raw materials from established suppliers, with batch records.' },
+              { icon: <Users className="w-5 h-5" />, title: 'On-site technical support', desc: 'Engineers who visit your plant for trials, dosing optimisation and troubleshooting.' },
+              { icon: <Truck className="w-5 h-5" />, title: 'Reliable supply', desc: 'Consistent batch quality in industrial pack sizes, dispatched from Surat, Gujarat.' },
             ].map((q) => (
-              <div key={q.title} className="card p-7 border-t-[3px] border-t-primary-600">
-                <div className="w-12 h-12 rounded-md bg-primary-50 text-primary-600 flex items-center justify-center mb-5">{q.icon}</div>
-                <h3 className="text-base font-semibold text-ink-900 mb-2">{q.title}</h3>
-                <p className="text-sm text-ink-500 leading-relaxed">{q.desc}</p>
+              <div key={q.title} className="flex gap-4 py-6 border-t border-surface-line">
+                <span className="text-primary-600 mt-0.5 flex-shrink-0">{q.icon}</span>
+                <div>
+                  <h3 className="font-medium text-ink-900 mb-1">{q.title}</h3>
+                  <p className="text-sm text-ink-500 leading-relaxed">{q.desc}</p>
+                </div>
               </div>
             ))}
+          </div>
           </div>
         </div>
       </section>
@@ -282,7 +281,7 @@ const Home = () => {
               ))}
             </div>
             <Link to="/sustainability" className="btn-secondary group">
-              Our Sustainability Approach
+              Our sustainability approach
               <ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" />
             </Link>
           </div>
@@ -301,7 +300,7 @@ const Home = () => {
               </p>
               <div className="flex flex-col sm:flex-row gap-3">
                 <Link to="/contact" className="btn-accent group">
-                  Request a Sample
+                  Request a sample
                   <ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" />
                 </Link>
                 <a href="tel:+919313749421" className="btn-secondary">

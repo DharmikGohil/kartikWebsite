@@ -73,7 +73,7 @@ export function getLocationPageSEO(stateSlug: string, citySlug?: string): SEOPag
     ],
     relatedPages: relevantIndustries.slice(0, 3).map((i) => ({
       href: `/solutions/${i.slug}`,
-      label: `${i.name} Foam Control`,
+      label: `${i.name} foam control`,
       description: i.shortDesc,
     })),
     hubPage: { href: "/locations", label: "All locations" },
@@ -107,7 +107,7 @@ export function getLocationsHubSEO(): SEOPageData {
     schemas: [buildBreadcrumbSchema(breadcrumbs), buildFAQSchema(faqs)!],
     relatedPages: states.slice(0, 6).map((s) => ({
       href: `/locations/${s.slug}`,
-      label: `Foam Control in ${s.name}`,
+      label: `Foam control in ${s.name}`,
       description: s.industrialProfile.split(".")[0] + ".",
     })),
   };

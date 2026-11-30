@@ -22,7 +22,7 @@ export function ProblemsHubPage() {
         image={media.productionLine}
         imageAlt="Industrial production line"
         eyebrow="Troubleshooting"
-        title="Common Foam Problems"
+        title="Common foam problems"
         subtitle="Every foam problem has a root cause. We identify it and configure the right solution."
         breadcrumbs={<Breadcrumbs items={seo.breadcrumbs} />}
       />
@@ -34,7 +34,7 @@ export function ProblemsHubPage() {
               <Link
                 key={p.slug}
                 to={`/foam-problems/${p.slug}`}
-                className="card card-hover block p-7 group border-l-[3px] border-l-amber-500"
+                className="card card-hover block p-7 group"
               >
                 <div className="w-11 h-11 rounded-md bg-amber-50 text-amber-600 flex items-center justify-center mb-4">
                   <AlertTriangle className="w-6 h-6" />
@@ -93,7 +93,7 @@ export default function FoamProblemPage() {
       {/* Causes */}
       <section className="section-padding bg-white">
         <div className="container-max">
-          <SectionHeading eyebrow="Diagnosis" title="Root Causes" />
+          <SectionHeading eyebrow="Diagnosis" title="Root causes" />
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             {problem.causes.map((c, i) => (
               <div key={i} className="card flex items-start gap-3 p-5">
@@ -108,10 +108,10 @@ export default function FoamProblemPage() {
       {/* Consequences */}
       <section className="section-padding bg-surface-muted">
         <div className="container-max">
-          <SectionHeading eyebrow="Consequences" title="Impact on Your Process" />
+          <SectionHeading eyebrow="Consequences" title="Impact on your process" />
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             {problem.consequences.map((c, i) => (
-              <div key={i} className="card flex items-start gap-3 p-5 border-l-[3px] border-l-red-500">
+              <div key={i} className="card flex items-start gap-3 p-5">
                 <AlertTriangle className="w-4 h-4 text-red-600 mt-0.5 flex-shrink-0" />
                 <span className="text-ink-700 text-sm">{c}</span>
               </div>
@@ -123,8 +123,8 @@ export default function FoamProblemPage() {
       {/* Solution Approach */}
       <section className="section-padding bg-white">
         <div className="container-max">
-          <SectionHeading eyebrow="Solution" title="Our Solution Approach" lead={problem.solutionApproach} />
-          <h3 className="text-lg font-semibold text-ink-900 mb-4">Recommended Chemistry</h3>
+          <SectionHeading eyebrow="Solution" title="Our solution approach" lead={problem.solutionApproach} />
+          <h3 className="text-lg font-semibold text-ink-900 mb-4">Recommended chemistry</h3>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
             {recommendedChem.map((chem) =>
               chem ? (
@@ -135,7 +135,7 @@ export default function FoamProblemPage() {
                 >
                   <div className="relative h-32 overflow-hidden">
                     <img src={chemistryImages[chem.slug] ?? media.glassware} alt={chem.name} className="w-full h-full object-cover" loading="lazy" />
-                    <span className="absolute top-3 left-3 bg-white/95 text-primary-700 text-[11px] font-semibold px-2.5 py-1 rounded">
+                    <span className="absolute top-3 left-3 bg-white/95 text-primary-700 text-xs font-semibold px-2.5 py-1 rounded">
                       {chem.shortName}
                     </span>
                   </div>
@@ -156,7 +156,7 @@ export default function FoamProblemPage() {
       {/* Affected Industries */}
       <section className="section-padding bg-surface-muted">
         <div className="container-max">
-          <SectionHeading eyebrow="Industries" title="Industries Affected" />
+          <SectionHeading eyebrow="Industries" title="Industries affected" />
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {affectedIndustries.map((ind) => (
               <Link
@@ -177,7 +177,7 @@ export default function FoamProblemPage() {
       </section>
 
       <FAQSection faqs={seo.faqs} heading={`${problem.name} FAQ`} />
-      <RelatedPages links={seo.relatedPages} heading="Related Foam Problems" hubLink={seo.hubPage} />
+      <RelatedPages links={seo.relatedPages} heading="Related foam problems" hubLink={seo.hubPage} />
 
       <section className="section-padding bg-white">
         <div className="container-max">
@@ -190,7 +190,7 @@ export default function FoamProblemPage() {
               Tell us about your process conditions. We'll identify the root cause and configure a solution.
             </p>
             <Link to="/contact" className="btn-accent group">
-              Discuss Your Process
+              Discuss your process
               <ArrowRight className="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform" />
             </Link>
           </div>

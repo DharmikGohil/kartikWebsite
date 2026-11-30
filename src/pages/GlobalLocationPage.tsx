@@ -38,14 +38,14 @@ export default function GlobalLocationPage() {
         image={media.warehouse}
         imageAlt="Packed industrial goods ready for export"
         eyebrow={`${country.region} · ${locationName}`}
-        title={`Foam Control Solutions in ${locationName}`}
+        title={`Foam control solutions in ${locationName}`}
         subtitle={country.industrialProfile}
         breadcrumbs={<Breadcrumbs items={seo.breadcrumbs} />}
       />
 
       <section className="section-padding">
         <div className="container-max">
-          <SectionHeading eyebrow="Industries" title={`Industries We Serve in ${locationName}`} />
+          <SectionHeading eyebrow="Industries" title={`Industries we serve in ${locationName}`} />
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
             {relevantIndustries.map((ind) => (
               <Link key={ind.slug} to={`/solutions/${ind.slug}`}
@@ -64,7 +64,7 @@ export default function GlobalLocationPage() {
       {!citySlug && country.cities.length > 0 && (
         <section className="section-padding bg-surface-muted">
           <div className="container-max">
-            <SectionHeading eyebrow="Industrial cities" title={`Industrial Cities in ${country.name}`} />
+            <SectionHeading eyebrow="Industrial cities" title={`Industrial cities in ${country.name}`} />
             <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
               {country.cities.map((c) => (
                 <li key={c.slug}>
@@ -81,8 +81,8 @@ export default function GlobalLocationPage() {
         </section>
       )}
 
-      <FAQSection faqs={seo.faqs} heading={`Foam Control in ${locationName}: FAQ`} />
-      <RelatedPages links={seo.relatedPages} heading="Related Solutions" hubLink={seo.hubPage} />
+      <FAQSection faqs={seo.faqs} heading={`Foam control in ${locationName}: FAQ`} />
+      <RelatedPages links={seo.relatedPages} heading="Related solutions" hubLink={seo.hubPage} />
 
       <section className="section-padding">
         <div className="container-max">
@@ -94,7 +94,7 @@ export default function GlobalLocationPage() {
               </h2>
               <div className="flex flex-col sm:flex-row gap-3">
                 <Link to="/contact" className="btn-accent group">
-                  Discuss Your Process
+                  Discuss your process
                   <ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" />
                 </Link>
                 <a href="tel:+919313749421" className="btn-secondary">
@@ -120,7 +120,7 @@ export function GlobalHubPage() {
         image={media.warehouse}
         imageAlt="Packed industrial goods ready for export"
         eyebrow="Global supply"
-        title="Global Foam Control Solutions"
+        title="Global foam control solutions"
         subtitle={`Industrial defoamer and antifoam solutions across ${countries.length}+ countries worldwide`}
         breadcrumbs={<Breadcrumbs items={seo.breadcrumbs} />}
       />
@@ -153,7 +153,7 @@ export function GlobalHubPage() {
         </section>
       ))}
 
-      <FAQSection faqs={seo.faqs} heading="Global Foam Control FAQ" />
+      <FAQSection faqs={seo.faqs} heading="Global foam control FAQ" />
       <RelatedPages links={seo.relatedPages} heading="Related" hubLink={seo.hubPage} />
     </div>
   );
