@@ -42,12 +42,11 @@ export default function PageHero({
         <div className="max-w-3xl">
           {breadcrumbs && <div className="[&_ol]:text-white/70 [&_a:hover]:text-white [&_span]:text-white">{breadcrumbs}</div>}
           {eyebrow && <p className="eyebrow-light mb-4">{eyebrow}</p>}
-          <h1 className="text-4xl sm:text-5xl font-bold text-white leading-tight mb-5">{title}</h1>
+          <h1 className="text-4xl sm:text-5xl font-medium text-white leading-tight mb-5">{title}</h1>
           {subtitle && <div className="text-lg text-white/85 leading-relaxed max-w-2xl">{subtitle}</div>}
           {children && <div className="mt-8 flex flex-col sm:flex-row gap-3">{children}</div>}
         </div>
       </div>
-      <div className="absolute bottom-0 left-0 right-0 h-1.5 bg-gradient-to-r from-brand-500 via-brand-500 to-primary-500" />
     </section>
   );
 }

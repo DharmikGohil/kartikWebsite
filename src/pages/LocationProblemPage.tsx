@@ -61,7 +61,7 @@ export default function LocationProblemPage() {
           <SectionHeading eyebrow="Diagnosis" title="Causes and consequences" />
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div className="card p-7 border-t-[3px] border-t-primary-600">
-              <h2 className="text-xl font-bold text-ink-900 mb-4">Root Causes</h2>
+              <h2 className="text-xl font-medium text-ink-900 mb-4">Root Causes</h2>
               <ul className="space-y-3">
                 {problem.causes.map((c, i) => (
                   <li key={i} className="flex items-start gap-3 text-ink-700 text-sm leading-relaxed">
@@ -71,7 +71,7 @@ export default function LocationProblemPage() {
               </ul>
             </div>
             <div className="card p-7 border-t-[3px] border-t-amber-500">
-              <h2 className="text-xl font-bold text-ink-900 mb-4">Consequences</h2>
+              <h2 className="text-xl font-medium text-ink-900 mb-4">Consequences</h2>
               <ul className="space-y-3">
                 {problem.consequences.map((c, i) => (
                   <li key={i} className="flex items-start gap-3 text-ink-700 text-sm leading-relaxed">
@@ -86,7 +86,7 @@ export default function LocationProblemPage() {
 
       <section className="section-padding bg-surface-muted">
         <div className="container-max">
-          <p className="eyebrow mb-4">Our Approach</p>
+          <p className="eyebrow mb-4">Our approach</p>
           <h2 className="section-title mb-4">Our Solution Approach</h2>
           <p className="lead text-ink-700 max-w-3xl">{problem.solutionApproach}</p>
         </div>
@@ -112,15 +112,15 @@ export default function LocationProblemPage() {
         </section>
       )}
 
-      <FAQSection faqs={seo.faqs} heading={`${problem.name} in ${locationName} - FAQ`} />
+      <FAQSection faqs={seo.faqs} heading={`${problem.name} in ${locationName}: FAQ`} />
       <RelatedPages links={seo.relatedPages} heading="Related Solutions" hubLink={seo.hubPage} />
 
       <section className="section-padding">
         <div className="container-max">
           <div className="bg-primary-700 rounded-lg shadow-card-hover p-10 sm:p-14">
             <div className="max-w-2xl">
-              <p className="eyebrow-light mb-4">Technical Enquiry</p>
-              <h2 className="text-2xl sm:text-3xl font-bold text-white mb-8">
+              <p className="eyebrow-light mb-4">Technical enquiry</p>
+              <h2 className="text-2xl sm:text-3xl font-medium text-white mb-8">
                 Facing {problem.name.toLowerCase()} in {locationName}?
               </h2>
               <div className="flex flex-col sm:flex-row gap-3">

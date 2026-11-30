@@ -85,8 +85,8 @@ export default function BlogArticle() {
       <section className="section-padding bg-surface-muted">
         <div className="container-max max-w-3xl">
           <div className="bg-primary-700 rounded-lg shadow-card-hover p-8 sm:p-10">
-            <p className="eyebrow-light mb-3">Technical Enquiry</p>
-            <h2 className="text-xl sm:text-2xl font-bold text-white mb-3">
+            <p className="eyebrow-light mb-3">Technical enquiry</p>
+            <h2 className="text-xl sm:text-2xl font-medium text-white mb-3">
               Need help with your foam control challenge?
             </h2>
             <p className="text-white/80 mb-6">

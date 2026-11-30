@@ -84,7 +84,7 @@ Contact: ${formData.name} | ${formData.email} | ${formData.company} | ${formData
       <PageHero
         image={media.warehouse}
         imageAlt="Packed chemical products in a warehouse"
-        eyebrow="Commercial Enquiry"
+        eyebrow="Commercial enquiry"
         breadcrumbs={<Breadcrumbs items={breadcrumbs} />}
         title="Request Pricing"
         subtitle="Tell us what you need and we'll provide a customized quote. Pricing depends on product grade, volume, and delivery requirements."
@@ -97,8 +97,8 @@ Contact: ${formData.name} | ${formData.email} | ${formData.company} | ${formData
               {!isSubmitted ? (
                 <form onSubmit={handleSubmit} className="card p-6 sm:p-8 space-y-5">
                   <div>
-                    <p className="eyebrow mb-3">Quote Request</p>
-                    <h2 className="text-2xl font-bold text-ink-900">Your Requirements</h2>
+                    <p className="eyebrow mb-3">Quote request</p>
+                    <h2 className="text-2xl font-medium text-ink-900">Your Requirements</h2>
                   </div>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div>
@@ -156,7 +156,7 @@ Contact: ${formData.name} | ${formData.email} | ${formData.company} | ${formData
               ) : (
                 <div className="card text-center p-10 border-t-[3px] border-t-brand-500">
                   <CheckCircle className="w-14 h-14 text-brand-600 mx-auto mb-4" />
-                  <h3 className="text-2xl font-bold text-ink-900 mb-2">Request Received</h3>
+                  <h3 className="text-2xl font-semibold text-ink-900 mb-2">Request Received</h3>
                   <p className="text-ink-700">We'll prepare a customized quote and respond within 1 business day.</p>
                 </div>
               )}
@@ -164,8 +164,8 @@ Contact: ${formData.name} | ${formData.email} | ${formData.company} | ${formData
 
             <div className="space-y-6">
               <div className="p-7 rounded-lg bg-primary-700 text-white shadow-card">
-                <p className="eyebrow-light mb-3">Get in Touch</p>
-                <h3 className="text-lg font-bold text-white mb-5">Contact Information</h3>
+                <p className="eyebrow-light mb-3">Get in touch</p>
+                <h3 className="text-lg font-semibold text-white mb-5">Contact Information</h3>
                 <div className="space-y-4">
                   <a href="mailto:chemsassureglobal@gmail.com" className="flex items-center space-x-3 text-white/85 hover:text-white transition-colors text-sm">
                     <Mail size={16} className="text-brand-300 flex-shrink-0" /><span>chemsassureglobal@gmail.com</span>
@@ -182,7 +182,7 @@ Contact: ${formData.name} | ${formData.email} | ${formData.company} | ${formData
                 <MessageCircle className="w-4 h-4" /><span>Chat on WhatsApp</span>
               </a>
               <div className="card p-6 border-l-[3px] border-l-brand-500">
-                <h3 className="text-sm font-bold text-ink-900 mb-2">Pricing depends on:</h3>
+                <h3 className="text-sm font-semibold text-ink-900 mb-2">Pricing depends on:</h3>
                 <ul className="space-y-1.5 text-ink-500 text-sm">
                   <li>• Product grade and chemistry platform</li>
                   <li>• Order volume and frequency</li>

@@ -19,8 +19,8 @@ export default function FAQSection({ faqs, heading = "Frequently Asked Questions
       <div className="container-max grid grid-cols-1 lg:grid-cols-3 gap-10">
         <div>
           <p className="eyebrow mb-4">FAQ</p>
-          <h2 className="text-2xl sm:text-3xl font-bold text-ink-900 mb-4">{heading}</h2>
-          <p className="text-ink-500 text-sm leading-relaxed">Can't find your answer? Our technical team responds to process questions within one working day.</p>
+          <h2 className="text-2xl sm:text-3xl font-medium text-ink-900 mb-4">{heading}</h2>
+          <p className="text-ink-500 text-sm leading-relaxed">Can't find your answer? Ask our technical team about your process.</p>
         </div>
         <div className="space-y-3 lg:col-span-2">
           {faqs.map((faq, i) => (

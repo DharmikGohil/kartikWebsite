@@ -22,9 +22,9 @@ export function ChemistryHubPage() {
       <PageHero
         image={media.glassware}
         imageAlt="Laboratory glassware"
-        eyebrow="Product Portfolio"
+        eyebrow="Product portfolio"
         title="Defoamer Chemistry Platforms"
-        subtitle="We engineer foam control solutions using five chemistry platforms, each selected based on your process conditions, compatibility requirements, and environmental profile."
+        subtitle="We engineer foam control solutions using five chemistry platforms, each selected based on your process conditions, compatibility requirements, and environmental profile"
         breadcrumbs={<Breadcrumbs items={seo.breadcrumbs} />}
       />
 
@@ -38,13 +38,13 @@ export function ChemistryHubPage() {
                 className="card card-hover group overflow-hidden flex flex-col"
               >
                 <div className="relative h-44 overflow-hidden">
-                  <img src={chemistryImages[chem.slug] ?? media.glassware} alt={chem.name} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" />
-                  <span className="absolute top-4 left-4 bg-white/95 text-primary-700 text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded">
+                  <img src={chemistryImages[chem.slug] ?? media.glassware} alt={chem.name} className="w-full h-full object-cover" loading="lazy" />
+                  <span className="absolute top-4 left-4 bg-white/95 text-primary-700 text-[11px] font-semibold px-2.5 py-1 rounded">
                     {chem.shortName}
                   </span>
                 </div>
                 <div className="p-6 flex flex-col flex-1">
-                  <h2 className="text-lg font-bold text-ink-900 mb-2 group-hover:text-primary-600 transition-colors">
+                  <h2 className="text-lg font-medium text-ink-900 mb-2 group-hover:text-primary-600 transition-colors">
                     {chem.name}
                   </h2>
                   <p className="text-ink-500 text-sm leading-relaxed mb-4 line-clamp-2">
@@ -104,7 +104,7 @@ export default function ChemistryPage() {
         <section className="section-padding bg-white">
           <div className="container-max grid grid-cols-1 lg:grid-cols-2 gap-8">
             <div className="card p-8">
-              <h2 className="text-xl font-bold text-ink-900 mb-5 flex items-center gap-2">
+              <h2 className="text-xl font-medium text-ink-900 mb-5 flex items-center gap-2">
                 <CheckCircle className="w-5 h-5 text-brand-600" /> Advantages
               </h2>
               <ul className="space-y-3">
@@ -117,7 +117,7 @@ export default function ChemistryPage() {
               </ul>
             </div>
             <div className="card p-8">
-              <h2 className="text-xl font-bold text-ink-900 mb-5 flex items-center gap-2">
+              <h2 className="text-xl font-medium text-ink-900 mb-5 flex items-center gap-2">
                 <AlertTriangle className="w-5 h-5 text-amber-600" /> Considerations
               </h2>
               <ul className="space-y-3">
@@ -135,13 +135,13 @@ export default function ChemistryPage() {
         <section className="section-padding bg-surface-muted">
           <div className="container-max">
             <SectionHeading
-              eyebrow="Process Stages"
+              eyebrow="Process stages"
               title={`${industry.name} Process Stages Using ${chemistry.shortName} Chemistry`}
             />
             <div className="card overflow-x-auto">
               <table className="w-full text-sm min-w-[480px]">
                 <thead className="bg-surface-muted">
-                  <tr className="text-left text-xs uppercase tracking-wider text-ink-500">
+                  <tr className="text-left text-xs text-ink-500">
                     <th className="px-5 py-3 font-semibold">Process stage</th>
                     <th className="px-5 py-3 font-semibold">Temperature</th>
                     <th className="px-5 py-3 font-semibold">pH</th>
@@ -186,8 +186,8 @@ export default function ChemistryPage() {
         <section className="section-padding bg-white">
           <div className="container-max">
             <div className="bg-primary-700 rounded-lg shadow-card-hover p-10 sm:p-14">
-              <p className="eyebrow-light mb-4">Technical Enquiry</p>
-              <h2 className="text-2xl sm:text-3xl font-bold text-white mb-4">
+              <p className="eyebrow-light mb-4">Technical enquiry</p>
+              <h2 className="text-2xl sm:text-3xl font-medium text-white mb-4">
                 Need {chemistry.shortName.toLowerCase()} defoamers for {industry.name.toLowerCase()}?
               </h2>
               <p className="text-white/80 text-lg mb-8 max-w-2xl">
@@ -217,7 +217,7 @@ export default function ChemistryPage() {
       <PageHero
         image={heroImage(chemistry.slug)}
         imageAlt={chemistry.name}
-        eyebrow={`Chemistry Platform · ${chemistry.shortName}`}
+        eyebrow={`Chemistry platform · ${chemistry.shortName}`}
         title={chemistry.name}
         subtitle={chemistry.description}
         breadcrumbs={<Breadcrumbs items={seo.breadcrumbs} />}
@@ -232,12 +232,12 @@ export default function ChemistryPage() {
           </div>
           <div className="lg:col-span-5">
             <div className="card overflow-hidden">
-              <div className="bg-surface-muted px-6 py-3 border-b border-surface-line text-xs font-semibold uppercase tracking-wider text-ink-500">
+              <div className="bg-surface-muted px-6 py-3 border-b border-surface-line text-xs font-semibold text-ink-500">
                 Technical data
               </div>
               <div className="px-6 py-2">
                 <div className="spec-row"><span className="spec-label inline-flex items-center gap-1.5"><Thermometer className="w-3.5 h-3.5" />Temperature</span><span className="spec-value">{chemistry.temperatureRange}</span></div>
-                <div className="spec-row"><span className="spec-label inline-flex items-center gap-1.5"><Gauge className="w-3.5 h-3.5" />pH Range</span><span className="spec-value">{chemistry.phRange}</span></div>
+                <div className="spec-row"><span className="spec-label inline-flex items-center gap-1.5"><Gauge className="w-3.5 h-3.5" />pH range</span><span className="spec-value">{chemistry.phRange}</span></div>
                 <div className="spec-row"><span className="spec-label inline-flex items-center gap-1.5"><Leaf className="w-3.5 h-3.5" />Biodegradability</span><span className="spec-value">{chemistry.biodegradability}</span></div>
               </div>
             </div>
@@ -258,7 +258,7 @@ export default function ChemistryPage() {
                 <div className="w-11 h-11 rounded-md bg-primary-50 text-primary-600 flex items-center justify-center mb-4">
                   <IndustryIcon slug={ind.slug} className="w-6 h-6" />
                 </div>
-                <h3 className="text-base font-bold text-ink-900 group-hover:text-primary-600 transition-colors">
+                <h3 className="text-base font-semibold text-ink-900 group-hover:text-primary-600 transition-colors">
                   {chemistry.shortName} for {ind.name}
                 </h3>
                 <p className="text-ink-500 text-sm mt-1 line-clamp-2">{ind.shortDesc}</p>

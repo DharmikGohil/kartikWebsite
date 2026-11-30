@@ -104,7 +104,7 @@ Contact: ${formData.name} | ${formData.email} | ${formData.company} | ${formData
       <PageHero
         image={media.qcLab}
         imageAlt="Quality control laboratory benches"
-        eyebrow="Technical Enquiry"
+        eyebrow="Technical enquiry"
         breadcrumbs={<Breadcrumbs items={seo.breadcrumbs} />}
         title="Discuss Your Process"
         subtitle="Tell us about your foam challenge and operating conditions. Our technical team will recommend a solution configured for your specific process."
@@ -117,8 +117,8 @@ Contact: ${formData.name} | ${formData.email} | ${formData.company} | ${formData
               {!isSubmitted ? (
                 <form onSubmit={handleSubmit} className="card p-6 sm:p-8 space-y-5">
                   <div>
-                    <p className="eyebrow mb-3">Enquiry Form</p>
-                    <h2 className="text-2xl font-bold text-ink-900">Your Details</h2>
+                    <p className="eyebrow mb-3">Enquiry form</p>
+                    <h2 className="text-2xl font-medium text-ink-900">Your Details</h2>
                   </div>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div>
@@ -142,7 +142,7 @@ Contact: ${formData.name} | ${formData.email} | ${formData.company} | ${formData
                   </div>
 
                   <div className="border-t border-surface-line pt-5">
-                    <h3 className="text-lg font-bold text-ink-900">Process Details</h3>
+                    <h3 className="text-lg font-semibold text-ink-900">Process Details</h3>
                   </div>
 
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -164,16 +164,16 @@ Contact: ${formData.name} | ${formData.email} | ${formData.company} | ${formData
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div>
                       <label htmlFor="temperatureRange" className={labelClass}>Temperature Range</label>
-                      <input type="text" id="temperatureRange" name="temperatureRange" value={formData.temperatureRange} onChange={handleChange} className={inputClass} placeholder="e.g. 60–90°C" />
+                      <input type="text" id="temperatureRange" name="temperatureRange" value={formData.temperatureRange} onChange={handleChange} className={inputClass} placeholder="e.g. 60-90°C" />
                     </div>
                     <div>
                       <label htmlFor="phRange" className={labelClass}>pH Range</label>
-                      <input type="text" id="phRange" name="phRange" value={formData.phRange} onChange={handleChange} className={inputClass} placeholder="e.g. 6–8" />
+                      <input type="text" id="phRange" name="phRange" value={formData.phRange} onChange={handleChange} className={inputClass} placeholder="e.g. 6-8" />
                     </div>
                   </div>
                   <div>
                     <label htmlFor="foamDescription" className={labelClass}>Foam Problem Description *</label>
-                    <textarea id="foamDescription" name="foamDescription" value={formData.foamDescription} onChange={handleChange} required rows={4} className={inputClass + " resize-none"} placeholder="Describe the foam issue - where it occurs, how severe, what you've tried..." />
+                    <textarea id="foamDescription" name="foamDescription" value={formData.foamDescription} onChange={handleChange} required rows={4} className={inputClass + " resize-none"} placeholder="Describe the foam issue: where it occurs, how severe, what you've tried..." />
                   </div>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div>
@@ -229,7 +229,7 @@ Contact: ${formData.name} | ${formData.email} | ${formData.company} | ${formData
               ) : (
                 <div className="card text-center p-10 border-t-[3px] border-t-brand-500">
                   <CheckCircle className="w-14 h-14 text-brand-600 mx-auto mb-4" />
-                  <h3 className="text-2xl font-bold text-ink-900 mb-2">Inquiry Received</h3>
+                  <h3 className="text-2xl font-semibold text-ink-900 mb-2">Inquiry Received</h3>
                   <p className="text-ink-700">Our technical team will review your process details and respond within 1 business day.</p>
                 </div>
               )}
@@ -238,8 +238,8 @@ Contact: ${formData.name} | ${formData.email} | ${formData.company} | ${formData
             {/* Sidebar */}
             <div className="space-y-6">
               <div className="p-7 rounded-lg bg-primary-700 text-white shadow-card">
-                <p className="eyebrow-light mb-3">Get in Touch</p>
-                <h3 className="text-lg font-bold text-white mb-5">Contact Information</h3>
+                <p className="eyebrow-light mb-3">Get in touch</p>
+                <h3 className="text-lg font-semibold text-white mb-5">Contact Information</h3>
                 <div className="space-y-4">
                   <a href="mailto:chemsassureglobal@gmail.com" className="flex items-center space-x-3 text-white/85 hover:text-white transition-colors duration-200 text-sm">
                     <Mail size={16} className="text-brand-300 flex-shrink-0" />
@@ -265,9 +265,9 @@ Contact: ${formData.name} | ${formData.email} | ${formData.company} | ${formData
               </a>
 
               <div className="card p-6 border-l-[3px] border-l-brand-500">
-                <h3 className="text-sm font-bold text-ink-900 mb-2">Why this form?</h3>
+                <h3 className="text-sm font-semibold text-ink-900 mb-2">Why this form?</h3>
                 <p className="text-ink-500 text-sm leading-relaxed">
-                  The process details you provide help our technical team understand your foam challenge before the first conversation. This means faster, more relevant recommendations - configured for your specific conditions.
+                  The process details you provide help our technical team understand your foam challenge before the first conversation. This means faster, more relevant recommendations, configured for your specific conditions.
                 </p>
               </div>
             </div>

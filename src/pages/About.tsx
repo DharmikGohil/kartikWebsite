@@ -15,7 +15,7 @@ const About = () => {
       <PageHero
         image={media.labTeam}
         imageAlt="Scientists working in a chemical research laboratory"
-        eyebrow="Company Profile"
+        eyebrow="Company profile"
         breadcrumbs={<Breadcrumbs items={seo.breadcrumbs} />}
         title={<>About ChemAssure Global</>}
         subtitle={
@@ -24,7 +24,7 @@ const About = () => {
               ChemAssure Global is a specialty chemical company focused on industrial foam control. We engineer application-specific defoamers and antifoams for process industries where foam disrupts efficiency, quality and throughput.
             </p>
             <p className="text-base text-white/75">
-              Headquartered in Surat, Gujarat, India - we serve manufacturers across textiles, wastewater, paints, paper, cement, sugar, food processing, pharma, oil & gas and municipal water systems.
+              Headquartered in Surat, Gujarat, India, we serve manufacturers across textiles, wastewater, paints, paper, cement, sugar, food processing, pharma, oil & gas and municipal water systems.
             </p>
           </>
         }
@@ -35,7 +35,7 @@ const About = () => {
         <div className="container-max">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
             <div>
-              <p className="eyebrow mb-4">Who We Are</p>
+              <p className="eyebrow mb-4">Who we are</p>
               <h2 className="section-title mb-6">Company Profile</h2>
               <div className="space-y-4 text-ink-700 leading-relaxed">
                 <p>
@@ -50,21 +50,21 @@ const About = () => {
               </div>
             </div>
             <div className="card overflow-hidden">
-              <div className="px-6 py-3 bg-surface-muted border-b border-surface-line text-xs font-bold uppercase tracking-wider text-ink-500">
-                Company Facts
+              <div className="px-6 py-3 bg-surface-muted border-b border-surface-line text-xs font-semibold text-ink-500">
+                Company facts
               </div>
               <dl className="divide-y divide-surface-line">
                 {[
-                  { label: "Company Name", value: "ChemAssure Global" },
-                  { label: "Industry", value: "Specialty Chemicals - Foam Control" },
+                  { label: "Company name", value: "ChemAssure Global" },
+                  { label: "Industry", value: "Specialty chemicals: foam control" },
                   { label: "Headquarters", value: "Ground Floor, Plot No. 134, Pramukh Park Society, Sanya Road, Simada Gam, Patel Park, Surat - 395006, Gujarat, India" },
-                  { label: "Sectors Served", value: "10+ Industrial Sectors" },
-                  { label: "Product Range", value: "Defoamers & Antifoams" },
-                  { label: "Chemistry Platforms", value: "Silicone, Polyether, Fatty Ester, Hybrid" },
-                  { label: "Service Model", value: "Application Engineering + Supply" },
+                  { label: "Sectors served", value: "10+ Industrial Sectors" },
+                  { label: "Product range", value: "Defoamers & Antifoams" },
+                  { label: "Chemistry platforms", value: "Silicone, Polyether, Fatty Ester, Hybrid" },
+                  { label: "Service model", value: "Application Engineering + Supply" },
                 ].map((item, i) => (
                   <div key={i} className="flex flex-col sm:flex-row sm:items-start gap-1 sm:gap-4 px-6 py-4">
-                    <dt className="text-xs text-ink-400 uppercase tracking-wider sm:w-40 flex-shrink-0 pt-0.5">{item.label}</dt>
+                    <dt className="text-xs text-ink-400 sm:w-40 flex-shrink-0 pt-0.5">{item.label}</dt>
                     <dd className="text-ink-900 text-sm font-medium">{item.value}</dd>
                   </div>
                 ))}
@@ -77,13 +77,13 @@ const About = () => {
       {/* Mission & Vision */}
       <section className="section-padding bg-surface-muted">
         <div className="container-max">
-          <SectionHeading eyebrow="Mission & Vision" title="What drives us" />
+          <SectionHeading eyebrow="Mission & vision" title="What drives us" />
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
             <div className="card p-8 border-t-[3px] border-t-primary-600">
               <div className="w-12 h-12 bg-primary-50 rounded-md flex items-center justify-center text-primary-600 mb-5">
                 <Target className="w-6 h-6" />
               </div>
-              <h3 className="text-xl font-bold text-ink-900 mb-4">Our Mission</h3>
+              <h3 className="text-xl font-semibold text-ink-900 mb-4">Our Mission</h3>
               <p className="text-ink-700 leading-relaxed">
                 To deliver reliable, process-specific foam control solutions that improve industrial efficiency, reduce chemical waste and support sustainable manufacturing. We exist to solve foam problems that generic products cannot.
               </p>
@@ -92,9 +92,9 @@ const About = () => {
               <div className="w-12 h-12 bg-primary-50 rounded-md flex items-center justify-center text-primary-600 mb-5">
                 <Lightbulb className="w-6 h-6" />
               </div>
-              <h3 className="text-xl font-bold text-ink-900 mb-4">Our Vision</h3>
+              <h3 className="text-xl font-semibold text-ink-900 mb-4">Our Vision</h3>
               <p className="text-ink-700 leading-relaxed">
-                To become India's most trusted foam control engineering company - recognized for technical depth, honest recommendations and measurable results. We aim to set the standard for how specialty chemicals should be selected and applied.
+                To become India's most trusted foam control engineering company, recognized for technical depth, honest recommendations and measurable results. We aim to set the standard for how specialty chemicals should be selected and applied.
               </p>
             </div>
           </div>
@@ -105,17 +105,17 @@ const About = () => {
       <section className="section-padding">
         <div className="container-max grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
           <div>
-            <p className="eyebrow mb-4">Our Purpose</p>
+            <p className="eyebrow mb-4">Our purpose</p>
             <h2 className="section-title mb-6">Why We Exist</h2>
             <div className="space-y-5 text-ink-700 leading-relaxed">
               <p>
-                Most foam control products in the Indian market are sold as commodities - generic formulations pushed without understanding the process they go into. The result is overdosing, poor performance, unnecessary cost and sometimes process damage.
+                Most foam control products in the Indian market are sold as commodities: generic formulations pushed without understanding the process they go into. The result is overdosing, poor performance, unnecessary cost and sometimes process damage.
               </p>
               <p>
-                We started ChemAssure Global because we believe foam control deserves the same engineering rigor as any other process parameter. Temperature, pH, shear, foam mechanism, chemistry compatibility - these factors determine what works. Not a sales pitch.
+                We started ChemAssure Global because we believe foam control deserves the same engineering rigor as any other process parameter. Temperature, pH, shear, foam mechanism and chemistry compatibility determine what works. Not a sales pitch.
               </p>
               <p>
-                Our purpose is simple: help manufacturers control foam effectively, efficiently and sustainably. Every solution we deliver is configured for the specific process it goes into. That's not a tagline - it's how we operate.
+                Our purpose is simple: help manufacturers control foam effectively, efficiently and sustainably. Every solution we deliver is configured for the specific process it goes into. That's not a tagline. It's how we operate.
               </p>
             </div>
           </div>
@@ -132,23 +132,23 @@ const About = () => {
       <section className="section-padding bg-surface-muted">
         <div className="container-max">
           <SectionHeading
-            eyebrow="Our Approach"
+            eyebrow="Our approach"
             title="How We Work"
             lead="We don't sell standard products. We configure solutions based on your process."
           />
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {[
-              { icon: <Target className="w-5 h-5" />, step: "01", title: "Understand the Process", desc: "We start by understanding your foam mechanism, operating window and chemistry environment. No assumptions." },
-              { icon: <FlaskConical className="w-5 h-5" />, step: "02", title: "Select the Chemistry", desc: "Silicone, silicone-free, polyether, fatty ester or hybrid - chosen based on compatibility and performance requirements." },
-              { icon: <Settings className="w-5 h-5" />, step: "03", title: "Configure the Solution", desc: "Physical form, dosage method, environmental profile - everything is configured for your specific process conditions." },
-              { icon: <Cpu className="w-5 h-5" />, step: "04", title: "Validate in Practice", desc: "Field trials under real plant conditions. We adjust until the solution performs reliably in your actual operating environment." },
+              { icon: <Target className="w-5 h-5" />, step: "1", title: "Understand the Process", desc: "We start by understanding your foam mechanism, operating window and chemistry environment. No assumptions." },
+              { icon: <FlaskConical className="w-5 h-5" />, step: "2", title: "Select the Chemistry", desc: "We choose silicone, silicone-free, polyether, fatty ester or hybrid chemistry based on compatibility and performance requirements." },
+              { icon: <Settings className="w-5 h-5" />, step: "3", title: "Configure the Solution", desc: "Physical form, dosage method and environmental profile are all configured for your specific process conditions." },
+              { icon: <Cpu className="w-5 h-5" />, step: "4", title: "Validate in Practice", desc: "Field trials under real plant conditions. We adjust until the solution performs reliably in your actual operating environment." },
             ].map((item, i) => (
               <div key={i} className="card p-6">
-                <div className="text-xs text-brand-700 font-bold uppercase tracking-widest mb-3">Step {item.step}</div>
+                <div className="text-xs text-brand-700 font-semibold mb-3">Step {item.step}</div>
                 <div className="w-10 h-10 bg-primary-50 rounded-md flex items-center justify-center text-primary-600 mb-4">
                   {item.icon}
                 </div>
-                <h3 className="text-base font-bold text-ink-900 mb-2">{item.title}</h3>
+                <h3 className="text-base font-semibold text-ink-900 mb-2">{item.title}</h3>
                 <p className="text-ink-500 text-sm leading-relaxed">{item.desc}</p>
               </div>
             ))}
@@ -160,22 +160,22 @@ const About = () => {
       <section className="section-padding">
         <div className="container-max">
           <SectionHeading
-            eyebrow="Our Values"
+            eyebrow="Our values"
             title="Core Values"
-            lead="The principles that guide every decision, every recommendation and every relationship."
+            lead="The principles that guide every decision, every recommendation and every relationship"
           />
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {[
               { icon: <Eye className="w-6 h-6" />, title: "Integrity", desc: "No fake claims, no greenwashing. We tell you what works, what doesn't, and why. Honest communication is non-negotiable." },
               { icon: <Settings className="w-6 h-6" />, title: "Engineering Rigor", desc: "Every recommendation is backed by process logic. We select chemistry based on operating conditions, not sales targets." },
-              { icon: <Users className="w-6 h-6" />, title: "Customer Partnership", desc: "We work alongside your plant team - not as vendors, but as technical partners invested in your process outcomes." },
+              { icon: <Users className="w-6 h-6" />, title: "Customer Partnership", desc: "We work alongside your plant team, not as vendors but as technical partners invested in your process outcomes." },
               { icon: <TrendingUp className="w-6 h-6" />, title: "Continuous Improvement", desc: "We refine our formulations, processes and knowledge systems continuously. Standing still is not an option in specialty chemicals." },
             ].map((item, i) => (
               <div key={i} className="card p-6 border-t-[3px] border-t-primary-600">
                 <div className="w-12 h-12 bg-primary-50 rounded-md flex items-center justify-center text-primary-600 mb-4">
                   {item.icon}
                 </div>
-                <h3 className="text-base font-bold text-ink-900 mb-2">{item.title}</h3>
+                <h3 className="text-base font-semibold text-ink-900 mb-2">{item.title}</h3>
                 <p className="text-ink-500 text-sm leading-relaxed">{item.desc}</p>
               </div>
             ))}
@@ -189,7 +189,7 @@ const About = () => {
           <SectionHeading
             eyebrow="Quality"
             title="Quality Commitment"
-            lead="Quality is built into how we work - from raw material sourcing to final delivery."
+            lead="Quality is built into how we work, from raw material sourcing to final delivery"
           />
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
             {[
@@ -201,7 +201,7 @@ const About = () => {
                 <div className="w-10 h-10 bg-primary-50 rounded-md flex items-center justify-center text-primary-600 mb-4">
                   {item.icon}
                 </div>
-                <h3 className="text-base font-bold text-ink-900 mb-2">{item.title}</h3>
+                <h3 className="text-base font-semibold text-ink-900 mb-2">{item.title}</h3>
                 <p className="text-ink-500 text-sm leading-relaxed">{item.desc}</p>
               </div>
             ))}
@@ -215,20 +215,20 @@ const About = () => {
           <SectionHeading
             eyebrow="Capabilities"
             title="Our Capabilities"
-            lead="End-to-end foam control engineering - from formulation to field deployment."
+            lead="End-to-end foam control engineering, from formulation to field deployment"
           />
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {[
               { icon: <FlaskConical className="w-5 h-5" />, title: "Formulation Development", desc: "Custom defoamer formulations developed for specific process conditions. We engineer solutions, not rebrand generic products." },
               { icon: <Building2 className="w-5 h-5" />, title: "Application Engineering", desc: "On-site process analysis, dosage optimization and field trials. We work with your plant team to validate performance." },
               { icon: <Beaker className="w-5 h-5" />, title: "Multi-Platform Chemistry", desc: "Silicone, silicone-free, polyether, fatty ester and hybrid platforms. Chemistry selected based on your process, not our inventory." },
-              { icon: <Users className="w-5 h-5" />, title: "Technical Support", desc: "Direct access to our technical team. Real engineers solving real problems - no call centers, no ticket queues." },
+              { icon: <Users className="w-5 h-5" />, title: "Technical Support", desc: "Direct access to our technical team. Real engineers solving real problems, with no call centers or ticket queues." },
             ].map((item, i) => (
               <div key={i} className="card p-6">
                 <div className="w-10 h-10 bg-primary-50 rounded-md flex items-center justify-center text-primary-600 mb-4">
                   {item.icon}
                 </div>
-                <h3 className="text-base font-bold text-ink-900 mb-2">{item.title}</h3>
+                <h3 className="text-base font-semibold text-ink-900 mb-2">{item.title}</h3>
                 <p className="text-ink-500 text-sm leading-relaxed">{item.desc}</p>
               </div>
             ))}
@@ -241,13 +241,13 @@ const About = () => {
         <div className="container-max">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
             <div>
-              <p className="eyebrow mb-4">Industry Reach</p>
+              <p className="eyebrow mb-4">Industry reach</p>
               <div className="flex items-center gap-3 mb-6">
                 <Globe className="w-7 h-7 text-brand-600" />
                 <h2 className="section-title">Where We Operate</h2>
               </div>
               <p className="text-ink-700 leading-relaxed mb-6">
-                Headquartered in Surat, Gujarat - we serve industrial clients across India with foam control solutions engineered for local process conditions and global performance standards.
+                Headquartered in Surat, Gujarat, we serve industrial clients across India with foam control solutions engineered for local process conditions and global performance standards.
               </p>
               <p className="text-ink-500 text-sm leading-relaxed">
                 Our coverage spans textiles, wastewater treatment, paints & coatings, paper & pulp, cement & construction, sugar & fermentation, food & beverage, pharmaceutical, oil & gas and municipal water systems.
@@ -255,13 +255,13 @@ const About = () => {
             </div>
             <div className="grid grid-cols-2 bg-white rounded-lg shadow-card border border-surface-line overflow-hidden">
               {[
-                { num: "10+", label: "Industries Served" },
-                { num: "5", label: "Chemistry Platforms" },
-                { num: "22+", label: "Product Grades" },
-                { num: "3", label: "ECO Grade Levels" },
+                { num: "10+", label: "Industries served" },
+                { num: "5", label: "Chemistry platforms" },
+                { num: "22+", label: "Product grades" },
+                { num: "3", label: "ECO grade levels" },
               ].map((stat, i) => (
                 <div key={i} className={`p-6 lg:p-8 border-surface-line ${i % 2 === 1 ? 'border-l' : ''} ${i > 1 ? 'border-t' : ''}`}>
-                  <div className="text-3xl lg:text-4xl font-bold text-primary-600 mb-1">{stat.num}</div>
+                  <div className="text-3xl lg:text-4xl font-semibold text-primary-600 mb-1">{stat.num}</div>
                   <div className="text-ink-700 text-sm font-semibold">{stat.label}</div>
                 </div>
               ))}
@@ -275,8 +275,8 @@ const About = () => {
         <div className="container-max">
           <div className="grid grid-cols-1 lg:grid-cols-2 rounded-lg overflow-hidden shadow-card-hover">
             <div className="bg-primary-700 p-10 sm:p-14">
-              <p className="eyebrow-light mb-4">Work With Us</p>
-              <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4">
+              <p className="eyebrow-light mb-4">Work with us</p>
+              <h2 className="text-3xl sm:text-4xl font-medium text-white mb-4">
                 Ready to work with us?
               </h2>
               <p className="text-white/80 text-lg mb-8">

@@ -58,11 +58,11 @@ export default function LocationChemistryPage() {
       <section className="section-padding">
         <div className="container-max grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
           <div className="lg:col-span-5">
-            <SectionHeading className="!mb-0" eyebrow="Technical Data" title="Technical Specifications" />
+            <SectionHeading className="!mb-0" eyebrow="Technical data" title="Technical Specifications" />
           </div>
           <div className="lg:col-span-7 card p-6 sm:p-8 border-t-[3px] border-t-primary-600">
-            <div className="spec-row"><span className="spec-label inline-flex items-center gap-1.5"><Thermometer className="w-3.5 h-3.5" />Temperature Range</span><span className="spec-value">{chem.temperatureRange}</span></div>
-            <div className="spec-row"><span className="spec-label inline-flex items-center gap-1.5"><Gauge className="w-3.5 h-3.5" />pH Range</span><span className="spec-value">{chem.phRange}</span></div>
+            <div className="spec-row"><span className="spec-label inline-flex items-center gap-1.5"><Thermometer className="w-3.5 h-3.5" />Temperature range</span><span className="spec-value">{chem.temperatureRange}</span></div>
+            <div className="spec-row"><span className="spec-label inline-flex items-center gap-1.5"><Gauge className="w-3.5 h-3.5" />pH range</span><span className="spec-value">{chem.phRange}</span></div>
             <div className="spec-row"><span className="spec-label inline-flex items-center gap-1.5"><Leaf className="w-3.5 h-3.5" />Biodegradability</span><span className="spec-value">{chem.biodegradability}</span></div>
           </div>
         </div>
@@ -75,7 +75,7 @@ export default function LocationChemistryPage() {
             {applicableIndustries.map((ind) => (
               <Link key={ind.slug} to={`/solutions/${ind.slug}`}
                 className="card card-hover p-6 group">
-                <h3 className="text-ink-900 font-bold mb-2 group-hover:text-primary-600 transition-colors">{ind.name}</h3>
+                <h3 className="text-ink-900 font-semibold mb-2 group-hover:text-primary-600 transition-colors">{ind.name}</h3>
                 <p className="text-ink-500 text-sm leading-relaxed line-clamp-2">{ind.shortDesc}</p>
               </Link>
             ))}
@@ -85,7 +85,7 @@ export default function LocationChemistryPage() {
 
       <section className="section-padding">
         <div className="container-max">
-          <SectionHeading eyebrow="Product Portfolio" title="Other Chemistry Platforms" />
+          <SectionHeading eyebrow="Product portfolio" title="Other Chemistry Platforms" />
           <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
             {chemistryPlatforms.filter((c) => c.slug !== chemistrySlug).map((c) => (
               <li key={c.slug}>
@@ -101,15 +101,15 @@ export default function LocationChemistryPage() {
         </div>
       </section>
 
-      <FAQSection faqs={seo.faqs} heading={`${chem.shortName} Defoamers in ${locationName} - FAQ`} />
+      <FAQSection faqs={seo.faqs} heading={`${chem.shortName} Defoamers in ${locationName}: FAQ`} />
       <RelatedPages links={seo.relatedPages} heading="Related Solutions" hubLink={seo.hubPage} />
 
       <section className="section-padding">
         <div className="container-max">
           <div className="bg-primary-700 rounded-lg shadow-card-hover p-10 sm:p-14">
             <div className="max-w-2xl">
-              <p className="eyebrow-light mb-4">Technical Enquiry</p>
-              <h2 className="text-2xl sm:text-3xl font-bold text-white mb-8">
+              <p className="eyebrow-light mb-4">Technical enquiry</p>
+              <h2 className="text-2xl sm:text-3xl font-medium text-white mb-8">
                 Need {chem.shortName.toLowerCase()} defoamers in {locationName}?
               </h2>
               <div className="flex flex-col sm:flex-row gap-3">

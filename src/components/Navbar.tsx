@@ -12,8 +12,8 @@ export const Logo = ({ dark = false }: { dark?: boolean }) => (
       <path d="M 320 200 C 280 260, 160 260, 80 210 C 150 240, 240 220, 320 170 Z" fill="#7CC242" />
     </svg>
     <div className="flex flex-col">
-      <span className={`text-xl font-bold leading-tight tracking-tight ${dark ? "text-white" : "text-primary-800"}`}>ChemAssure</span>
-      <span className="text-[11px] text-brand-600 font-bold uppercase tracking-[0.25em] -mt-0.5">Global</span>
+      <span className={`text-xl font-semibold leading-tight tracking-tight ${dark ? "text-white" : "text-primary-800"}`}>ChemAssure</span>
+      <span className="text-[11px] text-brand-600 font-semibold uppercase tracking-[0.25em] -mt-0.5">Global</span>
     </div>
   </Link>
 );
@@ -73,7 +73,7 @@ const Navbar = () => {
     <header className="fixed top-0 left-0 right-0 z-50">
       {/* Utility bar */}
       <div
-        className={`hidden md:block bg-primary-900 text-white/80 text-xs overflow-hidden transition-all duration-300 ${
+        className={`hidden md:block bg-primary-900 text-white/80 text-xs overflow-hidden transition-[max-height] duration-200 ${
           isScrolled ? "max-h-0" : "max-h-10"
         }`}
       >
@@ -120,7 +120,7 @@ const Navbar = () => {
                 </button>
                 {menu === "products" && (
                   <div className="absolute top-full left-0 mt-[18px] w-[520px] bg-white border border-surface-line border-t-[3px] border-t-brand-500 rounded-b-lg shadow-card-hover p-6">
-                    <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-ink-400 mb-3">Defoamer &amp; Antifoam Chemistries</p>
+                    <p className="text-[11px] font-semibold text-ink-400 mb-3">Defoamer and antifoam chemistries</p>
                     <div className="grid grid-cols-1 gap-1">
                       {chemistryPlatforms.map((c) => (
                         <Link
@@ -157,7 +157,7 @@ const Navbar = () => {
                 </button>
                 {menu === "industries" && (
                   <div className="absolute top-full left-0 mt-[18px] w-[560px] bg-white border border-surface-line border-t-[3px] border-t-brand-500 rounded-b-lg shadow-card-hover p-6">
-                    <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-ink-400 mb-3">Industries We Serve</p>
+                    <p className="text-[11px] font-semibold text-ink-400 mb-3">Industries we serve</p>
                     <div className="grid grid-cols-2 gap-1">
                       {industries.map((ind) => (
                         <Link

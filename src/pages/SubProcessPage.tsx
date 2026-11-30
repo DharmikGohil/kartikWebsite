@@ -33,13 +33,13 @@ export default function SubProcessPage() {
       {/* Header */}
       <PageHero
         image={industry.heroImage}
-        imageAlt={`${subProcess.name} - ${industry.name}`}
+        imageAlt={`${subProcess.name}, ${industry.name}`}
         breadcrumbs={
           <>
             <Breadcrumbs items={seo.breadcrumbs} />
             <Link
               to={`/solutions/${industry.slug}`}
-              className="inline-flex items-center gap-2 mb-4 text-xs font-bold uppercase tracking-[0.18em] text-brand-300 hover:text-white transition-colors"
+              className="inline-flex items-center gap-2 mb-4 text-xs font-semibold text-brand-300 hover:text-white transition-colors"
             >
               <IndustryIcon slug={industry.slug} className="w-5 h-5" />
               {industry.name}
@@ -48,7 +48,7 @@ export default function SubProcessPage() {
         }
         title={
           <>
-            Defoamer for {subProcess.name}{subProcess.productGrades?.[0] && <span className="ml-3 align-middle inline-block text-sm font-bold uppercase tracking-wider bg-white/10 border border-white/30 text-white px-2.5 py-1 rounded">{subProcess.productGrades[0].code}</span>} Foam Control
+            Defoamer for {subProcess.name}{subProcess.productGrades?.[0] && <span className="ml-3 align-middle inline-block text-sm font-semibold bg-white/10 border border-white/30 text-white px-2.5 py-1 rounded">{subProcess.productGrades[0].code}</span>} Foam Control
           </>
         }
         subtitle={subProcess.engineeringApproach.description}
@@ -58,7 +58,7 @@ export default function SubProcessPage() {
       <section className="section-padding bg-surface-muted">
         <div className="container-max grid grid-cols-1 lg:grid-cols-12 gap-10">
           <div className="lg:col-span-7">
-            <p className="eyebrow mb-4">Process Challenge</p>
+            <p className="eyebrow mb-4">Process challenge</p>
             <div className="flex items-center gap-3 mb-6">
               <AlertTriangle className="w-6 h-6 text-amber-600" />
               <h2 className="section-title">Common Foam Challenges</h2>
@@ -75,21 +75,21 @@ export default function SubProcessPage() {
 
           {/* Operating Conditions */}
           <div className="lg:col-span-5">
-            <p className="eyebrow mb-4">Technical Data</p>
+            <p className="eyebrow mb-4">Technical data</p>
             <div className="flex items-center gap-3 mb-6">
               <Thermometer className="w-6 h-6 text-primary-600" />
               <h2 className="section-title">Operating Conditions</h2>
             </div>
             <div className="card overflow-hidden">
-              <div className="px-5 py-3 bg-surface-muted border-b border-surface-line text-xs font-bold uppercase tracking-wider text-ink-500">
+              <div className="px-5 py-3 bg-surface-muted border-b border-surface-line text-xs font-semibold text-ink-500">
                 {subProcess.name}
               </div>
               <div className="px-5 py-2">
                 {[
                   { label: "Temperature", value: subProcess.operatingConditions.temperature },
                   { label: "pH", value: subProcess.operatingConditions.ph },
-                  { label: "Foam Type", value: subProcess.operatingConditions.foamType },
-                  { label: "Shear Level", value: subProcess.operatingConditions.shearLevel },
+                  { label: "Foam type", value: subProcess.operatingConditions.foamType },
+                  { label: "Shear level", value: subProcess.operatingConditions.shearLevel },
                 ].map((cond, i) => (
                   <div key={i} className="spec-row !py-3">
                     <span className="spec-label">{cond.label}</span>
@@ -105,7 +105,7 @@ export default function SubProcessPage() {
       {/* Engineering Approach */}
       <section className="section-padding">
         <div className="container-max">
-          <p className="eyebrow mb-4">Our Approach</p>
+          <p className="eyebrow mb-4">Our approach</p>
           <div className="flex items-center gap-3 mb-6">
             <FlaskConical className="w-6 h-6 text-primary-600" />
             <h2 className="section-title">Engineering Approach</h2>
@@ -117,16 +117,16 @@ export default function SubProcessPage() {
             <table className="w-full text-sm">
               <thead className="bg-surface-muted">
                 <tr>
-                  <th className="text-left px-5 py-3 text-xs font-bold uppercase tracking-wider text-ink-500 w-1/3">Parameter</th>
-                  <th className="text-left px-5 py-3 text-xs font-bold uppercase tracking-wider text-ink-500">Specification</th>
+                  <th className="text-left px-5 py-3 text-xs font-semibold text-ink-500 w-1/3">Parameter</th>
+                  <th className="text-left px-5 py-3 text-xs font-semibold text-ink-500">Specification</th>
                 </tr>
               </thead>
               <tbody>
                 {[
-                  { label: "Chemistry Platforms", value: subProcess.engineeringApproach.chemistryPlatforms },
-                  { label: "Physical Forms", value: subProcess.engineeringApproach.physicalForms },
-                  { label: "Incompatibility Level", value: subProcess.engineeringApproach.incompatibilityLevel },
-                  { label: "ECO Grade", value: subProcess.engineeringApproach.ecoGrade },
+                  { label: "Chemistry platforms", value: subProcess.engineeringApproach.chemistryPlatforms },
+                  { label: "Physical forms", value: subProcess.engineeringApproach.physicalForms },
+                  { label: "Incompatibility level", value: subProcess.engineeringApproach.incompatibilityLevel },
+                  { label: "ECO grade", value: subProcess.engineeringApproach.ecoGrade },
                 ].map((item, i) => (
                   <tr key={i} className="border-t border-surface-line">
                     <td className="px-5 py-3.5 text-ink-500 align-top">{item.label}</td>
@@ -143,7 +143,7 @@ export default function SubProcessPage() {
       <section className="section-padding bg-surface-muted">
         <div className="container-max grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
           <div>
-            <p className="eyebrow mb-4">Recommended Configurations</p>
+            <p className="eyebrow mb-4">Recommended configurations</p>
             <div className="flex items-center gap-3 mb-6">
               <Settings className="w-6 h-6 text-primary-600" />
               <h2 className="section-title">Solution Configurations</h2>
@@ -169,7 +169,7 @@ export default function SubProcessPage() {
       {/* Sustainability Note */}
       <section className="section-padding">
         <div className="container-max">
-          <p className="eyebrow mb-4">Environmental Profile</p>
+          <p className="eyebrow mb-4">Environmental profile</p>
           <div className="flex items-center gap-3 mb-6">
             <Leaf className="w-6 h-6 text-brand-600" />
             <h2 className="section-title">Sustainability</h2>
@@ -195,8 +195,8 @@ export default function SubProcessPage() {
         <div className="container-max">
           <div className="grid grid-cols-1 lg:grid-cols-2 rounded-lg overflow-hidden shadow-card-hover">
             <div className="bg-primary-700 p-10 sm:p-14">
-              <p className="eyebrow-light mb-4">Technical Enquiry</p>
-              <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4">
+              <p className="eyebrow-light mb-4">Technical enquiry</p>
+              <h2 className="text-3xl sm:text-4xl font-medium text-white mb-4">
                 Need foam control for {subProcess.name.toLowerCase()}?
               </h2>
               <p className="text-white/80 text-lg mb-8">

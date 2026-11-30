@@ -11,8 +11,8 @@ const NotFound = () => (
     </Helmet>
     <div className="container-max w-full px-4 sm:px-6 lg:px-8 text-center py-20">
       <p className="eyebrow justify-center mb-6">Error 404</p>
-      <div className="text-8xl font-bold text-primary-100 mb-4 leading-none">404</div>
-      <h1 className="text-3xl sm:text-4xl font-bold text-ink-900 mb-4">Page Not Found</h1>
+      <div className="text-8xl font-semibold text-primary-100 mb-4 leading-none">404</div>
+      <h1 className="text-3xl sm:text-4xl font-medium text-ink-900 mb-4">Page Not Found</h1>
       <p className="text-ink-500 mb-8 max-w-md mx-auto">
         The page you're looking for doesn't exist or has been moved. Let's get you back on track.
       </p>

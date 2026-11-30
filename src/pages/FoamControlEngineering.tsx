@@ -17,7 +17,7 @@ const FoamControlEngineering = () => {
     {
       icon: <Thermometer className="w-8 h-8" />,
       title: "Process Window",
-      desc: "Temperature, pH, shear level and contact time define the operating window. A defoamer that works at 40°C may fail at 120°C. We match the solution to your actual plant conditions - not lab conditions.",
+      desc: "Temperature, pH, shear level and contact time define the operating window. A defoamer that works at 40°C may fail at 120°C. We match the solution to your actual plant conditions, not lab conditions.",
       bgImage: "https://images.unsplash.com/photo-1579154204601-01588f351e67?w=800&q=60",
     },
     {
@@ -29,13 +29,13 @@ const FoamControlEngineering = () => {
     {
       icon: <Box className="w-8 h-8" />,
       title: "Physical Form",
-      desc: "Liquid, emulsion, powder or granular - the physical form affects dosing, dispersion and performance. We recommend the form that fits your dosing system and process requirements.",
+      desc: "Liquid, emulsion, powder or granular: the physical form affects dosing, dispersion and performance. We recommend the form that fits your dosing system and process requirements.",
       bgImage: "https://images.unsplash.com/photo-1603126857599-f6e157fa2fe6?w=800&q=60",
     },
     {
       icon: <Leaf className="w-8 h-8" />,
       title: "Environmental Profile",
-      desc: "Industrial grade, ETP compatible, water-reuse oriented or food-contact capable - we match the environmental profile to your discharge requirements and sustainability goals.",
+      desc: "Whether you need industrial grade, ETP compatible, water-reuse oriented or food-contact capable, we match the environmental profile to your discharge requirements and sustainability goals.",
       bgImage: "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=800&q=60",
     },
   ]
@@ -46,13 +46,13 @@ const FoamControlEngineering = () => {
       <PageHero
         image={media.engineer}
         imageAlt="Engineer working on process equipment"
-        eyebrow="Engineering Approach"
+        eyebrow="Engineering approach"
         title="Foam Control Engineering"
         subtitle={
           <>
             <p className="mb-4">We don't just sell defoamers. We control foam by understanding your process.</p>
             <p className="text-base text-white/75">
-              Every foam problem has a root cause. Our engineering approach identifies that cause and matches the right chemistry, form and dosage to solve it reliably - under your real plant conditions, not theoretical ones.
+              Every foam problem has a root cause. Our engineering approach identifies that cause and matches the right chemistry, form and dosage to solve it reliably under your real plant conditions, not theoretical ones.
             </p>
           </>
         }
@@ -63,9 +63,9 @@ const FoamControlEngineering = () => {
         <div className="container-max">
           <SectionHeading
             align="center"
-            eyebrow="Five Dimensions"
+            eyebrow="Five dimensions"
             title="How We Think"
-            lead="We control foam by understanding five critical dimensions of your process."
+            lead="We control foam by understanding five critical dimensions of your process"
           />
 
           <div className="space-y-6">
@@ -75,15 +75,15 @@ const FoamControlEngineering = () => {
                 className="card overflow-hidden flex flex-col md:flex-row group"
               >
                 <div className="relative md:w-72 h-48 md:h-auto flex-shrink-0 overflow-hidden">
-                  <img src={p.bgImage} alt="" className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" onError={(e) => { if (e.currentTarget.src !== media.qcLab) e.currentTarget.src = media.qcLab }} />
+                  <img src={p.bgImage} alt="" className="absolute inset-0 w-full h-full object-cover" loading="lazy" onError={(e) => { if (e.currentTarget.src !== media.qcLab) e.currentTarget.src = media.qcLab }} />
                 </div>
                 <div className="flex items-start gap-6 p-8">
                   <div className="w-16 h-16 bg-primary-50 rounded-md flex items-center justify-center text-primary-600 flex-shrink-0">
                     {p.icon}
                   </div>
                   <div>
-                    <p className="text-xs font-bold text-brand-700 tracking-widest mb-1">0{i + 1}</p>
-                    <h3 className="text-xl font-bold text-ink-900 mb-3">{p.title}</h3>
+                    <p className="text-xs font-semibold text-brand-700 mb-1">Pillar {i + 1}</p>
+                    <h3 className="text-xl font-semibold text-ink-900 mb-3">{p.title}</h3>
                     <p className="text-ink-500 leading-relaxed">{p.desc}</p>
                   </div>
                 </div>
@@ -97,9 +97,9 @@ const FoamControlEngineering = () => {
         <div className="container-max">
           <div className="bg-primary-700 rounded-lg shadow-card-hover p-10 sm:p-14">
             <p className="eyebrow-light mb-4">Outcome</p>
-            <h2 className="text-2xl sm:text-3xl font-bold text-white mb-4">The Result</h2>
+            <h2 className="text-2xl sm:text-3xl font-medium text-white mb-4">The Result</h2>
             <p className="text-white/80 text-lg leading-relaxed mb-8 max-w-3xl">
-              When you combine foam mechanism understanding, process window analysis, chemistry compatibility, physical form selection and environmental profiling - you get a solution that works. Not a product. A configuration designed for your process.
+              When you combine foam mechanism understanding, process window analysis, chemistry compatibility, physical form selection and environmental profiling, you get a solution that works. Not a product. A configuration designed for your process.
             </p>
             <Link to="/contact" className="btn-accent group">
               Discuss Your Process

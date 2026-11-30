@@ -550,7 +550,7 @@ export const countries: CountryData[] = [
   },
   {
     name: "Germany", slug: "germany", region: "Europe",
-    industrialProfile: "Europe's industrial powerhouse with world-class chemical, automotive, pharmaceutical, and engineering sectors. Home to BASF, Bayer, and major chemical parks.",
+    industrialProfile: "Europe's industrial powerhouse, with large chemical, automotive, pharmaceutical, and engineering sectors. Home to BASF, Bayer, and major chemical parks.",
     majorIndustries: ["paints-coatings", "pharma-biotech", "wastewater-treatment", "paper-pulp", "food-beverage", "cement-construction"],
     cities: [
       { name: "Frankfurt", slug: "frankfurt" }, { name: "Munich", slug: "munich" },

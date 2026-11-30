@@ -37,7 +37,7 @@ export function getLocationPageSEO(stateSlug: string, citySlug?: string): SEOPag
   const faqs: FAQItem[] = [
     {
       question: `What foam control solutions are available in ${locationName}?`,
-      answer: `ChemAssure Global provides engineered defoamer and antifoam solutions for ${industryNames} in ${locationName}. We configure solutions based on your specific process conditions - temperature, pH, shear level, and chemistry compatibility.`,
+      answer: `ChemAssure Global provides engineered defoamer and antifoam solutions for ${industryNames} in ${locationName}. We configure solutions based on your specific process conditions: temperature, pH, shear level, and chemistry compatibility.`,
     },
     {
       question: `Which industries does ChemAssure serve in ${state.name}?`,

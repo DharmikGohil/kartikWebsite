@@ -33,7 +33,7 @@ const Blog = () => {
     <div className="bg-white">
       <SEOHead
         meta={{
-          title: `Foam Control Blog - Technical Articles & Industry Insights | ${SITE_NAME}`,
+          title: `Foam Control Blog | Technical Articles & Industry Insights | ${SITE_NAME}`,
           description: "Technical articles on defoamer selection, foam control engineering, dosage optimization, and industry-specific foam solutions. Practical insights from our engineering team.",
           canonical: "/blog",
         }}
@@ -46,7 +46,7 @@ const Blog = () => {
       <PageHero
         image={media.labTeam}
         imageAlt="Scientists working in an R&D laboratory"
-        eyebrow="Technical Blog"
+        eyebrow="Technical blog"
         title="Foam Control Insights"
         subtitle="Practical articles on defoamer selection, dosage optimization, and industry-specific foam control. Written by our engineering team."
         breadcrumbs={<Breadcrumbs items={breadcrumbs} />}
@@ -70,8 +70,8 @@ const Blog = () => {
                 className="card card-hover overflow-hidden group h-full flex flex-col"
               >
                 <div className="relative h-48 overflow-hidden">
-                  <img src={blogImages[i % blogImages.length]} alt="" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" />
-                  <span className="absolute top-4 left-4 bg-white/95 text-primary-700 text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded">
+                  <img src={blogImages[i % blogImages.length]} alt="" className="w-full h-full object-cover" loading="lazy" />
+                  <span className="absolute top-4 left-4 bg-white/95 text-primary-700 text-[11px] font-semibold px-2.5 py-1 rounded">
                     {article.category}
                   </span>
                 </div>
@@ -84,7 +84,7 @@ const Blog = () => {
                       {article.readTime}
                     </span>
                   </div>
-                  <h2 className="text-lg font-bold text-ink-900 mb-3 group-hover:text-primary-600 transition-colors duration-200 leading-snug">
+                  <h2 className="text-lg font-medium text-ink-900 mb-3 group-hover:text-primary-600 transition-colors duration-200 leading-snug">
                     {article.title}
                   </h2>
                   <p className="text-ink-500 text-sm leading-relaxed mb-5 flex-1">
@@ -103,8 +103,8 @@ const Blog = () => {
       <section className="section-padding bg-white">
         <div className="container-max">
           <div className="bg-primary-700 rounded-lg shadow-card-hover p-10 sm:p-14">
-            <p className="eyebrow-light mb-4">Technical Enquiry</p>
-            <h2 className="text-2xl sm:text-3xl font-bold text-white mb-4">
+            <p className="eyebrow-light mb-4">Technical enquiry</p>
+            <h2 className="text-2xl sm:text-3xl font-medium text-white mb-4">
               Have a foam problem we haven't covered?
             </h2>
             <p className="text-white/80 text-lg mb-8 max-w-2xl">
