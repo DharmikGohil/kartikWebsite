@@ -26,7 +26,7 @@ export function ExportSteps({ className = "" }: { className?: string }) {
   return (
     <ol className={`grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-8 ${className}`}>
       {exportSteps.map((s, i) => (
-        <li key={s.title} className="border-t border-ink-900/15 pt-5">
+        <li key={s.title}>
           <span className="block text-3xl font-medium text-primary-600 mb-3 tabular-nums">{i + 1}</span>
           <h3 className="font-medium text-ink-900 mb-1">{s.title}</h3>
           <p className="text-sm text-ink-500 leading-relaxed">{s.desc}</p>

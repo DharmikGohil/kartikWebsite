@@ -69,7 +69,7 @@ export default function BlogArticle() {
           <Link to="/blog" className="inline-flex items-center text-primary-600 hover:text-primary-700 text-sm font-semibold mb-8 transition-colors">
             <ArrowLeft className="w-4 h-4 mr-1" /> Back to Blog
           </Link>
-          <p className="text-xl text-ink-900 leading-relaxed border-l-4 border-brand-500 pl-5 mb-10">
+          <p className="text-xl text-ink-900 leading-relaxed mb-10">
             {article.excerpt}
           </p>
           <div className="space-y-6">

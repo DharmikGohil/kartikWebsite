@@ -228,7 +228,7 @@ const Navbar = () => {
                     <ChevronDown className={`w-5 h-5 transition-transform ${mobileSection === sec.key ? "rotate-180" : ""}`} />
                   </button>
                   {mobileSection === sec.key && (
-                    <div className="ml-3 pl-3 border-l-2 border-brand-500 space-y-0.5 mb-2">
+                    <div className="ml-3 pl-3 space-y-0.5 mb-2">
                       {sec.items.map((it) => (
                         <Link key={it.href} to={it.href} className="block px-3 py-2 text-sm text-ink-700 rounded-md hover:bg-surface-muted">
                           {it.name}

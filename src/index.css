@@ -115,10 +115,6 @@
   .nav-link.active {
     @apply text-primary-600;
   }
-  .nav-link.active::after {
-    content: '';
-    @apply absolute left-3 right-3 -bottom-[21px] h-[3px] bg-brand-500;
-  }
 }
 
 ::-webkit-scrollbar { width: 10px; }

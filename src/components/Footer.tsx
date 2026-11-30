@@ -32,7 +32,7 @@ const Footer = () => {
     { name: "Contact", href: "/contact" },
   ];
 
-  const heading = "text-xs font-semibold text-white mb-5 pb-3 border-b border-white/10";
+  const heading = "text-xs font-semibold text-white mb-5";
   const link = "text-white/60 hover:text-brand-300 transition-colors text-sm";
 
   return (

@@ -84,7 +84,7 @@ const About = () => {
             </p>
             <p className="mt-4 text-ink-500">We exist to solve foam problems that generic products cannot.</p>
           </div>
-          <div className="lg:border-l lg:border-surface-line lg:pl-16">
+          <div>
             <p className="eyebrow mb-3">Vision</p>
             <p className="text-2xl text-ink-900 leading-snug">
               To become India's most trusted foam control engineering company, recognized for technical depth, honest recommendations and measurable results.
@@ -136,7 +136,7 @@ const About = () => {
               { title: "Configure the solution", desc: "Physical form, dosage method and environmental profile are all configured for your specific process conditions." },
               { title: "Validate in practice", desc: "Field trials under real plant conditions. We adjust until the solution performs reliably in your actual operating environment." },
             ].map((item, i) => (
-              <li key={item.title} className="border-t border-ink-900/15 pt-5">
+              <li key={item.title}>
                 <span className="block text-4xl font-medium text-primary-600 mb-4 tabular-nums">{i + 1}</span>
                 <h3 className="text-lg font-medium text-ink-900 mb-2">{item.title}</h3>
                 <p className="text-ink-500 text-sm leading-relaxed">{item.desc}</p>

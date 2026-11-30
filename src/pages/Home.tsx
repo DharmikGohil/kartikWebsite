@@ -195,7 +195,6 @@ const Home = () => {
                 <img src={ind.heroImage} alt={ind.name} className="absolute inset-0 w-full h-full object-cover" loading="lazy" />
                 <div className="absolute inset-0 bg-gradient-to-t from-primary-900/95 via-primary-900/40 to-transparent" />
                 <div className="absolute inset-x-0 bottom-0 p-5">
-                  <div className="w-8 h-[3px] bg-brand-500 mb-3" />
                   <h3 className="text-base font-semibold text-white leading-snug">{ind.name}</h3>
                   <span className="mt-1 inline-flex items-center text-xs font-semibold text-white/80 opacity-0 group-hover:opacity-100 transition-opacity">
                     View solutions <ArrowRight className="w-3.5 h-3.5 ml-1" />
@@ -214,15 +213,17 @@ const Home = () => {
             <p className="eyebrow mb-4">How we work</p>
             <h2 className="section-title mb-4">From the lab bench to your plant</h2>
             <p className="lead mb-10">A disciplined, four-stage approach so the grade that reaches your plant is the one that works there</p>
-            <ol className="relative border-l-2 border-primary-100 ml-5 space-y-8">
+            <ol className="space-y-8">
               {steps.map((s, i) => (
-                <li key={s.title} className="pl-10 relative">
-                  <span className="absolute -left-[22px] top-0 w-11 h-11 rounded-full bg-white border-2 border-primary-600 text-primary-600 flex items-center justify-center">
+                <li key={s.title} className="flex gap-4">
+                  <span className="w-11 h-11 rounded-md bg-white text-primary-600 flex items-center justify-center flex-shrink-0 shadow-sm">
                     {s.icon}
                   </span>
-                  <p className="text-xs font-semibold text-brand-700 mb-1">Step {i + 1}</p>
-                  <h3 className="text-lg font-semibold text-ink-900 mb-1">{s.title}</h3>
-                  <p className="text-sm text-ink-500 leading-relaxed">{s.desc}</p>
+                  <div>
+                    <p className="text-xs font-medium text-brand-700 mb-1">Step {i + 1}</p>
+                    <h3 className="text-lg font-medium text-ink-900 mb-1">{s.title}</h3>
+                    <p className="text-sm text-ink-500 leading-relaxed">{s.desc}</p>
+                  </div>
                 </li>
               ))}
             </ol>
