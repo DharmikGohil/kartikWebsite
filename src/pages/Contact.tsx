@@ -1,6 +1,8 @@
 import { useState } from 'react'
 import { Mail, Phone, MapPin, Send, CheckCircle, MessageCircle } from 'lucide-react'
 import { SEOHead, Breadcrumbs, getContactPageSEO } from '../seo'
+import { media } from '../data/media'
+import PageHero from '../components/PageHero'
 
 const industryOptions = [
   "Textile Processing",
@@ -93,37 +95,31 @@ Contact: ${formData.name} | ${formData.email} | ${formData.company} | ${formData
     }
   }
 
-  const inputClass = "w-full px-4 py-3 bg-white/5 text-white border border-white/10 rounded-lg focus:ring-2 focus:ring-brand-500 focus:border-brand-500/50 transition-colors duration-200 placeholder-gray-500 text-sm"
-  const labelClass = "block text-sm font-medium text-gray-300 mb-1.5"
+  const inputClass = "w-full px-4 py-3 bg-white text-ink-900 border border-surface-line rounded-md focus:outline-none focus:border-primary-500 focus:ring-2 focus:ring-primary-100 transition-colors duration-200 placeholder:text-ink-400 text-sm disabled:bg-surface-muted disabled:text-ink-400"
+  const labelClass = "block text-sm font-semibold text-ink-700 mb-1.5"
 
   return (
-    <div className="min-h-screen bg-navy-900 pt-20">
+    <div className="min-h-screen bg-white">
       <SEOHead meta={seo.meta} schemas={seo.schemas} />
-      <section className="relative overflow-hidden">
-        <div className="absolute inset-0">
-          <img src="https://images.unsplash.com/photo-1764504985836-d494945ee174?w=1200&q=80" alt="Chemical reaction in laboratory" className="w-full h-full object-cover" loading="eager" />
-          <div className="absolute inset-0 bg-navy-950/60" />
-          <div className="absolute inset-0 bg-gradient-to-t from-navy-900 via-navy-900/30 to-transparent" />
-        </div>
-        <div className="relative z-10 section-padding pb-10 pt-28">
-          <div className="container-max max-w-3xl">
-            <Breadcrumbs items={seo.breadcrumbs} />
-            <h1 className="text-4xl sm:text-5xl font-bold text-white mb-4">
-              Discuss Your <span className="text-gradient">Process</span>
-            </h1>
-            <p className="text-lg text-gray-300 leading-relaxed">
-              Tell us about your foam challenge and operating conditions. Our technical team will recommend a solution configured for your specific process.
-            </p>
-          </div>
-        </div>
-      </section>
+      <PageHero
+        image={media.qcLab}
+        imageAlt="Quality control laboratory benches"
+        eyebrow="Technical Enquiry"
+        breadcrumbs={<Breadcrumbs items={seo.breadcrumbs} />}
+        title="Discuss Your Process"
+        subtitle="Tell us about your foam challenge and operating conditions. Our technical team will recommend a solution configured for your specific process."
+      />
 
-      <section className="section-padding pt-0">
+      <section className="section-padding bg-surface-muted">
         <div className="container-max">
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-10">
             <div className="lg:col-span-2">
               {!isSubmitted ? (
-                <form onSubmit={handleSubmit} className="space-y-5">
+                <form onSubmit={handleSubmit} className="card p-6 sm:p-8 space-y-5">
+                  <div>
+                    <p className="eyebrow mb-3">Enquiry Form</p>
+                    <h2 className="text-2xl font-bold text-ink-900">Your Details</h2>
+                  </div>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div>
                       <label htmlFor="name" className={labelClass}>Full Name *</label>
@@ -145,8 +141,8 @@ Contact: ${formData.name} | ${formData.email} | ${formData.company} | ${formData
                     </div>
                   </div>
 
-                  <div className="border-t border-white/5 pt-5">
-                    <h3 className="text-lg font-semibold text-white mb-4">Process Details</h3>
+                  <div className="border-t border-surface-line pt-5">
+                    <h3 className="text-lg font-bold text-ink-900">Process Details</h3>
                   </div>
 
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -154,14 +150,14 @@ Contact: ${formData.name} | ${formData.email} | ${formData.company} | ${formData
                       <label htmlFor="industry" className={labelClass}>Industry *</label>
                       <select id="industry" name="industry" value={formData.industry} onChange={handleChange} required className={inputClass}>
                         <option value="">Select industry</option>
-                        {industryOptions.map(opt => <option key={opt} value={opt} className="bg-navy-800">{opt}</option>)}
+                        {industryOptions.map(opt => <option key={opt} value={opt}>{opt}</option>)}
                       </select>
                     </div>
                     <div>
                       <label htmlFor="processStep" className={labelClass}>Process Step</label>
                       <select id="processStep" name="processStep" value={formData.processStep} onChange={handleChange} className={inputClass} disabled={!formData.industry}>
                         <option value="">Select process step</option>
-                        {(processStepOptions[formData.industry] || []).map(opt => <option key={opt} value={opt} className="bg-navy-800">{opt}</option>)}
+                        {(processStepOptions[formData.industry] || []).map(opt => <option key={opt} value={opt}>{opt}</option>)}
                       </select>
                     </div>
                   </div>
@@ -184,26 +180,26 @@ Contact: ${formData.name} | ${formData.email} | ${formData.company} | ${formData
                       <label htmlFor="preferredForm" className={labelClass}>Preferred Form</label>
                       <select id="preferredForm" name="preferredForm" value={formData.preferredForm} onChange={handleChange} className={inputClass}>
                         <option value="">No preference</option>
-                        <option value="Liquid" className="bg-navy-800">Liquid</option>
-                        <option value="Emulsion" className="bg-navy-800">Emulsion</option>
-                        <option value="Powder" className="bg-navy-800">Powder</option>
-                        <option value="Not sure" className="bg-navy-800">Not sure</option>
+                        <option value="Liquid">Liquid</option>
+                        <option value="Emulsion">Emulsion</option>
+                        <option value="Powder">Powder</option>
+                        <option value="Not sure">Not sure</option>
                       </select>
                     </div>
                     <div>
                       <label htmlFor="sustainabilityImportance" className={labelClass}>Sustainability Importance</label>
                       <select id="sustainabilityImportance" name="sustainabilityImportance" value={formData.sustainabilityImportance} onChange={handleChange} className={inputClass}>
                         <option value="">Select</option>
-                        <option value="Low" className="bg-navy-800">Low</option>
-                        <option value="Medium" className="bg-navy-800">Medium</option>
-                        <option value="High" className="bg-navy-800">High</option>
+                        <option value="Low">Low</option>
+                        <option value="Medium">Medium</option>
+                        <option value="High">High</option>
                       </select>
                     </div>
                   </div>
 
                   <div className="flex items-start space-x-3">
-                    <input type="checkbox" id="agreeToTerms" name="agreeToTerms" checked={formData.agreeToTerms} onChange={handleChange} required className="w-4 h-4 text-brand-500 bg-white/5 border-white/20 rounded focus:ring-brand-500 mt-1" />
-                    <label htmlFor="agreeToTerms" className="text-sm text-gray-400">
+                    <input type="checkbox" id="agreeToTerms" name="agreeToTerms" checked={formData.agreeToTerms} onChange={handleChange} required className="w-4 h-4 accent-primary-600 border-surface-line rounded focus:ring-primary-500 mt-1" />
+                    <label htmlFor="agreeToTerms" className="text-sm text-ink-500">
                       I agree to the processing of my data for the purpose of responding to this inquiry.
                     </label>
                   </div>
@@ -211,9 +207,9 @@ Contact: ${formData.name} | ${formData.email} | ${formData.company} | ${formData
                   <button
                     type="submit"
                     disabled={isSubmitting || !formData.agreeToTerms}
-                    className={`w-full py-3.5 px-8 rounded-lg font-semibold text-sm ${
+                    className={`w-full py-3.5 px-8 rounded-md font-semibold text-sm ${
                       isSubmitting || !formData.agreeToTerms
-                        ? 'bg-gray-700/30 text-gray-500 cursor-not-allowed'
+                        ? 'bg-surface-line text-ink-400 cursor-not-allowed'
                         : 'btn-primary'
                     }`}
                   >
@@ -231,29 +227,30 @@ Contact: ${formData.name} | ${formData.email} | ${formData.company} | ${formData
                   </button>
                 </form>
               ) : (
-                <div className="text-center p-10 bg-white/5 rounded-2xl border border-brand-500/20">
-                  <CheckCircle className="w-14 h-14 text-brand-400 mx-auto mb-4" />
-                  <h3 className="text-2xl font-bold text-white mb-2">Inquiry Received</h3>
-                  <p className="text-gray-300">Our technical team will review your process details and respond within 1 business day.</p>
+                <div className="card text-center p-10 border-t-[3px] border-t-brand-500">
+                  <CheckCircle className="w-14 h-14 text-brand-600 mx-auto mb-4" />
+                  <h3 className="text-2xl font-bold text-ink-900 mb-2">Inquiry Received</h3>
+                  <p className="text-ink-700">Our technical team will review your process details and respond within 1 business day.</p>
                 </div>
               )}
             </div>
 
             {/* Sidebar */}
             <div className="space-y-6">
-              <div className="p-6 rounded-xl bg-white/5 border border-white/5">
-                <h3 className="text-lg font-semibold text-white mb-4">Contact Information</h3>
+              <div className="p-7 rounded-lg bg-primary-700 text-white shadow-card">
+                <p className="eyebrow-light mb-3">Get in Touch</p>
+                <h3 className="text-lg font-bold text-white mb-5">Contact Information</h3>
                 <div className="space-y-4">
-                  <a href="mailto:chemsassureglobal@gmail.com" className="flex items-center space-x-3 text-gray-400 hover:text-brand-400 transition-colors duration-200 text-sm">
-                    <Mail size={16} className="text-brand-400" />
+                  <a href="mailto:chemsassureglobal@gmail.com" className="flex items-center space-x-3 text-white/85 hover:text-white transition-colors duration-200 text-sm">
+                    <Mail size={16} className="text-brand-300 flex-shrink-0" />
                     <span>chemsassureglobal@gmail.com</span>
                   </a>
-                  <a href="tel:+919313749421" className="flex items-center space-x-3 text-gray-400 hover:text-brand-400 transition-colors duration-200 text-sm">
-                    <Phone size={16} className="text-brand-400" />
+                  <a href="tel:+919313749421" className="flex items-center space-x-3 text-white/85 hover:text-white transition-colors duration-200 text-sm">
+                    <Phone size={16} className="text-brand-300 flex-shrink-0" />
                     <span>+91 93137 49421</span>
                   </a>
-                  <div className="flex items-center space-x-3 text-gray-400 text-sm">
-                    <MapPin size={16} className="text-brand-400" />
+                  <div className="flex items-start space-x-3 text-white/85 text-sm">
+                    <MapPin size={16} className="text-brand-300 flex-shrink-0" />
                     <span>Ground Floor, Plot No. 134, Pramukh Park Society, Sanya Road, Simada Gam, Surat - 395006, Gujarat, India</span>
                   </div>
                 </div>
@@ -261,15 +258,15 @@ Contact: ${formData.name} | ${formData.email} | ${formData.company} | ${formData
 
               <a
                 href="https://wa.me/919313749421"
-                className="flex items-center justify-center space-x-2 w-full py-3 px-6 bg-green-600 hover:bg-green-700 text-white font-semibold rounded-lg transition-colors duration-200 text-sm"
+                className="flex items-center justify-center space-x-2 w-full py-3 px-6 bg-brand-600 hover:bg-brand-700 text-white font-semibold rounded-md transition-colors duration-200 text-sm"
               >
                 <MessageCircle className="w-4 h-4" />
                 <span>Chat on WhatsApp</span>
               </a>
 
-              <div className="p-6 rounded-xl bg-brand-900/15 border border-brand-500/15">
-                <h3 className="text-sm font-semibold text-white mb-2">Why this form?</h3>
-                <p className="text-gray-400 text-xs leading-relaxed">
+              <div className="card p-6 border-l-[3px] border-l-brand-500">
+                <h3 className="text-sm font-bold text-ink-900 mb-2">Why this form?</h3>
+                <p className="text-ink-500 text-sm leading-relaxed">
                   The process details you provide help our technical team understand your foam challenge before the first conversation. This means faster, more relevant recommendations - configured for your specific conditions.
                 </p>
               </div>
