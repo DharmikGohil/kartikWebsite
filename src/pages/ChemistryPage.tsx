@@ -1,60 +1,62 @@
 // ─── Chemistry Platform × Industry Programmatic Page ──────────────
 
 import { useParams, Link, Navigate } from "react-router-dom";
-import { ArrowRight, FlaskConical, CheckCircle, AlertTriangle } from "lucide-react";
+import { ArrowRight, CheckCircle, CheckCircle2, AlertTriangle, Thermometer, Gauge, Leaf } from "lucide-react";
 import { industries } from "../data/industries";
 import { getChemistryBySlug, chemistryPlatforms } from "../data/chemistryPlatforms";
 import { IndustryIcon } from "../data/industryIcons";
 import { SEOHead, Breadcrumbs, FAQSection, RelatedPages } from "../seo";
 import { getChemistryPageSEO, getChemistryIndustryPageSEO } from "../seo/chemistrySeo";
+import { media, chemistryImages } from "../data/media";
+import PageHero from "../components/PageHero";
+import SectionHeading from "../components/SectionHeading";
+
+const heroImage = (slug: string) => (chemistryImages[slug] ?? media.glassware).replace("w=900", "w=1600");
 
 export function ChemistryHubPage() {
   const seo = getChemistryPageSEO();
 
   return (
-    <div className="min-h-screen bg-navy-900 pt-20">
+    <div className="bg-white">
       <SEOHead meta={seo.meta} schemas={seo.schemas} />
-      <section className="section-padding">
-        <div className="container-max">
-          <Breadcrumbs items={seo.breadcrumbs} />
-          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-white mb-4">
-            Defoamer Chemistry <span className="text-gradient">Platforms</span>
-          </h1>
-          <p className="text-lg text-gray-300 max-w-3xl leading-relaxed">
-            We engineer foam control solutions using five chemistry platforms, each selected based on your process conditions, compatibility requirements, and environmental profile.
-          </p>
-        </div>
-      </section>
+      <PageHero
+        image={media.glassware}
+        imageAlt="Laboratory glassware"
+        eyebrow="Product Portfolio"
+        title="Defoamer Chemistry Platforms"
+        subtitle="We engineer foam control solutions using five chemistry platforms, each selected based on your process conditions, compatibility requirements, and environmental profile."
+        breadcrumbs={<Breadcrumbs items={seo.breadcrumbs} />}
+      />
 
-      <section className="section-padding pt-0">
+      <section className="section-padding bg-surface-muted">
         <div className="container-max">
-          <div className="space-y-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {chemistryPlatforms.map((chem) => (
               <Link
                 key={chem.slug}
                 to={`/chemistry/${chem.slug}`}
-                className="block p-7 rounded-xl bg-white/5 border border-white/5 hover:border-brand-500/30 hover:bg-white/[0.07] transition-colors duration-200 group"
+                className="card card-hover group overflow-hidden flex flex-col"
               >
-                <div className="flex items-start gap-4">
-                  <FlaskConical className="w-8 h-8 text-brand-400 flex-shrink-0 mt-1" />
-                  <div>
-                    <h2 className="text-xl font-semibold text-white mb-2 group-hover:text-brand-400 transition-colors">
-                      {chem.name}
-                    </h2>
-                    <p className="text-gray-400 text-sm leading-relaxed mb-3 line-clamp-2">
-                      {chem.description}
-                    </p>
-                    <div className="flex flex-wrap gap-2">
-                      <span className="text-xs px-2 py-1 rounded bg-white/5 text-gray-400">
-                        {chem.temperatureRange}
-                      </span>
-                      <span className="text-xs px-2 py-1 rounded bg-white/5 text-gray-400">
-                        pH {chem.phRange}
-                      </span>
-                      <span className="text-xs px-2 py-1 rounded bg-white/5 text-gray-400">
-                        Biodegradability: {chem.biodegradability}
-                      </span>
-                    </div>
+                <div className="relative h-44 overflow-hidden">
+                  <img src={chemistryImages[chem.slug] ?? media.glassware} alt={chem.name} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" />
+                  <span className="absolute top-4 left-4 bg-white/95 text-primary-700 text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded">
+                    {chem.shortName}
+                  </span>
+                </div>
+                <div className="p-6 flex flex-col flex-1">
+                  <h2 className="text-lg font-bold text-ink-900 mb-2 group-hover:text-primary-600 transition-colors">
+                    {chem.name}
+                  </h2>
+                  <p className="text-ink-500 text-sm leading-relaxed mb-4 line-clamp-2">
+                    {chem.description}
+                  </p>
+                  <div className="mt-auto">
+                    <div className="spec-row"><span className="spec-label inline-flex items-center gap-1.5"><Thermometer className="w-3.5 h-3.5" />Temperature</span><span className="spec-value">{chem.temperatureRange}</span></div>
+                    <div className="spec-row"><span className="spec-label inline-flex items-center gap-1.5"><Gauge className="w-3.5 h-3.5" />pH range</span><span className="spec-value">{chem.phRange}</span></div>
+                    <div className="spec-row"><span className="spec-label inline-flex items-center gap-1.5"><Leaf className="w-3.5 h-3.5" />Biodegradability</span><span className="spec-value">{chem.biodegradability}</span></div>
+                    <span className="mt-4 inline-flex items-center text-sm font-semibold text-primary-600">
+                      Technical details <ArrowRight className="w-4 h-4 ml-1 group-hover:translate-x-1 transition-transform" />
+                    </span>
                   </div>
                 </div>
               </Link>
@@ -88,80 +90,92 @@ export default function ChemistryPage() {
     if (!seo) return <Navigate to={`/chemistry/${chemistrySlug}`} replace />;
 
     return (
-      <div className="min-h-screen bg-navy-900 pt-20">
+      <div className="bg-white">
         <SEOHead meta={seo.meta} schemas={seo.schemas} />
-        <section className="section-padding pb-10">
-          <div className="container-max">
-            <Breadcrumbs items={seo.breadcrumbs} />
-            <div className="flex items-center gap-3 mb-4">
-              <FlaskConical className="w-6 h-6 text-brand-400" />
-              <IndustryIcon slug={industry.slug} className="w-6 h-6 text-brand-400" />
-            </div>
-            <h1 className="text-3xl sm:text-4xl font-bold text-white mb-4">
-              {chemistry.shortName} Defoamers for{" "}
-              <span className="text-gradient">{industry.name}</span>
-            </h1>
-            <p className="text-lg text-gray-300 max-w-3xl leading-relaxed">
-              {chemistry.description}
-            </p>
-          </div>
-        </section>
+        <PageHero
+          image={heroImage(chemistry.slug)}
+          imageAlt={chemistry.name}
+          eyebrow={`${chemistry.shortName} · ${industry.name}`}
+          title={`${chemistry.shortName} Defoamers for ${industry.name}`}
+          subtitle={chemistry.description}
+          breadcrumbs={<Breadcrumbs items={seo.breadcrumbs} />}
+        />
 
-        <section className="section-padding bg-navy-950/50">
+        <section className="section-padding bg-white">
           <div className="container-max grid grid-cols-1 lg:grid-cols-2 gap-8">
-            <div>
-              <h2 className="text-xl font-bold text-white mb-4 flex items-center gap-2">
-                <CheckCircle className="w-5 h-5 text-green-400" /> Advantages
+            <div className="card p-8">
+              <h2 className="text-xl font-bold text-ink-900 mb-5 flex items-center gap-2">
+                <CheckCircle className="w-5 h-5 text-brand-600" /> Advantages
               </h2>
-              <div className="space-y-2">
+              <ul className="space-y-3">
                 {chemistry.advantages.map((a, i) => (
-                  <div key={i} className="flex items-start gap-3 text-sm">
-                    <div className="w-1.5 h-1.5 bg-green-400 rounded-full mt-2 flex-shrink-0" />
-                    <span className="text-gray-300">{a}</span>
-                  </div>
+                  <li key={i} className="flex items-start gap-3 text-sm">
+                    <CheckCircle2 className="w-4 h-4 text-brand-600 mt-0.5 flex-shrink-0" />
+                    <span className="text-ink-700">{a}</span>
+                  </li>
                 ))}
-              </div>
+              </ul>
             </div>
-            <div>
-              <h2 className="text-xl font-bold text-white mb-4 flex items-center gap-2">
-                <AlertTriangle className="w-5 h-5 text-amber-400" /> Considerations
+            <div className="card p-8">
+              <h2 className="text-xl font-bold text-ink-900 mb-5 flex items-center gap-2">
+                <AlertTriangle className="w-5 h-5 text-amber-600" /> Considerations
               </h2>
-              <div className="space-y-2">
+              <ul className="space-y-3">
                 {chemistry.limitations.map((l, i) => (
-                  <div key={i} className="flex items-start gap-3 text-sm">
-                    <div className="w-1.5 h-1.5 bg-amber-400 rounded-full mt-2 flex-shrink-0" />
-                    <span className="text-gray-300">{l}</span>
-                  </div>
+                  <li key={i} className="flex items-start gap-3 text-sm">
+                    <div className="w-1.5 h-1.5 bg-amber-500 rounded-full mt-2 flex-shrink-0" />
+                    <span className="text-ink-700">{l}</span>
+                  </li>
                 ))}
-              </div>
+              </ul>
             </div>
           </div>
         </section>
 
-        <section className="section-padding">
+        <section className="section-padding bg-surface-muted">
           <div className="container-max">
-            <h2 className="text-xl font-bold text-white mb-4">
-              {industry.name} Process Stages Using {chemistry.shortName} Chemistry
-            </h2>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              {industry.subProcesses
-                .filter((sp) =>
-                  sp.engineeringApproach.chemistryPlatforms
-                    .toLowerCase()
-                    .includes(chemistry.shortName.toLowerCase().split("-")[0].split(" ")[0])
-                )
-                .map((sp, i) => (
-                  <Link
-                    key={i}
-                    to={`/solutions/${industry.slug}/${sp.name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "")}`}
-                    className="p-5 rounded-xl bg-white/5 border border-white/5 hover:border-brand-500/30 transition-colors group"
-                  >
-                    <h3 className="text-base font-semibold text-white mb-1 group-hover:text-brand-400 transition-colors">
-                      {sp.name}
-                    </h3>
-                    <p className="text-gray-400 text-xs">{sp.operatingConditions.temperature} · pH {sp.operatingConditions.ph}</p>
-                  </Link>
-                ))}
+            <SectionHeading
+              eyebrow="Process Stages"
+              title={`${industry.name} Process Stages Using ${chemistry.shortName} Chemistry`}
+            />
+            <div className="card overflow-x-auto">
+              <table className="w-full text-sm min-w-[480px]">
+                <thead className="bg-surface-muted">
+                  <tr className="text-left text-xs uppercase tracking-wider text-ink-500">
+                    <th className="px-5 py-3 font-semibold">Process stage</th>
+                    <th className="px-5 py-3 font-semibold">Temperature</th>
+                    <th className="px-5 py-3 font-semibold">pH</th>
+                    <th className="px-5 py-3"><span className="sr-only">Link</span></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {industry.subProcesses
+                    .filter((sp) =>
+                      sp.engineeringApproach.chemistryPlatforms
+                        .toLowerCase()
+                        .includes(chemistry.shortName.toLowerCase().split("-")[0].split(" ")[0])
+                    )
+                    .map((sp, i) => {
+                      const href = `/solutions/${industry.slug}/${sp.name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "")}`;
+                      return (
+                        <tr key={i} className="border-t border-surface-line hover:bg-primary-50/50 transition-colors">
+                          <td className="px-5 py-4">
+                            <Link to={href} className="font-semibold text-ink-900 hover:text-primary-600 transition-colors">
+                              {sp.name}
+                            </Link>
+                          </td>
+                          <td className="px-5 py-4 text-ink-700">{sp.operatingConditions.temperature}</td>
+                          <td className="px-5 py-4 text-ink-700">{sp.operatingConditions.ph}</td>
+                          <td className="px-5 py-4 text-right">
+                            <Link to={href} className="inline-flex items-center text-primary-600 hover:text-primary-700 font-semibold" aria-label={sp.name}>
+                              <ArrowRight className="w-4 h-4" />
+                            </Link>
+                          </td>
+                        </tr>
+                      );
+                    })}
+                </tbody>
+              </table>
             </div>
           </div>
         </section>
@@ -169,16 +183,17 @@ export default function ChemistryPage() {
         <FAQSection faqs={seo.faqs} />
         <RelatedPages links={seo.relatedPages} hubLink={seo.hubPage} />
 
-        <section className="section-padding">
+        <section className="section-padding bg-white">
           <div className="container-max">
-            <div className="bg-gradient-to-r from-brand-900/20 to-brand-800/10 border border-brand-500/15 rounded-2xl p-10 sm:p-14 text-center">
-              <h2 className="text-2xl font-bold text-white mb-4">
+            <div className="bg-primary-700 rounded-lg shadow-card-hover p-10 sm:p-14">
+              <p className="eyebrow-light mb-4">Technical Enquiry</p>
+              <h2 className="text-2xl sm:text-3xl font-bold text-white mb-4">
                 Need {chemistry.shortName.toLowerCase()} defoamers for {industry.name.toLowerCase()}?
               </h2>
-              <p className="text-gray-300 mb-6 max-w-2xl mx-auto">
+              <p className="text-white/80 text-lg mb-8 max-w-2xl">
                 Our technical team will evaluate your process conditions and recommend the optimal {chemistry.shortName.toLowerCase()} formulation.
               </p>
-              <Link to="/contact" className="btn-primary inline-flex items-center group">
+              <Link to="/contact" className="btn-accent group">
                 Discuss Your Process
                 <ArrowRight className="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform" />
               </Link>
@@ -197,57 +212,56 @@ export default function ChemistryPage() {
   );
 
   return (
-    <div className="min-h-screen bg-navy-900 pt-20">
+    <div className="bg-white">
       <SEOHead meta={seo.meta} schemas={seo.schemas} />
-      <section className="section-padding pb-10">
-        <div className="container-max">
-          <Breadcrumbs items={seo.breadcrumbs} />
-          <FlaskConical className="w-10 h-10 text-brand-400 mb-4" />
-          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-white mb-4">
-            {chemistry.name}
-          </h1>
-          <p className="text-lg text-gray-300 max-w-3xl leading-relaxed">
-            {chemistry.description}
-          </p>
-        </div>
-      </section>
+      <PageHero
+        image={heroImage(chemistry.slug)}
+        imageAlt={chemistry.name}
+        eyebrow={`Chemistry Platform · ${chemistry.shortName}`}
+        title={chemistry.name}
+        subtitle={chemistry.description}
+        breadcrumbs={<Breadcrumbs items={seo.breadcrumbs} />}
+      />
 
-      <section className="section-padding bg-navy-950/50">
-        <div className="container-max">
-          <h2 className="text-2xl font-bold text-white mb-4">How It Works</h2>
-          <p className="text-gray-300 leading-relaxed max-w-3xl">{chemistry.mechanism}</p>
-          <div className="grid grid-cols-2 lg:grid-cols-3 gap-4 mt-6">
-            <div className="p-4 rounded-xl bg-white/[0.03] border border-white/5">
-              <div className="text-xs text-gray-500 uppercase tracking-wider mb-1">Temperature</div>
-              <div className="text-white text-sm font-medium">{chemistry.temperatureRange}</div>
-            </div>
-            <div className="p-4 rounded-xl bg-white/[0.03] border border-white/5">
-              <div className="text-xs text-gray-500 uppercase tracking-wider mb-1">pH Range</div>
-              <div className="text-white text-sm font-medium">{chemistry.phRange}</div>
-            </div>
-            <div className="p-4 rounded-xl bg-white/[0.03] border border-white/5">
-              <div className="text-xs text-gray-500 uppercase tracking-wider mb-1">Biodegradability</div>
-              <div className="text-white text-sm font-medium">{chemistry.biodegradability}</div>
+      <section className="section-padding bg-white">
+        <div className="container-max grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14">
+          <div className="lg:col-span-7">
+            <p className="eyebrow mb-4">Mechanism</p>
+            <h2 className="section-title mb-6">How It Works</h2>
+            <p className="text-ink-700 text-lg leading-relaxed">{chemistry.mechanism}</p>
+          </div>
+          <div className="lg:col-span-5">
+            <div className="card overflow-hidden">
+              <div className="bg-surface-muted px-6 py-3 border-b border-surface-line text-xs font-semibold uppercase tracking-wider text-ink-500">
+                Technical data
+              </div>
+              <div className="px-6 py-2">
+                <div className="spec-row"><span className="spec-label inline-flex items-center gap-1.5"><Thermometer className="w-3.5 h-3.5" />Temperature</span><span className="spec-value">{chemistry.temperatureRange}</span></div>
+                <div className="spec-row"><span className="spec-label inline-flex items-center gap-1.5"><Gauge className="w-3.5 h-3.5" />pH Range</span><span className="spec-value">{chemistry.phRange}</span></div>
+                <div className="spec-row"><span className="spec-label inline-flex items-center gap-1.5"><Leaf className="w-3.5 h-3.5" />Biodegradability</span><span className="spec-value">{chemistry.biodegradability}</span></div>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      <section className="section-padding">
+      <section className="section-padding bg-surface-muted">
         <div className="container-max">
-          <h2 className="text-2xl font-bold text-white mb-6">Industries Using {chemistry.shortName} Chemistry</h2>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <SectionHeading eyebrow="Applications" title={`Industries Using ${chemistry.shortName} Chemistry`} />
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {applicableInds.map((ind) => (
               <Link
                 key={ind.slug}
                 to={`/chemistry/${chemistrySlug}/${ind.slug}`}
-                className="block p-5 rounded-xl bg-white/5 border border-white/5 hover:border-brand-500/30 transition-colors group"
+                className="card card-hover block p-6 group"
               >
-                <IndustryIcon slug={ind.slug} className="w-7 h-7 text-brand-400 mb-2" />
-                <h3 className="text-base font-semibold text-white group-hover:text-brand-400 transition-colors">
+                <div className="w-11 h-11 rounded-md bg-primary-50 text-primary-600 flex items-center justify-center mb-4">
+                  <IndustryIcon slug={ind.slug} className="w-6 h-6" />
+                </div>
+                <h3 className="text-base font-bold text-ink-900 group-hover:text-primary-600 transition-colors">
                   {chemistry.shortName} for {ind.name}
                 </h3>
-                <p className="text-gray-400 text-xs mt-1 line-clamp-2">{ind.shortDesc}</p>
+                <p className="text-ink-500 text-sm mt-1 line-clamp-2">{ind.shortDesc}</p>
               </Link>
             ))}
           </div>

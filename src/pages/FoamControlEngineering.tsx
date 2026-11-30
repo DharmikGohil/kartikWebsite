@@ -1,6 +1,9 @@
 import { Link } from 'react-router-dom'
 import { ArrowRight, Waves, Thermometer, FlaskConical, Box, Leaf } from 'lucide-react'
 import { SEOHead, Breadcrumbs, FAQSection, RelatedPages, getEngineeringPageSEO } from '../seo'
+import PageHero from '../components/PageHero'
+import SectionHeading from '../components/SectionHeading'
+import { media } from '../data/media'
 
 const FoamControlEngineering = () => {
   const seo = getEngineeringPageSEO();
@@ -15,7 +18,7 @@ const FoamControlEngineering = () => {
       icon: <Thermometer className="w-8 h-8" />,
       title: "Process Window",
       desc: "Temperature, pH, shear level and contact time define the operating window. A defoamer that works at 40°C may fail at 120°C. We match the solution to your actual plant conditions - not lab conditions.",
-      bgImage: "https://images.unsplash.com/photo-1581093458791-9d42e3c7e117?w=800&q=60",
+      bgImage: "https://images.unsplash.com/photo-1579154204601-01588f351e67?w=800&q=60",
     },
     {
       icon: <FlaskConical className="w-8 h-8" />,
@@ -38,55 +41,51 @@ const FoamControlEngineering = () => {
   ]
 
   return (
-    <div className="min-h-screen bg-navy-900 pt-20">
+    <div className="bg-white">
       <SEOHead meta={seo.meta} schemas={seo.schemas} />
-      <section className="relative overflow-hidden">
-        <div className="absolute inset-0">
-          <img src="https://images.unsplash.com/photo-1759064776046-45b988af4b6d?w=1200&q=80" alt="Industrial pipes and machinery close-up" className="w-full h-full object-cover" loading="eager" />
-          <div className="absolute inset-0 bg-navy-950/60" />
-          <div className="absolute inset-0 bg-gradient-to-t from-navy-900 via-navy-900/30 to-transparent" />
-        </div>
-        <div className="relative z-10 section-padding pt-28">
-          <div className="container-max max-w-3xl">
-            <Breadcrumbs items={seo.breadcrumbs} />
-            <h1 className="text-4xl sm:text-5xl font-bold text-white mb-6">
-              Foam Control <span className="text-gradient">Engineering</span>
-            </h1>
-            <p className="text-lg text-gray-300 leading-relaxed mb-4">
-              We don't just sell defoamers. We control foam by understanding your process.
-            </p>
-            <p className="text-gray-400 leading-relaxed">
+      <PageHero
+        image={media.engineer}
+        imageAlt="Engineer working on process equipment"
+        eyebrow="Engineering Approach"
+        title="Foam Control Engineering"
+        subtitle={
+          <>
+            <p className="mb-4">We don't just sell defoamers. We control foam by understanding your process.</p>
+            <p className="text-base text-white/75">
               Every foam problem has a root cause. Our engineering approach identifies that cause and matches the right chemistry, form and dosage to solve it reliably - under your real plant conditions, not theoretical ones.
             </p>
-          </div>
-        </div>
-      </section>
+          </>
+        }
+        breadcrumbs={<Breadcrumbs items={seo.breadcrumbs} />}
+      />
 
-      <section className="section-padding bg-navy-950/50">
+      <section className="section-padding bg-white">
         <div className="container-max">
-          <div className="text-center mb-14">
-            <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4">How We Think</h2>
-            <p className="text-gray-400 text-lg max-w-2xl mx-auto">
-              We control foam by understanding five critical dimensions of your process.
-            </p>
-          </div>
+          <SectionHeading
+            align="center"
+            eyebrow="Five Dimensions"
+            title="How We Think"
+            lead="We control foam by understanding five critical dimensions of your process."
+          />
 
           <div className="space-y-6">
             {pillars.map((p, i) => (
               <div
                 key={i}
-                className="relative flex flex-col md:flex-row items-start gap-6 p-8 rounded-xl border border-white/5 overflow-hidden group"
+                className="card overflow-hidden flex flex-col md:flex-row group"
               >
-                <div className="absolute inset-0">
-                  <img src={p.bgImage} alt="" className="w-full h-full object-cover opacity-30 group-hover:opacity-40 transition-opacity duration-500" loading="lazy" />
-                  <div className="absolute inset-0 bg-gradient-to-r from-navy-950/90 via-navy-900/70 to-navy-900/60" />
+                <div className="relative md:w-72 h-48 md:h-auto flex-shrink-0 overflow-hidden">
+                  <img src={p.bgImage} alt="" className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" onError={(e) => { if (e.currentTarget.src !== media.qcLab) e.currentTarget.src = media.qcLab }} />
                 </div>
-                <div className="relative z-10 w-16 h-16 bg-brand-600/15 rounded-xl flex items-center justify-center text-brand-400 flex-shrink-0">
-                  {p.icon}
-                </div>
-                <div className="relative z-10">
-                  <h3 className="text-xl font-semibold text-white mb-3">{p.title}</h3>
-                  <p className="text-gray-400 leading-relaxed">{p.desc}</p>
+                <div className="flex items-start gap-6 p-8">
+                  <div className="w-16 h-16 bg-primary-50 rounded-md flex items-center justify-center text-primary-600 flex-shrink-0">
+                    {p.icon}
+                  </div>
+                  <div>
+                    <p className="text-xs font-bold text-brand-700 tracking-widest mb-1">0{i + 1}</p>
+                    <h3 className="text-xl font-bold text-ink-900 mb-3">{p.title}</h3>
+                    <p className="text-ink-500 leading-relaxed">{p.desc}</p>
+                  </div>
                 </div>
               </div>
             ))}
@@ -94,14 +93,15 @@ const FoamControlEngineering = () => {
         </div>
       </section>
 
-      <section className="section-padding">
+      <section className="section-padding bg-surface-muted">
         <div className="container-max">
-          <div className="bg-gradient-to-r from-brand-900/20 to-brand-800/10 border border-brand-500/15 rounded-2xl p-10 sm:p-14">
+          <div className="bg-primary-700 rounded-lg shadow-card-hover p-10 sm:p-14">
+            <p className="eyebrow-light mb-4">Outcome</p>
             <h2 className="text-2xl sm:text-3xl font-bold text-white mb-4">The Result</h2>
-            <p className="text-gray-300 text-lg leading-relaxed mb-6 max-w-3xl">
+            <p className="text-white/80 text-lg leading-relaxed mb-8 max-w-3xl">
               When you combine foam mechanism understanding, process window analysis, chemistry compatibility, physical form selection and environmental profiling - you get a solution that works. Not a product. A configuration designed for your process.
             </p>
-            <Link to="/contact" className="btn-primary inline-flex items-center group">
+            <Link to="/contact" className="btn-accent group">
               Discuss Your Process
               <ArrowRight className="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform" />
             </Link>
