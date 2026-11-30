@@ -58,9 +58,9 @@ export default function LocationChemistryPage() {
       <section className="section-padding">
         <div className="container-max grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
           <div className="lg:col-span-5">
-            <SectionHeading className="!mb-0" eyebrow="Technical data" title="Technical Specifications" />
+            <SectionHeading className="!mb-0" eyebrow="Technical data" title="Technical specifications" />
           </div>
-          <div className="lg:col-span-7 card p-6 sm:p-8 border-t-[3px] border-t-primary-600">
+          <div className="lg:col-span-7 card p-6 sm:p-8">
             <div className="spec-row"><span className="spec-label inline-flex items-center gap-1.5"><Thermometer className="w-3.5 h-3.5" />Temperature range</span><span className="spec-value">{chem.temperatureRange}</span></div>
             <div className="spec-row"><span className="spec-label inline-flex items-center gap-1.5"><Gauge className="w-3.5 h-3.5" />pH range</span><span className="spec-value">{chem.phRange}</span></div>
             <div className="spec-row"><span className="spec-label inline-flex items-center gap-1.5"><Leaf className="w-3.5 h-3.5" />Biodegradability</span><span className="spec-value">{chem.biodegradability}</span></div>
@@ -70,7 +70,7 @@ export default function LocationChemistryPage() {
 
       <section className="section-padding bg-surface-muted">
         <div className="container-max">
-          <SectionHeading eyebrow="Applications" title={`Industries Using ${chem.shortName} in ${locationName}`} />
+          <SectionHeading eyebrow="Applications" title={`Industries using ${chem.shortName} in ${locationName}`} />
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
             {applicableIndustries.map((ind) => (
               <Link key={ind.slug} to={`/solutions/${ind.slug}`}
@@ -85,7 +85,7 @@ export default function LocationChemistryPage() {
 
       <section className="section-padding">
         <div className="container-max">
-          <SectionHeading eyebrow="Product portfolio" title="Other Chemistry Platforms" />
+          <SectionHeading eyebrow="Product portfolio" title="Other chemistry platforms" />
           <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
             {chemistryPlatforms.filter((c) => c.slug !== chemistrySlug).map((c) => (
               <li key={c.slug}>
@@ -101,8 +101,8 @@ export default function LocationChemistryPage() {
         </div>
       </section>
 
-      <FAQSection faqs={seo.faqs} heading={`${chem.shortName} Defoamers in ${locationName}: FAQ`} />
-      <RelatedPages links={seo.relatedPages} heading="Related Solutions" hubLink={seo.hubPage} />
+      <FAQSection faqs={seo.faqs} heading={`${chem.shortName} defoamers in ${locationName}: FAQ`} />
+      <RelatedPages links={seo.relatedPages} heading="Related solutions" hubLink={seo.hubPage} />
 
       <section className="section-padding">
         <div className="container-max">
@@ -114,7 +114,7 @@ export default function LocationChemistryPage() {
               </h2>
               <div className="flex flex-col sm:flex-row gap-3">
                 <Link to="/contact" className="btn-accent group">
-                  Discuss Your Process
+                  Discuss your process
                   <ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" />
                 </Link>
                 <a href="tel:+919313749421" className="btn-secondary">

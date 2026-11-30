@@ -67,6 +67,13 @@ export default {
           line: '#e3e8ef',
         },
       },
+      // One easing curve for every transition (no browser-default ease)
+      transitionTimingFunction: {
+        DEFAULT: 'cubic-bezier(0.22, 1, 0.36, 1)',
+      },
+      transitionDuration: {
+        DEFAULT: '200ms',
+      },
       boxShadow: {
         card: '0 1px 2px rgba(15,27,45,0.04), 0 4px 16px rgba(15,27,45,0.06)',
         'card-hover': '0 2px 4px rgba(15,27,45,0.06), 0 12px 32px rgba(15,27,45,0.12)',

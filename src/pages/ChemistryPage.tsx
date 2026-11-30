@@ -23,7 +23,7 @@ export function ChemistryHubPage() {
         image={media.glassware}
         imageAlt="Laboratory glassware"
         eyebrow="Product portfolio"
-        title="Defoamer Chemistry Platforms"
+        title="Defoamer chemistry platforms"
         subtitle="We engineer foam control solutions using five chemistry platforms, each selected based on your process conditions, compatibility requirements, and environmental profile"
         breadcrumbs={<Breadcrumbs items={seo.breadcrumbs} />}
       />
@@ -39,7 +39,7 @@ export function ChemistryHubPage() {
               >
                 <div className="relative h-44 overflow-hidden">
                   <img src={chemistryImages[chem.slug] ?? media.glassware} alt={chem.name} className="w-full h-full object-cover" loading="lazy" />
-                  <span className="absolute top-4 left-4 bg-white/95 text-primary-700 text-[11px] font-semibold px-2.5 py-1 rounded">
+                  <span className="absolute top-4 left-4 bg-white/95 text-primary-700 text-xs font-semibold px-2.5 py-1 rounded">
                     {chem.shortName}
                   </span>
                 </div>
@@ -96,7 +96,7 @@ export default function ChemistryPage() {
           image={heroImage(chemistry.slug)}
           imageAlt={chemistry.name}
           eyebrow={`${chemistry.shortName} · ${industry.name}`}
-          title={`${chemistry.shortName} Defoamers for ${industry.name}`}
+          title={`${chemistry.shortName} defoamers for ${industry.name}`}
           subtitle={chemistry.description}
           breadcrumbs={<Breadcrumbs items={seo.breadcrumbs} />}
         />
@@ -136,7 +136,7 @@ export default function ChemistryPage() {
           <div className="container-max">
             <SectionHeading
               eyebrow="Process stages"
-              title={`${industry.name} Process Stages Using ${chemistry.shortName} Chemistry`}
+              title={`${industry.name} process stages using ${chemistry.shortName} chemistry`}
             />
             <div className="card overflow-x-auto">
               <table className="w-full text-sm min-w-[480px]">
@@ -194,7 +194,7 @@ export default function ChemistryPage() {
                 Our technical team will evaluate your process conditions and recommend the optimal {chemistry.shortName.toLowerCase()} formulation.
               </p>
               <Link to="/contact" className="btn-accent group">
-                Discuss Your Process
+                Discuss your process
                 <ArrowRight className="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform" />
               </Link>
             </div>
@@ -227,7 +227,7 @@ export default function ChemistryPage() {
         <div className="container-max grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14">
           <div className="lg:col-span-7">
             <p className="eyebrow mb-4">Mechanism</p>
-            <h2 className="section-title mb-6">How It Works</h2>
+            <h2 className="section-title mb-6">How it works</h2>
             <p className="text-ink-700 text-lg leading-relaxed">{chemistry.mechanism}</p>
           </div>
           <div className="lg:col-span-5">
@@ -247,7 +247,7 @@ export default function ChemistryPage() {
 
       <section className="section-padding bg-surface-muted">
         <div className="container-max">
-          <SectionHeading eyebrow="Applications" title={`Industries Using ${chemistry.shortName} Chemistry`} />
+          <SectionHeading eyebrow="Applications" title={`Industries using ${chemistry.shortName} chemistry`} />
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {applicableInds.map((ind) => (
               <Link
@@ -268,8 +268,8 @@ export default function ChemistryPage() {
         </div>
       </section>
 
-      <FAQSection faqs={seo.faqs} heading={`${chemistry.shortName} Defoamer FAQ`} />
-      <RelatedPages links={seo.relatedPages} heading="Other Chemistry Platforms" hubLink={seo.hubPage} />
+      <FAQSection faqs={seo.faqs} heading={`${chemistry.shortName} defoamer FAQ`} />
+      <RelatedPages links={seo.relatedPages} heading="Other chemistry platforms" hubLink={seo.hubPage} />
     </div>
   );
 }

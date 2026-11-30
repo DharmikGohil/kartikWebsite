@@ -19,7 +19,7 @@ export default function LocationsHub() {
         image={media.plantNight}
         imageAlt="Chemical process plant at night"
         eyebrow="Locations · India"
-        title="Foam Control Solutions Across India"
+        title="Foam control solutions across India"
         subtitle={`We serve industrial clients across ${states.length} states with application-specific defoamer and antifoam solutions engineered for local process conditions`}
         breadcrumbs={<Breadcrumbs items={seo.breadcrumbs} />}
       />

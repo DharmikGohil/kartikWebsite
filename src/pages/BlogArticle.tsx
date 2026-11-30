@@ -74,7 +74,7 @@ export default function BlogArticle() {
           </p>
           <div className="space-y-6">
             {article.content.map((paragraph, i) => (
-              <p key={i} className="text-ink-700 text-[17px] leading-[1.8]">
+              <p key={i} className="text-ink-700 text-lg leading-[1.8]">
                 {paragraph}
               </p>
             ))}
@@ -93,7 +93,7 @@ export default function BlogArticle() {
               Our technical team can help you select the right chemistry for your process.
             </p>
             <Link to="/contact" className="btn-accent group text-sm">
-              Discuss Your Process
+              Discuss your process
               <ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" />
             </Link>
           </div>

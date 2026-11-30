@@ -10,31 +10,31 @@ const FoamControlEngineering = () => {
   const pillars = [
     {
       icon: <Waves className="w-8 h-8" />,
-      title: "Foam Mechanism",
+      title: "Foam mechanism",
       desc: "We start by understanding how foam forms in your process. Is it surfactant-driven, mechanical, biological or resin-based? Each type requires a different control strategy. Applying the wrong approach wastes chemical and creates new problems.",
       bgImage: "https://images.unsplash.com/photo-1505118380757-91f5f5632de0?w=800&q=60",
     },
     {
       icon: <Thermometer className="w-8 h-8" />,
-      title: "Process Window",
+      title: "Process window",
       desc: "Temperature, pH, shear level and contact time define the operating window. A defoamer that works at 40°C may fail at 120°C. We match the solution to your actual plant conditions, not lab conditions.",
       bgImage: "https://images.unsplash.com/photo-1579154204601-01588f351e67?w=800&q=60",
     },
     {
       icon: <FlaskConical className="w-8 h-8" />,
-      title: "Chemistry Compatibility",
+      title: "Chemistry compatibility",
       desc: "The defoamer must work with your process chemistry, not against it. Silicone in the wrong textile process causes spots. The wrong chemistry in paint causes craters. We select platforms that are compatible with your system.",
       bgImage: "https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?w=800&q=60",
     },
     {
       icon: <Box className="w-8 h-8" />,
-      title: "Physical Form",
+      title: "Physical form",
       desc: "Liquid, emulsion, powder or granular: the physical form affects dosing, dispersion and performance. We recommend the form that fits your dosing system and process requirements.",
       bgImage: "https://images.unsplash.com/photo-1603126857599-f6e157fa2fe6?w=800&q=60",
     },
     {
       icon: <Leaf className="w-8 h-8" />,
-      title: "Environmental Profile",
+      title: "Environmental profile",
       desc: "Whether you need industrial grade, ETP compatible, water-reuse oriented or food-contact capable, we match the environmental profile to your discharge requirements and sustainability goals.",
       bgImage: "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=800&q=60",
     },
@@ -47,7 +47,7 @@ const FoamControlEngineering = () => {
         image={media.engineer}
         imageAlt="Engineer working on process equipment"
         eyebrow="Engineering approach"
-        title="Foam Control Engineering"
+        title="Foam control engineering"
         subtitle={
           <>
             <p className="mb-4">We don't just sell defoamers. We control foam by understanding your process.</p>
@@ -64,7 +64,7 @@ const FoamControlEngineering = () => {
           <SectionHeading
             align="center"
             eyebrow="Five dimensions"
-            title="How We Think"
+            title="How we think"
             lead="We control foam by understanding five critical dimensions of your process"
           />
 
@@ -97,12 +97,12 @@ const FoamControlEngineering = () => {
         <div className="container-max">
           <div className="bg-primary-700 rounded-lg shadow-card-hover p-10 sm:p-14">
             <p className="eyebrow-light mb-4">Outcome</p>
-            <h2 className="text-2xl sm:text-3xl font-medium text-white mb-4">The Result</h2>
+            <h2 className="text-2xl sm:text-3xl font-medium text-white mb-4">The result</h2>
             <p className="text-white/80 text-lg leading-relaxed mb-8 max-w-3xl">
               When you combine foam mechanism understanding, process window analysis, chemistry compatibility, physical form selection and environmental profiling, you get a solution that works. Not a product. A configuration designed for your process.
             </p>
             <Link to="/contact" className="btn-accent group">
-              Discuss Your Process
+              Discuss your process
               <ArrowRight className="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform" />
             </Link>
           </div>
@@ -110,7 +110,7 @@ const FoamControlEngineering = () => {
       </section>
 
       <FAQSection faqs={seo.faqs} />
-      <RelatedPages links={seo.relatedPages} heading="Explore More" />
+      <RelatedPages links={seo.relatedPages} heading="Explore more" />
     </div>
   )
 }

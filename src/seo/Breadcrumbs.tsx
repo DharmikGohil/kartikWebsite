@@ -26,7 +26,7 @@ export default function Breadcrumbs({ items }: BreadcrumbsProps) {
               ) : (
                 <Link
                   to={item.url}
-                  className="hover:text-white transition-colors duration-150"
+                  className="hover:text-white transition-colors duration-200"
                 >
                   {item.name}
                 </Link>

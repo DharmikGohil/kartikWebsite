@@ -20,15 +20,15 @@ const Footer = () => {
   ];
 
   const company = [
-    { name: "About Us", href: "/about" },
-    { name: "Foam Control Engineering", href: "/foam-control-engineering" },
+    { name: "About us", href: "/about" },
+    { name: "Foam control engineering", href: "/foam-control-engineering" },
     { name: "Technologies", href: "/technologies" },
     { name: "Sustainability", href: "/sustainability" },
-    { name: "Foam Troubleshooting", href: "/foam-problems" },
-    { name: "Service Locations", href: "/locations" },
-    { name: "Global Reach", href: "/global" },
-    { name: "Insights & Blog", href: "/blog" },
-    { name: "Request Pricing", href: "/request-pricing" },
+    { name: "Foam troubleshooting", href: "/foam-problems" },
+    { name: "Service locations", href: "/locations" },
+    { name: "Global reach", href: "/global" },
+    { name: "Insights & blog", href: "/blog" },
+    { name: "Request pricing", href: "/request-pricing" },
     { name: "Contact", href: "/contact" },
   ];
 
@@ -45,7 +45,7 @@ const Footer = () => {
             <p className="text-white/75 text-sm">Share your operating conditions and our technical team will recommend a grade and send a sample.</p>
           </div>
           <Link to="/contact" className="inline-flex items-center bg-white text-primary-700 hover:bg-brand-50 font-semibold py-3 px-6 rounded-md transition-colors whitespace-nowrap">
-            Send an Enquiry <ArrowRight className="w-4 h-4 ml-2" />
+            Request a sample <ArrowRight className="w-4 h-4 ml-2" />
           </Link>
         </div>
       </div>
@@ -86,7 +86,7 @@ const Footer = () => {
               {chemistryPlatforms.map((c) => (
                 <li key={c.slug}><Link to={`/chemistry/${c.slug}`} className={link}>{c.name}</Link></li>
               ))}
-              <li><Link to="/chemistry" className={link}>All Chemistry Platforms</Link></li>
+              <li><Link to="/chemistry" className={link}>All chemistry platforms</Link></li>
             </ul>
           </div>
 
@@ -114,7 +114,7 @@ const Footer = () => {
         <div className="container-max px-4 sm:px-6 lg:px-8 py-6 flex flex-col md:flex-row justify-between items-center gap-3 text-xs text-white/50">
           <p>© {currentYear} ChemAssure Global. All rights reserved.</p>
           <div className="flex flex-wrap items-center justify-center gap-4">
-            <Link to="/privacy-policy" className="hover:text-white">Privacy Policy</Link>
+            <Link to="/privacy-policy" className="hover:text-white">Privacy policy</Link>
             <Link to="/terms" className="hover:text-white">Terms</Link>
             <span>
               Designed &amp; Developed by{" "}

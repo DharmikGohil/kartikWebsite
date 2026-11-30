@@ -21,7 +21,7 @@ function getRelatedIndustries(currentSlug: string, count = 3): InternalLink[] {
     .slice(0, count)
     .map((i) => ({
       href: `/solutions/${i.slug}`,
-      label: `${i.name} Foam Control`,
+      label: `${i.name} foam control`,
       description: i.shortDesc,
     }));
 }
@@ -81,7 +81,7 @@ export function getHomePageSEO(): SEOPageData {
     ],
     relatedPages: industries.slice(0, 6).map((i) => ({
       href: `/solutions/${i.slug}`,
-      label: `${i.name} Foam Control`,
+      label: `${i.name} foam control`,
       description: i.shortDesc,
     })),
   };
@@ -91,7 +91,7 @@ export function getHomePageSEO(): SEOPageData {
 export function getSolutionsHubSEO(): SEOPageData {
   const breadcrumbs: BreadcrumbItem[] = [
     { name: "Home", url: "/" },
-    { name: "Solutions by Industry", url: "/solutions" },
+    { name: "Solutions by industry", url: "/solutions" },
   ];
   const faqs: FAQItem[] = [
     {
@@ -130,7 +130,7 @@ export function getSolutionsHubSEO(): SEOPageData {
       ),
     ],
     relatedPages: [
-      { href: "/foam-control-engineering", label: "Foam Control Engineering", description: "Learn how we engineer solutions by understanding your process." },
+      { href: "/foam-control-engineering", label: "Foam control engineering", description: "Learn how we engineer solutions by understanding your process." },
       { href: "/technologies", label: "Technologies", description: "Chemistry platforms, physical formats, and environmental profiles." },
       { href: "/sustainability", label: "Sustainability", description: "How optimized foam control reduces environmental impact." },
     ],
@@ -297,7 +297,7 @@ export function getSubProcessPageSEO(
 export function getEngineeringPageSEO(): SEOPageData {
   const breadcrumbs: BreadcrumbItem[] = [
     { name: "Home", url: "/" },
-    { name: "Foam Control Engineering", url: "/foam-control-engineering" },
+    { name: "Foam control engineering", url: "/foam-control-engineering" },
   ];
   const faqs: FAQItem[] = [
     {
@@ -330,14 +330,14 @@ export function getEngineeringPageSEO(): SEOPageData {
       buildBreadcrumbSchema(breadcrumbs),
       buildFAQSchema(faqs)!,
       buildServiceSchema(
-        "Foam Control Engineering",
+        "Foam control engineering",
         "Process-driven foam control engineering that identifies root causes and configures solutions for real plant conditions.",
         "/foam-control-engineering"
       ),
     ],
     relatedPages: [
       { href: "/technologies", label: "Technologies", description: "Chemistry platforms, physical formats, and environmental profiles." },
-      { href: "/solutions", label: "Solutions by Industry", description: "Explore foam control solutions for 10+ industries." },
+      { href: "/solutions", label: "Solutions by industry", description: "Explore foam control solutions for 10+ industries." },
       { href: "/sustainability", label: "Sustainability", description: "How optimized foam control reduces environmental impact." },
     ],
   };
@@ -385,8 +385,8 @@ export function getTechnologiesPageSEO(): SEOPageData {
       ),
     ],
     relatedPages: [
-      { href: "/foam-control-engineering", label: "Foam Control Engineering", description: "How we engineer solutions by understanding your process." },
-      { href: "/solutions", label: "Solutions by Industry", description: "See how technologies are applied across industries." },
+      { href: "/foam-control-engineering", label: "Foam control engineering", description: "How we engineer solutions by understanding your process." },
+      { href: "/solutions", label: "Solutions by industry", description: "See how technologies are applied across industries." },
       { href: "/sustainability", label: "Sustainability", description: "Environmental profiles and sustainable foam control." },
     ],
   };
@@ -430,7 +430,7 @@ export function getSustainabilityPageSEO(): SEOPageData {
     ],
     relatedPages: [
       { href: "/technologies", label: "Technologies", description: "Environmental profiles and chemistry platforms." },
-      { href: "/solutions", label: "Solutions by Industry", description: "Industry-specific sustainability approaches." },
+      { href: "/solutions", label: "Solutions by industry", description: "Industry-specific sustainability approaches." },
     ],
   };
 }
@@ -460,8 +460,8 @@ export function getAboutPageSEO(): SEOPageData {
       ),
     ],
     relatedPages: [
-      { href: "/foam-control-engineering", label: "Our Engineering Approach", description: "How we think about foam control." },
-      { href: "/contact", label: "Contact Us", description: "Discuss your process with our technical team." },
+      { href: "/foam-control-engineering", label: "Our engineering approach", description: "How we think about foam control." },
+      { href: "/contact", label: "Contact us", description: "Discuss your process with our technical team." },
     ],
   };
 }
@@ -490,8 +490,8 @@ export function getContactPageSEO(): SEOPageData {
       ),
     ],
     relatedPages: [
-      { href: "/solutions", label: "Solutions by Industry", description: "Explore solutions for your industry." },
-      { href: "/foam-control-engineering", label: "Our Approach", description: "How we engineer foam control solutions." },
+      { href: "/solutions", label: "Solutions by industry", description: "Explore solutions for your industry." },
+      { href: "/foam-control-engineering", label: "Our approach", description: "How we engineer foam control solutions." },
     ],
   };
 }

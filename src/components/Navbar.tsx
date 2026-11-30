@@ -13,7 +13,7 @@ export const Logo = ({ dark = false }: { dark?: boolean }) => (
     </svg>
     <div className="flex flex-col">
       <span className={`text-xl font-semibold leading-tight tracking-tight ${dark ? "text-white" : "text-primary-800"}`}>ChemAssure</span>
-      <span className="text-[11px] text-brand-600 font-semibold uppercase tracking-[0.25em] -mt-0.5">Global</span>
+      <span className="text-xs text-brand-600 font-semibold uppercase tracking-[0.25em] -mt-0.5">Global</span>
     </div>
   </Link>
 );
@@ -90,9 +90,9 @@ const Navbar = () => {
             </span>
           </div>
           <div className="flex items-center gap-5">
-            <Link to="/locations" className="hover:text-white">Service Locations</Link>
-            <Link to="/foam-problems" className="hover:text-white">Foam Troubleshooting</Link>
-            <Link to="/request-pricing" className="text-brand-300 font-semibold hover:text-white">Request Pricing</Link>
+            <Link to="/locations" className="hover:text-white">Service locations</Link>
+            <Link to="/foam-problems" className="hover:text-white">Foam troubleshooting</Link>
+            <Link to="/request-pricing" className="hover:text-white">Request pricing</Link>
           </div>
         </div>
       </div>
@@ -119,8 +119,8 @@ const Navbar = () => {
                   <ChevronDown className={`w-4 h-4 transition-transform ${menu === "products" ? "rotate-180" : ""}`} />
                 </button>
                 {menu === "products" && (
-                  <div className="absolute top-full left-0 mt-[18px] w-[520px] bg-white border border-surface-line border-t-[3px] border-t-brand-500 rounded-b-lg shadow-card-hover p-6">
-                    <p className="text-[11px] font-semibold text-ink-400 mb-3">Defoamer and antifoam chemistries</p>
+                  <div className="absolute top-full left-0 mt-[18px] w-[520px] bg-white border border-surface-line rounded-b-lg shadow-card-hover p-6">
+                    <p className="text-xs font-medium text-ink-400 mb-3">Defoamer and antifoam chemistries</p>
                     <div className="grid grid-cols-1 gap-1">
                       {chemistryPlatforms.map((c) => (
                         <Link
@@ -156,14 +156,14 @@ const Navbar = () => {
                   <ChevronDown className={`w-4 h-4 transition-transform ${menu === "industries" ? "rotate-180" : ""}`} />
                 </button>
                 {menu === "industries" && (
-                  <div className="absolute top-full left-0 mt-[18px] w-[560px] bg-white border border-surface-line border-t-[3px] border-t-brand-500 rounded-b-lg shadow-card-hover p-6">
-                    <p className="text-[11px] font-semibold text-ink-400 mb-3">Industries we serve</p>
+                  <div className="absolute top-full left-0 mt-[18px] w-[560px] bg-white border border-surface-line rounded-b-lg shadow-card-hover p-6">
+                    <p className="text-xs font-medium text-ink-400 mb-3">Industries we serve</p>
                     <div className="grid grid-cols-2 gap-1">
                       {industries.map((ind) => (
                         <Link
                           key={ind.slug}
                           to={`/solutions/${ind.slug}`}
-                          className={`flex items-center gap-3 px-3 py-2 rounded-md text-[13px] ${
+                          className={`flex items-center gap-3 px-3 py-2 rounded-md text-sm ${
                             location.pathname === `/solutions/${ind.slug}`
                               ? "bg-primary-50 text-primary-700"
                               : "text-ink-700 hover:bg-surface-muted hover:text-primary-600"
@@ -189,8 +189,8 @@ const Navbar = () => {
             </div>
 
             <div className="hidden xl:block">
-              <Link to="/request-pricing" className="btn-primary text-sm px-5 py-2.5">
-                Request a Quote
+              <Link to="/contact" className="btn-primary text-sm px-5 py-2.5">
+                Request a sample
               </Link>
             </div>
 
@@ -248,7 +248,7 @@ const Navbar = () => {
                 </Link>
               ))}
               <div className="pt-3 grid gap-2">
-                <Link to="/request-pricing" className="btn-primary w-full">Request a Quote</Link>
+                <Link to="/contact" className="btn-primary w-full">Request a sample</Link>
                 <a href="tel:+919313749421" className="btn-outline w-full">
                   <Phone className="w-4 h-4 mr-2" /> Call +91 93137 49421
                 </a>

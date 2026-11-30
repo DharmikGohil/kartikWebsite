@@ -44,7 +44,7 @@ export function getLocationIndustryPageSEO(
     .slice(0, 3)
     .map((i) => ({
       href: `/solutions/${i.slug}`,
-      label: `${i.name} Foam Control`,
+      label: `${i.name} foam control`,
       description: i.shortDesc,
     }));
 
@@ -181,7 +181,7 @@ export function getLocationProblemPageSEO(
     { href: `/foam-problems/${problemSlug}`, label: `${problem.name}: full guide`, description: problem.description.split(".")[0] + "." },
     ...affectedIndustries.slice(0, 2).map((i) => ({
       href: `/solutions/${i.slug}`,
-      label: `${i.name} Foam Control`,
+      label: `${i.name} foam control`,
       description: i.shortDesc,
     })),
   ];

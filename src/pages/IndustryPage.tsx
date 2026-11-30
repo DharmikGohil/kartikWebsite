@@ -31,7 +31,7 @@ const SpecTable = ({ rows }: { rows: { label: string; value: string }[] }) => (
           key={i}
           className={`flex flex-col gap-0.5 px-4 py-3 border-surface-line ${i > 0 ? "border-t" : ""} ${i === 1 ? "sm:border-t-0" : ""} ${i % 2 === 1 ? "sm:border-l" : ""}`}
         >
-          <span className="text-[11px] text-ink-400">{row.label}</span>
+          <span className="text-xs text-ink-400">{row.label}</span>
           <span className="text-ink-900 text-sm font-medium">{row.value}</span>
         </div>
       ))}
@@ -47,7 +47,7 @@ const SubProcessBlock = ({
   industrySlug: string;
 }) => (
   <div className="card overflow-hidden">
-    <div className="bg-surface-muted px-6 sm:px-8 py-5 border-b border-surface-line border-l-4 border-l-primary-600 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+    <div className="bg-surface-muted px-6 sm:px-8 py-5 border-b border-surface-line flex flex-col sm:flex-row sm:items-center justify-between gap-3">
       <h3 className="text-xl sm:text-2xl font-semibold text-ink-900">
         Defoamer for {sub.name}{sub.productGrades?.[0] && <span className="ml-2 align-middle text-xs font-semibold bg-primary-50 text-primary-700 border border-primary-100 px-2 py-1 rounded">{sub.productGrades[0].code}</span>}
       </h3>
@@ -176,7 +176,7 @@ const IndustryPage = () => {
       <section className="px-4 sm:px-6 lg:px-8 pt-12 pb-10 border-b border-surface-line">
         <div className="container-max">
           {industry.positioningNote && (
-            <div className="flex items-start space-x-3 p-5 mb-8 rounded-md bg-primary-50 border-l-4 border-primary-600">
+            <div className="flex items-start space-x-3 p-5 mb-8 rounded-md bg-primary-50">
               <Info className="w-5 h-5 text-primary-600 flex-shrink-0 mt-0.5" />
               <p className="text-ink-700 text-sm leading-relaxed">
                 {industry.positioningNote}
@@ -223,10 +223,10 @@ const IndustryPage = () => {
             <div className="flex items-center gap-3 mb-6">
               <Leaf className="w-7 h-7 text-brand-600" />
               <h2 className="section-title">
-                Sustainability Note
+                Sustainability note
               </h2>
             </div>
-            <div className="p-6 rounded-md bg-brand-50 border-l-4 border-brand-500">
+            <div className="p-6 rounded-md bg-brand-50">
               <p className="text-ink-700 leading-relaxed">
                 {industry.sustainabilityNote}
               </p>
@@ -242,12 +242,12 @@ const IndustryPage = () => {
       </section>
 
       {/* FAQs */}
-      <FAQSection faqs={seo.faqs} heading={`${industry.name} Foam Control FAQ`} />
+      <FAQSection faqs={seo.faqs} heading={`${industry.name} foam control FAQ`} />
 
       {/* Related Industries (hub-and-spoke) */}
       <RelatedPages
         links={seo.relatedPages}
-        heading="Explore Other Industries"
+        heading="Explore other industries"
         hubLink={seo.hubPage}
       />
 
@@ -266,11 +266,11 @@ const IndustryPage = () => {
               </p>
               <div className="flex flex-col sm:flex-row gap-3">
                 <Link to="/contact" className="btn-accent group">
-                  Discuss Your Process
+                  Discuss your process
                   <ArrowRight className="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform" />
                 </Link>
                 <Link to="/request-pricing" className="btn-secondary">
-                  Request Pricing
+                  Request pricing
                 </Link>
               </div>
             </div>

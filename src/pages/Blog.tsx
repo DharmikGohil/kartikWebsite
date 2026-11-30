@@ -47,7 +47,7 @@ const Blog = () => {
         image={media.labTeam}
         imageAlt="Scientists working in an R&D laboratory"
         eyebrow="Technical blog"
-        title="Foam Control Insights"
+        title="Foam control insights"
         subtitle="Practical articles on defoamer selection, dosage optimization, and industry-specific foam control. Written by our engineering team."
         breadcrumbs={<Breadcrumbs items={breadcrumbs} />}
       />
@@ -71,7 +71,7 @@ const Blog = () => {
               >
                 <div className="relative h-48 overflow-hidden">
                   <img src={blogImages[i % blogImages.length]} alt="" className="w-full h-full object-cover" loading="lazy" />
-                  <span className="absolute top-4 left-4 bg-white/95 text-primary-700 text-[11px] font-semibold px-2.5 py-1 rounded">
+                  <span className="absolute top-4 left-4 bg-white/95 text-primary-700 text-xs font-semibold px-2.5 py-1 rounded">
                     {article.category}
                   </span>
                 </div>
@@ -111,7 +111,7 @@ const Blog = () => {
               Tell us about your process. We'll help you find the right solution.
             </p>
             <Link to="/contact" className="btn-accent group">
-              Discuss Your Process
+              Discuss your process
               <ArrowRight className="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform" />
             </Link>
           </div>
